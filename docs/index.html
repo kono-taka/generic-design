@@ -2,68 +2,169 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--CATALOG-START-->
 <title>Generic Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../dist/generic-design.css">
 <style>
+  /* カタログページだけの見た目。色・角丸はすべて --gd-* トークンから取る */
+  .cat { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; max-width: 1200px; margin: 0 auto; }
+  .cat-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--gd-bg) 92%, transparent); backdrop-filter: blur(8px); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: var(--gd-bg); }
+  .cat section.gd-card { scroll-margin-top: 72px; }
+  .demo-h { font-size: 13px; font-weight: 700; color: var(--gd-ink-muted); margin: 28px 0 10px; letter-spacing: .06em; }
+  .demo-h:first-child { margin-top: 0; }
+  .demo-note { font-size: 13.5px; color: var(--gd-ink-muted); margin-top: 10px; line-height: 1.7; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .sw { border: 1px solid var(--gd-line); border-radius: var(--gd-radius-sm); overflow: hidden; background: var(--gd-surface); font-size: 12.5px; }
-  .sw i { display: block; height: 52px; }
-  .sw div { padding: 6px 10px; }
-  .sw code { color: var(--gd-ink-muted); }
-  .demo-h { font-size: 13px; font-weight: 700; color: var(--gd-ink-muted); margin: 26px 0 10px; letter-spacing: .06em; }
-  section.gd-card { scroll-margin-top: 16px; }
+  .sw { border: 1px solid var(--gd-line); border-radius: var(--gd-radius-sm); overflow: hidden; background: var(--gd-surface); font-size: 12.5px; min-width: 0; }
+  .sw i { display: block; height: 52px; border-bottom: 1px solid var(--gd-line); }
+  .sw div { padding: 7px 10px; display: flex; flex-direction: column; gap: 1px; }
+  .sw b { font-size: 12.5px; }
+  .sw code { color: var(--gd-ink-muted); font-family: var(--gd-font-mono); font-size: 11.5px; overflow-wrap: anywhere; }
+  .type-row { display: grid; grid-template-columns: 9em 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--gd-grid); }
+  .type-row:first-child { border-top: 0; }
+  .type-row code { font-family: var(--gd-font-mono); font-size: 12px; color: var(--gd-ink-muted); }
+  .scale { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .scale div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--gd-ink-muted); }
+  .scale span.sp { display: block; background: var(--gd-accent); border-radius: 3px; height: 16px; }
+  .scale span.rd { display: block; width: 64px; height: 64px; background: var(--gd-accent-weak); border: 2px solid var(--gd-accent); }
+  .scale span.sh { display: block; width: 96px; height: 64px; background: var(--gd-surface); border-radius: var(--gd-radius-sm); }
+  .chart-demo { width: 100%; max-width: 720px; height: auto; display: block; }
+  .review { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+  .review div { background: var(--gd-surface); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-sm); padding: 10px 14px; font-size: 14px; }
+  .review b { display: block; margin-bottom: 2px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .two > * { min-width: 0; }
+  .hero { padding: 28px 0 8px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.01em; }
+  .hero p { margin-top: 10px; color: var(--gd-ink-muted); max-width: 46em; }
+  .ver { font-family: var(--gd-font-mono); font-size: 12.5px; }
 </style>
+<!--CATALOG-HEAD-END-->
 </head>
 <body>
-<div class="gd-app">
+<div class="cat">
   <header class="gd-topbar">
     <div class="gd-brand">
       <div class="gd-brand__mark">G</div>
       <div>
-        <h1 class="gd-brand__name">Generic Design</h1>
-        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム</p>
+        <p class="gd-brand__name">Generic Design</p>
+        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム <span class="ver gd-badge">v1.1.0</span></p>
       </div>
     </div>
     <div class="gd-actions">
-      <button class="gd-btn" id="theme">テーマ切替</button>
-      <a class="gd-btn gd-btn--primary" href="https://github.com/kono-taka/generic-design">GitHub</a>
+      <button class="gd-btn" id="theme" type="button">ダークで見る</button>
     </div>
   </header>
 
-  <nav class="gd-tabs" role="tablist">
-    <a class="gd-tab is-on" href="#principles">原則</a>
-    <a class="gd-tab" href="#tokens">トークン</a>
+  <div class="hero">
+    <span class="gd-eyebrow">Design System</span>
+    <h1>どのSaaSも、同じ手ざわりで</h1>
+    <p>事業計画シミュレーター・ライフプランシミュレーター・Story Drive診断など、無料で使えるツール群の見た目と操作をそろえるための部品集です。このページの部品はすべて、各プロダクトが読み込んでいるCSSそのもので描いています。</p>
+    <div class="gd-callout gd-callout--accent" style="margin-top:18px">
+      <div class="gd-callout__title">レビューのお願い</div>
+      気になるところは、このページにコメントしてください。とくに次の4点を見てもらえると助かります。
+      <div class="review">
+        <div><b>色</b>温かいグレー地とセージグリーン。ブランドとして合っているか</div>
+        <div><b>ダーク</b>右上のボタンで切り替え。見づらいところはないか</div>
+        <div><b>部品の形</b>入れる・選ぶ・押すの区別が、初見でわかるか</div>
+        <div><b>足りない部品</b>今後のSaaSで要りそうなもの</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="gd-tabs cat-nav" aria-label="目次">
+    <a class="gd-tab" href="#principles">原則</a>
+    <a class="gd-tab" href="#colors">色</a>
+    <a class="gd-tab" href="#type">文字と寸法</a>
     <a class="gd-tab" href="#controls">操作</a>
     <a class="gd-tab" href="#figures">数字</a>
+    <a class="gd-tab" href="#charts">グラフ</a>
     <a class="gd-tab" href="#other">その他</a>
+    <a class="gd-tab" href="#use">使い方</a>
   </nav>
 
   <div class="gd-stack gd-stack--lg">
     <section class="gd-card" id="principles">
       <div class="gd-card__head"><h2 class="gd-card__title">原則</h2></div>
-      <div class="gd-card__body gd-stack">
+      <div class="gd-card__body">
         <p>IT・会計・金融の知識がない「普通の人」が<b>初見でわかる</b>ことを最優先にする。</p>
-        <ul class="gd-stack--sm" style="margin:0;padding-left:1.2em;line-height:1.9">
-          <li>操作の形は3つだけ。<b>入れる</b>（白い箱）・<b>選ぶ</b>（丸つき）・<b>押す</b>（ボタン）。</li>
-          <li>黒い下線は「今いる場所」（タブ）だけ。選択は緑の枠と塗りつぶしの丸で示す。</li>
-          <li>大事な操作だけ緑の塗り。それ以外は白地に枠。削除は赤い文字。点線は使わない。</li>
-          <li>結果は「ひとことで言うと」の結論から。数字は「1億3,000万円」のように億・万で。</li>
-          <li>見ればわかる説明は書かない。用語の意味は「?」に入れる。絵文字は使わない。</li>
-          <li>未入力でもエラーで止めない・責めない。計算の根拠はいつでも辿れるようにする。</li>
-        </ul>
+        <ol style="margin:12px 0 0;padding-left:1.4em;line-height:2">
+          <li>操作の形は3つだけ。<b>入れる</b>（白い箱）・<b>選ぶ</b>（丸つき）・<b>押す</b>（ボタン）</li>
+          <li>黒い下線は「今いる場所」（タブ）だけ。選択は緑の枠と塗りつぶしの丸で示す</li>
+          <li>大事な操作だけ緑の塗り。それ以外は白地に枠。削除は赤い文字。点線は使わない</li>
+          <li>結果は「ひとことで言うと」の結論から。金額は「1億3,000万円」のように億・万で</li>
+          <li>見ればわかる説明は書かない。用語の意味は「?」に入れる。絵文字は使わない</li>
+          <li>未入力でもエラーで止めない・責めない。計算の根拠をいつでも辿れるようにする</li>
+        </ol>
       </div>
     </section>
 
-    <section class="gd-card" id="tokens">
-      <div class="gd-card__head"><h2 class="gd-card__title">トークン</h2></div>
+    <section class="gd-card" id="colors">
+      <div class="gd-card__head">
+        <div>
+          <h2 class="gd-card__title">色</h2>
+          <p class="gd-card__desc">プロダクトは色コードを直接書かず、必ずこの名前で使います。値は今の表示テーマのもの。</p>
+        </div>
+      </div>
       <div class="gd-card__body">
         <div class="demo-h">面と文字</div>
-        <div class="swatches" data-vars="--gd-bg --gd-surface --gd-surface-2 --gd-surface-3 --gd-ink --gd-ink-muted --gd-ink-faint --gd-line --gd-line-strong"></div>
-        <div class="demo-h">ブランド・状態</div>
-        <div class="swatches" data-vars="--gd-accent --gd-accent-strong --gd-accent-weak --gd-good --gd-warn --gd-danger --gd-info"></div>
-        <div class="demo-h">グラフ</div>
-        <div class="swatches" data-vars="--gd-c-1 --gd-c-2 --gd-c-3 --gd-c-4 --gd-c-5 --gd-c-6 --gd-c-7 --gd-c-8 --gd-c-pos --gd-c-neg"></div>
+        <div class="swatches" data-vars="--gd-bg:背景 --gd-surface:カード --gd-surface-2:カードの中・入力欄 --gd-surface-3:一段沈んだ面 --gd-ink:本文 --gd-ink-muted:補足・ラベル --gd-ink-faint:目盛り・無効 --gd-line:区切り線 --gd-line-strong:入力欄の枠"></div>
+        <div class="demo-h">ブランド</div>
+        <div class="swatches" data-vars="--gd-accent:アクセント --gd-accent-strong:アクセント（濃） --gd-accent-weak:アクセント（薄）"></div>
+        <div class="demo-h">状態（グラフの系列には使わない）</div>
+        <div class="swatches" data-vars="--gd-good:よい --gd-good-weak:よい（薄） --gd-warn:注意 --gd-warn-weak:注意（薄） --gd-danger:危険・削除 --gd-danger-weak:危険（薄） --gd-info:お知らせ --gd-info-weak:お知らせ（薄）"></div>
+        <p class="demo-note">ブランド色は、プロダクトごとに <code class="gd-kbd">--gd-accent</code> などを上書きして変えられます。部品の形はそのまま、色だけが変わります。</p>
+      </div>
+    </section>
+
+    <section class="gd-card" id="type">
+      <div class="gd-card__head"><h2 class="gd-card__title">文字と寸法</h2></div>
+      <div class="gd-card__body">
+        <div class="demo-h">文字の大きさ</div>
+        <div>
+          <div class="type-row"><code>--gd-text-3xl 34px</code><span style="font-size:var(--gd-text-3xl);font-weight:800;line-height:1.3">事業の数字を組み立てる</span></div>
+          <div class="type-row"><code>--gd-text-2xl 26px</code><span style="font-size:var(--gd-text-2xl);font-weight:800">2年目の8月に黒字になりそうです</span></div>
+          <div class="type-row"><code>--gd-text-xl 21px</code><span style="font-size:var(--gd-text-xl);font-weight:800">カードの見出し</span></div>
+          <div class="type-row"><code>--gd-text-lg 18px</code><span style="font-size:var(--gd-text-lg);font-weight:700">強調したい一文</span></div>
+          <div class="type-row"><code>--gd-text-md 16px</code><span>本文。入力欄の文字も16pxにして、スマホで拡大されないようにします。</span></div>
+          <div class="type-row"><code>--gd-text-sm 14px</code><span style="font-size:var(--gd-text-sm);color:var(--gd-ink-muted);font-weight:700">欄の名前・まとまりの見出し</span></div>
+          <div class="type-row"><code>--gd-text-xs 12.5px</code><span style="font-size:var(--gd-text-xs);color:var(--gd-ink-muted)">入力欄の下の補足（目安 4,500万円）</span></div>
+          <div class="type-row"><code>--gd-font-serif</code><span class="gd-serif" style="font-size:22px">あなたを動かす「物語」は？</span></div>
+        </div>
+        <p class="demo-note">本文は端末のゴシック体（ヒラギノ・游ゴシック・Noto Sans JP）。明朝体は物語や読み物のような、情緒を出したい見出しだけに使います。見出しは文節で折り返します。</p>
+
+        <div class="two" style="margin-top:8px">
+          <div>
+            <div class="demo-h">余白（4の倍数）</div>
+            <div class="scale">
+              <div><span class="sp" style="width:var(--gd-space-1)"></span>4</div>
+              <div><span class="sp" style="width:var(--gd-space-2)"></span>8</div>
+              <div><span class="sp" style="width:var(--gd-space-3)"></span>12</div>
+              <div><span class="sp" style="width:var(--gd-space-4)"></span>16</div>
+              <div><span class="sp" style="width:var(--gd-space-5)"></span>20</div>
+              <div><span class="sp" style="width:var(--gd-space-6)"></span>24</div>
+              <div><span class="sp" style="width:var(--gd-space-8)"></span>32</div>
+              <div><span class="sp" style="width:var(--gd-space-10)"></span>40</div>
+            </div>
+          </div>
+          <div>
+            <div class="demo-h">角丸（大きな枠ほど丸く）</div>
+            <div class="scale">
+              <div><span class="rd" style="border-radius:var(--gd-radius-lg)"></span>lg 24 カード</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-md)"></span>md 18 中の枠</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-sm)"></span>sm 12 入力欄</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-xs)"></span>xs 8 小さな印</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-h">影</div>
+        <div class="scale">
+          <div><span class="sh" style="box-shadow:var(--gd-shadow-ctl)"></span>ctl ボタン・入力</div>
+          <div><span class="sh" style="box-shadow:var(--gd-shadow)"></span>通常 カード</div>
+          <div><span class="sh" style="box-shadow:var(--gd-shadow-pop)"></span>pop メニュー</div>
+        </div>
       </div>
     </section>
 
@@ -71,63 +172,90 @@
       <div class="gd-card__head">
         <div>
           <h2 class="gd-card__title">操作</h2>
-          <p class="gd-card__desc">入れる・選ぶ・押す</p>
+          <p class="gd-card__desc">入れる・選ぶ・押すの3つだけ。どれも実際に触れます。</p>
         </div>
       </div>
       <div class="gd-card__body">
         <div class="demo-h">押す</div>
         <div class="gd-row">
-          <button class="gd-btn gd-btn--primary">Excelに出力</button>
-          <button class="gd-btn">URLで保存・共有</button>
-          <button class="gd-btn gd-btn--danger">削除</button>
-          <button class="gd-btn gd-btn--sm">小さいボタン</button>
-          <button class="gd-btn gd-btn--link">目安に戻す</button>
+          <button class="gd-btn gd-btn--primary" type="button">Excelに出力</button>
+          <button class="gd-btn" type="button">URLで保存・共有</button>
+          <button class="gd-btn gd-btn--danger" type="button">削除</button>
+          <button class="gd-btn gd-btn--sm" type="button">小さいボタン</button>
+          <button class="gd-btn" type="button" disabled>押せない</button>
+          <button class="gd-btn gd-btn--link" type="button">目安に戻す</button>
         </div>
+        <p class="demo-note">緑の塗りは、その画面でいちばん大事な操作ひとつだけ。</p>
 
         <div class="demo-h">入れる</div>
         <div class="gd-grid">
-          <label class="gd-field">
+          <label class="gd-field" for="f-price">
             <span class="gd-field__label">客単価
-              <span class="gd-help"><button type="button" class="gd-help__btn" aria-label="説明">?</button><span class="gd-help__bubble" role="tooltip">お客さま1人が1回に払う金額の平均です。</span></span>
+              <span class="gd-help"><button type="button" class="gd-help__btn" aria-label="説明">?</button><span class="gd-help__bubble" role="tooltip">お客さま1人が1回に払う金額の平均です。税抜で入れます。</span></span>
             </span>
-            <span class="gd-input-wrap"><input class="gd-input gd-input--num" value="3,500"><span class="gd-input-wrap__unit">円</span></span>
+            <span class="gd-input-wrap"><input id="f-price" class="gd-input gd-input--num" value="3,500"><span class="gd-input-wrap__unit">円</span></span>
             <span class="gd-field__note">目安 3,000〜5,000円</span>
           </label>
-          <label class="gd-field">
+          <label class="gd-field" for="f-qty">
             <span class="gd-field__label">月の客数</span>
-            <span class="gd-input-wrap"><input class="gd-input gd-input--num" value="900"><span class="gd-input-wrap__unit">人</span></span>
+            <span class="gd-input-wrap"><input id="f-qty" class="gd-input gd-input--num" value="900"><span class="gd-input-wrap__unit">人</span></span>
             <span class="gd-field__note"></span>
           </label>
-          <label class="gd-field">
+          <label class="gd-field" for="f-start">
             <span class="gd-field__label">開始月</span>
-            <select class="gd-select"><option>2026年4月</option></select>
+            <select id="f-start" class="gd-select"><option>2027年4月</option><option>2027年5月</option></select>
             <span class="gd-field__note"></span>
+          </label>
+          <label class="gd-field" for="f-rate">
+            <span class="gd-field__label">原価率</span>
+            <span class="gd-input-wrap"><input id="f-rate" class="gd-input gd-input--num" value="120" aria-invalid="true"><span class="gd-input-wrap__unit">%</span></span>
+            <span class="gd-field__note gd-field__note--warn">100%以下で入れてください</span>
           </label>
         </div>
         <div class="gd-readout">月の売上 <b>315万円</b> = 3,500円 × 900人</div>
+        <p class="demo-note">横に並ぶ欄は「名前・入力欄・補足」の3段をそろえます。補足は名前の横ではなく入力欄の下に。</p>
 
         <div class="demo-h">選ぶ</div>
-        <div class="gd-choice" role="radiogroup">
-          <button class="gd-choice__opt is-on" role="radio" aria-checked="true">単価×数量</button>
-          <button class="gd-choice__opt" role="radio" aria-checked="false">月額課金</button>
-          <button class="gd-choice__opt" role="radio" aria-checked="false">固定額</button>
+        <div class="gd-choice" role="radiogroup" aria-label="売上の形">
+          <button class="gd-choice__opt is-on" role="radio" aria-checked="true" type="button">単価×数量</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false" type="button">月額×契約数</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false" type="button">毎月決まった額</button>
         </div>
         <div style="height:12px"></div>
-        <label class="gd-toggle"><input type="checkbox" checked> 消費税を含めない</label>
+        <div class="gd-choice" role="radiogroup" aria-label="資金の種類">
+          <button class="gd-choice__opt is-on" role="radio" aria-checked="true" type="button"><span>出資・自己資金<span class="gd-choice__desc">利益にはならない</span></span></button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false" type="button"><span>補助金・助成金<span class="gd-choice__desc">利益になる（返さない）</span></span></button>
+        </div>
+        <div class="gd-row" style="margin-top:14px;gap:24px">
+          <label class="gd-toggle" for="f-toggle"><input id="f-toggle" type="checkbox" checked> 消費税を含めない</label>
+          <label class="gd-row" for="f-range" style="flex:1;min-width:220px"><span class="gd-small" style="font-weight:700">単価</span><input id="f-range" type="range" class="gd-range" min="-50" max="50" value="10" style="flex:1"><span class="gd-small gd-muted">+10%</span></label>
+        </div>
+        <p class="demo-note">2〜4個なら丸つきの選択肢、5個以上はプルダウン、オン・オフはチェックボックス。</p>
 
-        <div class="demo-h">くり返し入力する1件</div>
+        <div class="demo-h">選べるカード</div>
+        <div class="gd-pick">
+          <button class="gd-pick__opt is-on" type="button"><span class="gd-pick__title">飲食店・カフェ</span><span class="gd-pick__desc">客単価 × 客数。原価率と家賃が鍵。</span></button>
+          <button class="gd-pick__opt" type="button"><span class="gd-pick__title">SaaS・サブスク</span><span class="gd-pick__desc">月額 × 契約数。解約率が鍵。</span></button>
+          <button class="gd-pick__opt" type="button"><span class="gd-pick__title">教室・サロン</span><span class="gd-pick__desc">月謝 × 会員数。退会率が鍵。</span></button>
+        </div>
+
+        <div class="demo-h">くり返し入力する1件と、追加</div>
         <div class="gd-item">
-          <div class="gd-item__head"><div class="gd-item__title">店長</div><button class="gd-btn gd-btn--sm gd-btn--danger">削除</button></div>
+          <div class="gd-item__head"><div class="gd-item__title">店長</div><button class="gd-btn gd-btn--sm gd-btn--danger" type="button">削除</button></div>
           <div class="gd-grid">
-            <label class="gd-field"><span class="gd-field__label">人数</span><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="1"><span class="gd-input-wrap__unit">人</span></span><span class="gd-field__note"></span></label>
-            <label class="gd-field"><span class="gd-field__label">月給</span><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="300,000"><span class="gd-input-wrap__unit">円</span></span><span class="gd-field__note"></span></label>
+            <label class="gd-field" for="f-n"><span class="gd-field__label">人数</span><span class="gd-input-wrap"><input id="f-n" class="gd-input gd-input--num" value="1"><span class="gd-input-wrap__unit">人</span></span><span class="gd-field__note"></span></label>
+            <label class="gd-field" for="f-sal"><span class="gd-field__label">月給</span><span class="gd-input-wrap"><input id="f-sal" class="gd-input gd-input--num" value="280,000"><span class="gd-input-wrap__unit">円</span></span><span class="gd-field__note"></span></label>
           </div>
         </div>
-        <button class="gd-add">＋ 人員を追加</button>
+        <div class="gd-add-row">
+          <button class="gd-add" type="button">＋ 人員を追加</button>
+          <button class="gd-add" type="button">＋ アルバイトを追加</button>
+        </div>
 
+        <div class="demo-h">折りたたみ</div>
         <details class="gd-collapse">
           <summary>詳しく設定</summary>
-          <div class="gd-collapse__body"><p class="gd-muted">入れなくてもよい設定はここにしまう。</p></div>
+          <div class="gd-collapse__body"><p class="gd-muted">入れなくても計算できる設定は、ここにしまいます。</p></div>
         </details>
       </div>
     </section>
@@ -135,17 +263,23 @@
     <section class="gd-card" id="figures">
       <div class="gd-card__head"><h2 class="gd-card__title">数字</h2></div>
       <div class="gd-card__body gd-stack">
+        <div class="demo-h">ひとことで言うと（3つの調子）</div>
         <div class="gd-verdict gd-verdict--good">
           <div class="gd-verdict__eyebrow">ひとことで言うと</div>
-          <div class="gd-verdict__title">2年目の8月に黒字になりそうです</div>
-          <p class="gd-verdict__desc">資金がいちばん減るのは1年目の11月で、残り320万円です。</p>
+          <div class="gd-verdict__title">20か月目に黒字になりそうです</div>
+          <p class="gd-verdict__desc">資金がいちばん減るのは11か月目で、残り320万円です。</p>
           <div class="gd-stats">
-            <div class="gd-stat gd-stat--good"><span class="gd-stat__label">5年目の営業利益</span><span class="gd-stat__value">1,240万円</span></div>
-            <div class="gd-stat"><span class="gd-stat__label">最低資金残高</span><span class="gd-stat__value">320万円</span></div>
+            <div class="gd-stat gd-stat--good"><span class="gd-stat__label">5年目の営業利益</span><span class="gd-stat__value">1,240万円</span><span class="gd-stat__sub">利益率 18%</span></div>
+            <div class="gd-stat"><span class="gd-stat__label">いちばん少ない資金</span><span class="gd-stat__value">320万円</span><span class="gd-stat__sub">11か月目</span></div>
             <div class="gd-stat gd-stat--danger"><span class="gd-stat__label">1年目の赤字</span><span class="gd-stat__value">−580万円</span></div>
           </div>
         </div>
-        <div class="gd-total">
+        <div class="two">
+          <div class="gd-verdict gd-verdict--warn"><div class="gd-verdict__eyebrow">ひとことで言うと</div><div class="gd-verdict__title" style="font-size:20px">5年のうちに黒字になりません</div><p class="gd-verdict__desc">売上を年2,700万円まで伸ばすと、トントンになります。</p></div>
+          <div class="gd-verdict gd-verdict--danger"><div class="gd-verdict__eyebrow">ひとことで言うと</div><div class="gd-verdict__title" style="font-size:20px">39歳ごろお金が足りなくなりそうです</div><p class="gd-verdict__desc">いちばん少ないときで −2,560万円。</p></div>
+        </div>
+        <div class="demo-h">セクションのまとめ</div>
+        <div class="gd-total" style="margin-top:0">
           <div class="gd-total__title">売上のまとめ（1年目）</div>
           <div class="gd-total__figs">
             <div class="gd-total__fig is-main"><span>売上</span><b>3,780万円</b></div>
@@ -153,50 +287,155 @@
             <div class="gd-total__fig"><span>粗利率</span><b>65%</b></div>
           </div>
         </div>
+        <div class="demo-h">表</div>
         <div class="gd-table-wrap">
           <table class="gd-table">
-            <thead><tr><th>項目</th><th>1年目</th><th>2年目</th><th>3年目</th></tr></thead>
+            <thead><tr><th>万円</th><th>1年目</th><th>2年目</th><th>3年目</th><th>4年目</th><th>5年目</th></tr></thead>
             <tbody>
-              <tr><td>売上</td><td>3,780</td><td>4,520</td><td>5,130</td></tr>
-              <tr class="is-sub"><td>店内飲食</td><td>3,120</td><td>3,700</td><td>4,180</td></tr>
-              <tr><td>営業利益</td><td class="gd-neg">−580</td><td class="gd-pos">310</td><td class="gd-pos">840</td></tr>
-              <tr class="is-sum"><td>期末の資金</td><td>420</td><td>690</td><td>1,410</td></tr>
+              <tr class="is-sum"><td>売上</td><td>3,780</td><td>4,520</td><td>5,130</td><td>5,480</td><td>5,790</td></tr>
+              <tr class="is-sub"><td>店内飲食</td><td class="is-click">3,120</td><td class="is-click">3,700</td><td class="is-click">4,180</td><td class="is-click">4,450</td><td class="is-click">4,690</td></tr>
+              <tr class="is-sub"><td>テイクアウト</td><td class="is-click">660</td><td class="is-click">820</td><td class="is-click">950</td><td class="is-click">1,030</td><td class="is-click">1,100</td></tr>
+              <tr><td>原価</td><td class="gd-neg">−1,320</td><td class="gd-neg">−1,580</td><td class="gd-neg">−1,790</td><td class="gd-neg">−1,910</td><td class="gd-neg">−2,020</td></tr>
+              <tr class="is-sum"><td>営業利益</td><td class="gd-neg">−580</td><td class="gd-pos">310</td><td class="gd-pos">840</td><td class="gd-pos">1,050</td><td class="gd-pos">1,240</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="demo-note">点線の下線がついた数字は、押すと計算の内訳が開く印。年と金額は折り返しません。</p>
+      </div>
+    </section>
+
+    <section class="gd-card" id="charts">
+      <div class="gd-card__head">
+        <div>
+          <h2 class="gd-card__title">グラフ</h2>
+          <p class="gd-card__desc">系列の色は1から順に使い、使い回しません。1〜6は色覚の違いがあっても隣どうしを見分けられることを、ライトとダークの両方で検証しています。</p>
+        </div>
+      </div>
+      <div class="gd-card__body">
+        <div class="swatches" data-vars="--gd-c-1:系列1 --gd-c-2:系列2 --gd-c-3:系列3 --gd-c-4:系列4 --gd-c-5:系列5 --gd-c-6:系列6 --gd-c-7:その他1 --gd-c-8:その他2 --gd-c-pos:プラス --gd-c-neg:マイナス"></div>
+        <div class="demo-h">例: 年ごとの費用の内訳（積み上げ）</div>
+        <svg class="chart-demo" viewBox="0 0 640 250" role="img" aria-label="年ごとの費用の内訳の例" id="stack"></svg>
+        <div class="gd-legend" id="stack-legend"></div>
+        <p class="demo-note">7・8は「その他」用で、使うときは数値ラベルか表を必ず添えます。3（オレンジ）と5（からし色）は白地とのコントラストが低いので、細い線や小さな点には使わず、ラベルを添えます。</p>
       </div>
     </section>
 
     <section class="gd-card" id="other">
       <div class="gd-card__head"><h2 class="gd-card__title">その他</h2></div>
       <div class="gd-card__body gd-stack">
-        <div class="gd-callout gd-callout--accent"><div class="gd-callout__title">保存について</div>入力はこの端末のブラウザだけに保存され、外には送られません。</div>
-        <div class="gd-callout gd-callout--warn">借入の返済が始まる月に資金が足りなくなります。</div>
-        <div class="gd-row"><span class="gd-badge">標準</span><span class="gd-badge gd-badge--accent">楽観</span><span class="gd-badge gd-badge--good">黒字</span><span class="gd-badge gd-badge--danger">資金不足</span></div>
-        <div class="gd-pick">
-          <button class="gd-pick__opt is-on"><span class="gd-pick__title">飲食店</span><span class="gd-pick__desc">客単価×客数。原価率と家賃が鍵。</span></button>
-          <button class="gd-pick__opt"><span class="gd-pick__title">SaaS・サブスク</span><span class="gd-pick__desc">月額×契約数。解約率が鍵。</span></button>
+        <div class="demo-h">お知らせ</div>
+        <div class="gd-callout gd-callout--accent" style="margin-top:-6px"><div class="gd-callout__title">保存について</div>入力はこの端末のブラウザだけに保存され、外には送られません。</div>
+        <div class="gd-callout gd-callout--good">2年目から黒字の見込みです。</div>
+        <div class="gd-callout gd-callout--warn">借入の返済が始まる月に、資金が少なくなります。</div>
+        <div class="gd-callout gd-callout--danger">23か月目に資金が足りなくなりそうです。</div>
+        <div class="demo-h">しるし</div>
+        <div class="gd-row"><span class="gd-badge">標準</span><span class="gd-badge gd-badge--accent">楽観</span><span class="gd-badge gd-badge--good">黒字</span><span class="gd-badge gd-badge--warn">要確認</span><span class="gd-badge gd-badge--danger">資金不足</span></div>
+        <div class="demo-h">進み具合</div>
+        <div class="gd-stack--sm" style="display:flex;flex-direction:column">
+          <div class="gd-bar"><div class="gd-bar__fill" style="width:62%"></div></div>
+          <span class="gd-small gd-muted">損益分岐点の62%</span>
         </div>
-        <div><div class="gd-bar"><div class="gd-bar__fill" style="width:62%"></div></div></div>
+        <div class="demo-h">メニュー</div>
+        <div style="position:relative;height:190px">
+          <div class="gd-menu" style="left:0;right:auto;top:0">
+            <button class="gd-menu__item" type="button"><b>リンクをコピー</b><span>このプランを開けるURL。サーバーには送られません。</span></button>
+            <button class="gd-menu__item" type="button"><b>表を書き出す（CSV）</b><span>Excel・スプレッドシートで開けます。</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gd-card" id="use">
+      <div class="gd-card__head"><h2 class="gd-card__title">使い方</h2></div>
+      <div class="gd-card__body">
+        <div class="demo-h">読み込む（全プロダクト共通の1行）</div>
+        <pre class="gd-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kono-taka/generic-design@1/dist/generic-design.min.css"&gt;</pre>
+        <div class="demo-h">更新が全プロダクトに届くまで</div>
+        <ol style="margin:0;padding-left:1.4em;line-height:2">
+          <li>generic-design の src を直し、version を上げて main に push</li>
+          <li>GitHub Actions がタグ（v1.x.x）を作り、CDN のキャッシュを消す</li>
+          <li>CDN の <code class="gd-kbd">@1</code> が新しい版を配っていることを、同じ Actions が確かめる</li>
+          <li>各プロダクトは作り直さずに、次に開いたときから新しい見た目になる</li>
+        </ol>
+        <p class="demo-note"><code class="gd-kbd">@1</code> の間は、クラス名やトークン名を消したり意味を変えたりしません（足すのはよい）。壊れる変更は <code class="gd-kbd">@2</code> として出し、各プロダクトが自分のタイミングで乗り換えます。</p>
+        <div class="demo-h">使っているプロダクト</div>
+        <div class="gd-table-wrap">
+          <table class="gd-table">
+            <thead><tr><th>プロダクト</th><th style="text-align:left">状態</th></tr></thead>
+            <tbody>
+              <tr><td>事業計画シミュレーター</td><td style="text-align:left"><span class="gd-badge gd-badge--good">適用済み</span></td></tr>
+              <tr><td>ライフプランシミュレーター</td><td style="text-align:left"><span class="gd-badge gd-badge--accent">PR #84 で適用</span></td></tr>
+              <tr><td>Story Drive診断</td><td style="text-align:left"><span class="gd-badge">相談中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </div>
 
-  <footer class="gd-footer">Generic Design — MIT License</footer>
+  <footer class="gd-footer">Generic Design — MIT License — github.com/kono-taka/generic-design</footer>
 </div>
 <script>
-  document.querySelectorAll('.swatches').forEach((box) => {
-    box.innerHTML = box.dataset.vars.split(' ').map((v) => `<div class="sw"><i style="background:var(${v})"></i><div><code>${v}</code></div></div>`).join('');
-  });
-  document.querySelectorAll('.gd-choice').forEach((g) => g.addEventListener('click', (e) => {
-    const b = e.target.closest('.gd-choice__opt'); if (!b) return;
-    g.querySelectorAll('.gd-choice__opt').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', x === b); });
-  }));
-  document.getElementById('theme').onclick = () => {
-    const r = document.documentElement;
-    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    r.dataset.theme = dark ? 'light' : 'dark';
-  };
+  (function () {
+    var root = document.documentElement;
+    function val(v) { return getComputedStyle(root).getPropertyValue(v).trim(); }
+    function paintSwatches() {
+      document.querySelectorAll('.swatches').forEach(function (box) {
+        box.innerHTML = box.dataset.vars.split(' ').map(function (pair) {
+          var i = pair.indexOf(':'); var v = pair.slice(0, i); var label = pair.slice(i + 1);
+          return '<div class="sw"><i style="background:var(' + v + ')"></i><div><b>' + label + '</b><code>' + v + '</code><code>' + val(v) + '</code></div></div>';
+        }).join('');
+      });
+    }
+    function drawStack() {
+      var svg = document.getElementById('stack');
+      var parts = [['原価', '--gd-c-1'], ['人件費', '--gd-c-2'], ['経費', '--gd-c-3'], ['償却', '--gd-c-4']];
+      var data = [[1320, 940, 740, 290], [1580, 950, 800, 140], [1790, 960, 810, 140], [1910, 965, 825, 140], [2020, 975, 840, 140]];
+      var W = 640, H = 250, L = 56, B = 28, T = 10, max = 4000, plot = H - B - T, bw = 64, gap = (W - L - 16 - bw * 5) / 4;
+      var s = '';
+      [0, 1000, 2000, 3000, 4000].forEach(function (t) {
+        var y = T + plot - plot * t / max;
+        s += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y + '" y2="' + y + '" stroke="var(--gd-grid)"/>';
+        s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--gd-ink-muted)">' + t.toLocaleString('ja-JP') + '万</text>';
+      });
+      data.forEach(function (row, i) {
+        var x = L + 8 + i * (bw + gap), acc = 0;
+        row.forEach(function (v, j) {
+          var h = plot * v / max, y = T + plot - plot * (acc + v) / max;
+          var last = j === row.length - 1;
+          s += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + Math.max(0, h - 2) + '" rx="' + (last ? 4 : 0) + '" fill="var(' + parts[j][1] + ')"><title>' + (i + 1) + '年目 ' + parts[j][0] + ' ' + v.toLocaleString('ja-JP') + '万円</title></rect>';
+          acc += v;
+        });
+        s += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--gd-ink-muted)">' + (i + 1) + '年目</text>';
+      });
+      svg.innerHTML = s;
+      document.getElementById('stack-legend').innerHTML = parts.map(function (p) {
+        return '<span class="gd-legend__item"><span class="gd-legend__swatch" style="background:var(' + p[1] + ')"></span>' + p[0] + '</span>';
+      }).join('');
+    }
+    document.querySelectorAll('.gd-choice').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-choice__opt'); if (!b) return;
+        g.querySelectorAll('.gd-choice__opt').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+      });
+    });
+    document.querySelectorAll('.gd-pick').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-pick__opt'); if (!b) return;
+        g.querySelectorAll('.gd-pick__opt').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      });
+    });
+    document.querySelectorAll('.gd-help__btn').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); b.parentElement.classList.toggle('is-open'); });
+    });
+    var btn = document.getElementById('theme');
+    function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+    function label() { btn.textContent = isDark() ? 'ライトで見る' : 'ダークで見る'; }
+    btn.addEventListener('click', function () { root.dataset.theme = isDark() ? 'light' : 'dark'; label(); paintSwatches(); });
+    new MutationObserver(function () { label(); paintSwatches(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { label(); paintSwatches(); });
+    label(); paintSwatches(); drawStack();
+  })();
 </script>
 </body>
 </html>

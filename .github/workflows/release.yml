@@ -1,21 +1,38 @@
-# v1.2.3 のようなタグを push すると、jsDelivr のキャッシュを消して、
-# @1 を読んでいる全プロダクトにすぐ反映させる。
+# main に push されたとき、package.json の version のタグ（例 v1.2.0）がまだ無ければ作る。
+# そのあと jsDelivr のキャッシュを消して、@1 を読んでいる全プロダクトにすぐ反映させる。
+# → DSを更新するときは「package.json の version を上げて main に push」するだけでよい。
 name: release
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  purge:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: dist が src から作り直されているか確認
         run: |
           node build.mjs
           git diff --exit-code dist || (echo "dist が古いです。npm run build してからコミットしてください" && exit 1)
-      - name: jsDelivr のキャッシュを消す
+      - name: タグを作る
+        id: tag
         run: |
+          V="v$(node -p "require('./package.json').version")"
+          if git rev-parse "$V" >/dev/null 2>&1; then
+            echo "$V は作成済み"; echo "created=false" >> "$GITHUB_OUTPUT"
+          else
+            git tag "$V" && git push origin "$V"
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: jsDelivr のキャッシュを消す
+        if: steps.tag.outputs.created == 'true'
+        run: |
+          sleep 20
           MAJOR=$(node -p "require('./package.json').version.split('.')[0]")
           for f in generic-design.css generic-design.min.css tokens.css base.css components.css tailwind.css tokens.js; do
             for v in "@${MAJOR}" "@latest" ""; do

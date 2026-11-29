@@ -84,13 +84,14 @@ SVG の `fill` / `stroke` には `"var(--gd-c-1)"` をそのまま渡せる。�
 | クラス名の変更・削除、トークン名の変更 | `v2.0.0` | 各プロダクトが `@2` に書き換えたときだけ |
 
 ```bash
-# src/ を直す → 見本で確認 → ビルド → 版を上げてタグ
-npm run build
-npm version minor        # package.json の version を上げてタグ v1.x.0 を作る
-npm run build && git commit -am "build" ; git push --follow-tags
+# 1. src/ を直して、見本（npm run docs）で確認
+# 2. package.json の version を上げる（例 1.0.0 → 1.1.0）
+npm version minor --no-git-tag-version
+# 3. ビルドして main に push
+npm run build && git commit -am "v1.1.0: ○○を追加" && git push
 ```
 
-タグを push すると GitHub Actions（`.github/workflows/release.yml`）が jsDelivr のキャッシュを消すので、数分で全プロダクトに反映される。
+main に push すると GitHub Actions（`.github/workflows/release.yml`）が `v1.1.0` のタグを作り、jsDelivr のキャッシュを消すので、数分で全プロダクトに反映される。version を上げずに push した場合はタグを作らない（反映もされない）ので、文言の修正だけなどはそれで良い。
 
 **決まりごと**: `@1` の間は、既存のクラス名・トークン名を消したり意味を変えたりしない（足すのはよい）。
 

@@ -15,6 +15,9 @@
       var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
       var items = links.map(function (a) { return { a: a, el: document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))) }; })
         .filter(function (x) { return x.el; });
+      links.forEach(function (a) {
+        a.addEventListener("click", function () { nav.__gdLock = { a: a, until: Date.now() + 1500 }; swimTo(nav, a, false); });
+      });
       var ticking = false;
       function update() {
         ticking = false;
@@ -22,8 +25,11 @@
         items.forEach(function (x, i) { if (x.el.getBoundingClientRect().top <= line) cur = i; });
         var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         if (atEnd) cur = items.length - 1;
-        if (nav.__gdCur !== undefined && cur !== nav.__gdCur && cur >= 0)
-          swim(nav, nav.__gdCur >= 0 ? items[nav.__gdCur].a : null, items[cur].a);
+        if (nav.__gdCur !== undefined && cur !== nav.__gdCur && cur >= 0) {
+          var lock = nav.__gdLock;
+          if (lock && (Date.now() > lock.until || items[cur].a === lock.a)) nav.__gdLock = lock = null;
+          swimTo(nav, lock ? lock.a : items[cur].a, nav.__gdCur < 0);
+        }
         nav.__gdCur = cur;
         items.forEach(function (x, i) {
           if (i === cur) x.a.setAttribute("aria-current", "location"); else x.a.removeAttribute("aria-current");
@@ -44,47 +50,45 @@
       update();
     });
   }
-  /* 目次の下線が動くとき: 前の項目から次の項目へ、波打ちながら泳いで移り、着いたらまっすぐな下線に落ち着く。
-   * 初めて出るときは、その場で波打ちながら伸びる。セクションの区切りの波線と同じ仲間だと伝えるため。 */
+  /* 目次の下線が動くとき: 1本の下線が、今の項目をばねのように追いかける。
+   * 動いている間だけ速さに応じて波打って少し伸び、止まるとまっすぐな下線に落ち着く。
+   * 一気にスクロールして項目をいくつもまたいでも、行き先が変わるだけで動きは途切れない。
+   * 目次を押したときは、途中の項目に寄り道せず、押した項目へまっすぐ泳ぐ。 */
   var SVGNS = "http://www.w3.org/2000/svg";
-  function linkBox(a) { return { x: a.offsetLeft + a.offsetWidth / 2, y: a.offsetTop + a.offsetHeight }; }
-  function swim(nav, from, to) {
-    if (reduce || !window.requestAnimationFrame) return;
-    var host = to.offsetParent; if (!host) return;
-    var st = nav.__gdWave || (nav.__gdWave = {});
-    if (st.raf) cancelAnimationFrame(st.raf);
-    if (st.svg) st.svg.remove();
-    nav.querySelectorAll(".is-waving").forEach(function (x) { x.classList.remove("is-waving"); });
-    var b1 = linkBox(to), x0 = st.moving ? st.x : (from ? linkBox(from).x : b1.x), dx = b1.x - x0;
-    var U = 18, H = 12, N = 48, dist = Math.abs(dx);
-    var dur = from || st.moving ? 650 + Math.min(450, dist * 1.2) : 950;
-    var stretch = Math.min(dist * 0.5, 90);
+  function centerOf(a) { return a.offsetLeft + a.offsetWidth / 2; }
+  function swimTo(nav, to, first) {
+    if (reduce || !window.requestAnimationFrame || !to.offsetParent || !nav.classList.contains("gd-toc")) return;
+    var st = nav.__gdWave || (nav.__gdWave = { x: centerOf(to), v: 0, boost: 0, grow: 1, phase: 0 });
+    st.to = to;
+    if (first) { st.x = centerOf(to); st.v = 0; st.boost = 2.6; st.grow = 0; }
+    if (st.raf) return;
+    var host = to.offsetParent;
     var svg = document.createElementNS(SVGNS, "svg"), path = document.createElementNS(SVGNS, "path");
     svg.setAttribute("class", "gd-toc__wave"); svg.setAttribute("aria-hidden", "true");
-    svg.appendChild(path); host.appendChild(svg);
-    to.classList.add("is-waving"); if (from) from.classList.add("is-waving");
-    st.svg = svg; st.moving = true;
-    var t0 = null;
+    svg.appendChild(path); host.appendChild(svg); nav.classList.add("is-swimming");
+    var last = null, K = 140, C = 2 * Math.sqrt(140) * 0.9, U = 18, H = 12, N = 48, pad = 4;
     function frame(now) {
-      if (t0 === null) t0 = now;
-      var t = Math.min(1, (now - t0) / dur);
-      var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;       /* 移動: ゆっくり出て、ゆっくり着く */
-      var grow = dist ? 1 : 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);      /* その場で出るときは伸びる */
-      var w = (U + stretch * Math.sin(Math.PI * Math.min(1, t * 1.1))) * grow; /* 泳ぐ間は少し長くなる */
-      var amp = 2.8 * Math.pow(1 - t, 1.6) * Math.min(1, t * 6 + (dist ? 0.4 : 1));
-      var cx = x0 + dx * e, phase = t * Math.PI * (4 + dist / 60);
-      st.x = cx;
-      var left = cx - w / 2, pad = 4, d = "";
+      var dt = last === null ? 1 / 60 : Math.min(0.05, (now - last) / 1000); last = now;
+      var a = st.to, target = centerOf(a);
+      var acc = K * (target - st.x) - C * st.v;          /* ばね: 行き先へ引かれ、速さに応じて減速 */
+      st.v += acc * dt; st.x += st.v * dt;
+      st.boost *= Math.exp(-3.2 * dt);                    /* その場で出たときの揺れは静まっていく */
+      st.grow += (1 - st.grow) * Math.min(1, dt * 7);
+      var speed = Math.abs(st.v);
+      var amp = Math.min(3, speed / 140 + st.boost);
+      var w = (U + Math.min(64, speed * 0.07)) * st.grow;
+      st.phase += dt * (5 + speed / 40);
+      var d = "";
       for (var i = 0; i <= N; i++) {
-        var x = w * i / N, y = H / 2 + amp * Math.sin((x / 9) * Math.PI * 2 - phase);
+        var x = w * i / N, y = H / 2 + amp * Math.sin((x / 9) * Math.PI * 2 - st.phase);
         d += (i ? "L" : "M") + (x + pad).toFixed(2) + " " + y.toFixed(2);
       }
       svg.setAttribute("width", String(w + pad * 2)); svg.setAttribute("height", String(H));
-      svg.style.left = (left - pad) + "px"; svg.style.top = (b1.y - 5 - H / 2) + "px";
+      svg.style.left = (st.x - w / 2 - pad) + "px"; svg.style.top = (a.offsetTop + a.offsetHeight - 5 - H / 2) + "px";
       path.setAttribute("d", d);
-      if (t < 1) st.raf = requestAnimationFrame(frame);
-      else { svg.remove(); st.svg = null; st.moving = false; st.raf = 0;
-        to.classList.remove("is-waving"); if (from) from.classList.remove("is-waving"); }
+      if (Math.abs(target - st.x) < 0.3 && speed < 4 && st.boost < 0.05 && st.grow > 0.98) {
+        st.x = target; st.v = 0; st.raf = 0; svg.remove(); nav.classList.remove("is-swimming");
+      } else st.raf = requestAnimationFrame(frame);
     }
     st.raf = requestAnimationFrame(frame);
   }

@@ -516,11 +516,11 @@
 }
 .gd-toc__link[aria-current="location"], .gd-toc__link.is-current { color: var(--gd-ink); font-weight: 600; }
 .gd-toc__link[aria-current="location"]::after, .gd-toc__link.is-current::after { width: 18px; }
-/* 下線が移るときの波（generic-design.js が描く）。前の項目から次の項目へ泳いで移る。その間は ::after を隠し、着いたらまっすぐな下線に入れ替わる */
+/* 下線が移るときの波（generic-design.js が描く）。1本の下線がばねのように今の項目を追いかけ、動く間だけ波打つ。その間は ::after を隠し、止まったらまっすぐな下線に入れ替わる */
 .gd-toc__list { position: relative; }
 .gd-toc__wave { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
 .gd-toc__wave path { fill: none; stroke: var(--gd-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.gd-toc__link.is-waving::after { transition: none; opacity: 0; }
+.gd-toc.is-swimming .gd-toc__link::after, .is-swimming .gd-toc__link::after { transition: none; opacity: 0; }
 .gd-toc__progress {
   height: 2px; background: var(--gd-accent); transform-origin: left center;
   transform: scaleX(var(--gd-progress, 0)); transition: transform .1s linear;

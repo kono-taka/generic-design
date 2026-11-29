@@ -21,7 +21,7 @@
   --gd-ink-faint: #a3a3a3;     /* 目盛り・無効 */
   --gd-line: #e6e6e6;          /* 区切り線 */
   --gd-line-strong: #cccccc;   /* 入力欄の枠 */
-  --gd-rule-block: var(--gd-ink);   /* ブロックを区切る線（濃い）。v1.3.0 */
+  --gd-rule-block: #8c8c8c;        /* ブロックを区切る波線（中の線より濃いグレー）。v1.3.0 */
   --gd-rule: var(--gd-line);         /* ブロックの中を区切る線（淡い）。v1.3.0 */
   --gd-grid: #f0f0f0;          /* グラフの目盛り線 */
   --gd-field: #ffffff;         /* 入力欄の地（v1.2.0 で追加。今は白い面と同じ） */

@@ -7,38 +7,38 @@
  *   何も指定しない → 端末の設定（ライト/ダーク）に従う
  *   <html data-theme="light"> / <html data-theme="dark"> → 固定
  * ブランド色の上書き（プロダクトごと）:
- *   :root { --gd-accent: #...; --gd-accent-weak: #dde5d0; }  ※ダーク側も上書きする
+ *   :root { --gd-accent: #...; --gd-accent-weak: #...; }  ※ダーク側も上書きする
  */
 
 :root {
-  /* ---- 面と文字（白い紙の上に、生成りがかった薄いグレーの「トレー」を置く。枠線は使わない） ---- */
-  --gd-bg: #ffffff;
-  --gd-surface: #f5f4f1;
-  --gd-surface-2: #ebe9e4;     /* カードの中の面（数字のタイル・選択肢など）。白は入力欄専用 */
-  --gd-surface-3: #e2dfd9;     /* さらに一段沈んだ面 */
-  --gd-ink: #262523;           /* 本文 */
-  --gd-ink-muted: #6f6c66;     /* 補足・ラベル */
-  --gd-ink-faint: #a5a29b;     /* 目盛り・無効 */
-  --gd-line: #e4e1db;          /* 区切り線 */
-  --gd-line-strong: #cfcbc3;   /* 入力欄の枠 */
-  --gd-grid: #e9e6e0;          /* グラフの目盛り線 */
-  --gd-field: #ffffff;         /* 入力欄。白い箱＝入れられる場所 */
+  /* ---- 面と文字（モノトーン。色みのない白とグレー、区切りは細い線だけ） ---- */
+  --gd-bg: #f9f9f9;
+  --gd-surface: #ffffff;
+  --gd-surface-2: #f5f5f5;     /* カードの中の面・入力欄 */
+  --gd-surface-3: #ececec;     /* さらに一段沈んだ面 */
+  --gd-ink: #222222;           /* 本文 */
+  --gd-ink-muted: #707070;     /* 補足・ラベル */
+  --gd-ink-faint: #a3a3a3;     /* 目盛り・無効 */
+  --gd-line: #e6e6e6;          /* 区切り線 */
+  --gd-line-strong: #cccccc;   /* 入力欄の枠 */
+  --gd-grid: #f0f0f0;          /* グラフの目盛り線 */
+  --gd-field: #ffffff;         /* 入力欄の地（v1.2.0 で追加。今は白い面と同じ） */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
   /* ---- ブランド（アース系のくすんだ緑。色を使うのはここと状態とグラフだけ） ---- */
   --gd-accent: #5a6b48;
   --gd-accent-strong: #475638;
-  --gd-accent-weak: #dde5d0;
+  --gd-accent-weak: #f0f2ea;
 
   /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
   --gd-good: #5a6b48;
-  --gd-good-weak: #dde5d0;
+  --gd-good-weak: #f0f2ea;
   --gd-warn: #9a6414;
   --gd-warn-weak: #f5ecdc;
   --gd-danger: #a3482f;
   --gd-danger-weak: #f5e6df;
-  --gd-info: #6f6c66;
-  --gd-info-weak: #f5f4f1;
+  --gd-info: #707070;
+  --gd-info-weak: #f5f5f5;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
    * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は彩度を抑えた土の色。色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
@@ -89,11 +89,11 @@
   --gd-gap-section: 32px;      /* カードとカードの間 */
   --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
 
-  /* ---- 角丸: やわらかめ。大きな面ほど丸く、押すものはまるごと丸い（ピル） ---- */
-  --gd-radius-lg: 16px;
-  --gd-radius-md: 12px;
-  --gd-radius-sm: 10px;
-  --gd-radius-xs: 8px;
+  /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
+  --gd-radius-lg: 10px;
+  --gd-radius-md: 8px;
+  --gd-radius-sm: 6px;
+  --gd-radius-xs: 4px;
   --gd-radius-pill: 999px;
 
   /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */
@@ -128,7 +128,7 @@
     --gd-line: #353535;
     --gd-line-strong: #555555;
     --gd-grid: #282828;
-    --gd-field: #2e2e2e;
+    --gd-field: var(--gd-surface);
     --gd-on-accent: #1c2216;
     --gd-accent: #a8ba8e;
     --gd-accent-strong: #c2d1ac;
@@ -170,7 +170,7 @@
   --gd-line: #353535;
   --gd-line-strong: #555555;
   --gd-grid: #282828;
-  --gd-field: #2e2e2e;
+  --gd-field: var(--gd-surface);
     --gd-on-accent: #1c2216;
   --gd-accent: #a8ba8e;
   --gd-accent-strong: #c2d1ac;

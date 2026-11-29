@@ -22,6 +22,8 @@
         items.forEach(function (x, i) { if (x.el.getBoundingClientRect().top <= line) cur = i; });
         var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         if (atEnd) cur = items.length - 1;
+        if (nav.__gdCur !== undefined && cur !== nav.__gdCur && cur >= 0) wiggle(items[cur].a);
+        nav.__gdCur = cur;
         items.forEach(function (x, i) {
           if (i === cur) x.a.setAttribute("aria-current", "location"); else x.a.removeAttribute("aria-current");
           x.a.classList.toggle("is-read", i < cur);
@@ -41,6 +43,36 @@
       update();
     });
   }
+  /* 目次の下線が出るとき: 波打ちながら伸びて、まっすぐな下線に落ち着く（セクションの波線と同じ仲間だと伝える） */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function wiggle(a) {
+    if (reduce || !window.requestAnimationFrame) return;
+    var old = a.querySelector(".gd-toc__wave"); if (old) old.remove();
+    var W = 18, H = 10, N = 36, dur = 950;
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("class", "gd-toc__wave"); svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", String(W + 4)); svg.setAttribute("height", String(H));
+    svg.setAttribute("viewBox", "-2 0 " + (W + 4) + " " + H);
+    var path = document.createElementNS(SVGNS, "path");
+    svg.appendChild(path); a.appendChild(svg); a.classList.add("is-waving");
+    var t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      var grow = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);   /* 前半で伸びる */
+      var amp = 2.6 * Math.pow(1 - t, 2);                      /* だんだん静まる */
+      var w = W * grow, x0 = (W - w) / 2, phase = t * Math.PI * 3, d = "";
+      for (var i = 0; i <= N; i++) {
+        var x = x0 + w * i / N, y = H / 2 + amp * Math.sin((x / 9) * Math.PI * 2 - phase);
+        d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+      }
+      path.setAttribute("d", d);
+      if (t < 1 && a.getAttribute("aria-current") === "location") requestAnimationFrame(frame);
+      else { svg.remove(); a.classList.remove("is-waving"); }
+    }
+    requestAnimationFrame(frame);
+  }
+
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* タブの下線をすべらせる */

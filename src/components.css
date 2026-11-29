@@ -516,6 +516,10 @@
 }
 .gd-toc__link[aria-current="location"], .gd-toc__link.is-current { color: var(--gd-ink); font-weight: 600; }
 .gd-toc__link[aria-current="location"]::after, .gd-toc__link.is-current::after { width: 18px; }
+/* 下線が出る瞬間の波（generic-design.js が描く）。波の間は ::after を隠し、終わるとまっすぐな下線に入れ替わる */
+.gd-toc__wave { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.gd-toc__wave path { fill: none; stroke: var(--gd-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gd-toc__link.is-waving::after { transition: none; opacity: 0; }
 .gd-toc__progress {
   height: 2px; background: var(--gd-accent); transform-origin: left center;
   transform: scaleX(var(--gd-progress, 0)); transition: transform .1s linear;

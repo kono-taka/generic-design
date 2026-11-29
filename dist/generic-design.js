@@ -50,33 +50,45 @@
       update();
     });
   }
-  /* 目次の下線が動くとき: 1本の下線が、今の項目をばねのように追いかける。
-   * 動いている間だけ速さに応じて波打って少し伸び、止まるとまっすぐな下線に落ち着く。
+  /* 目次の下線が動くとき: 前の端（頭）が先に次の項目へ向かい、後ろの端（しっぽ）が少し遅れて追いつく。
+   * どちらの端も行き先の反対側へは戻らないので、動き出しに後ろへはみ出さない。
+   * 動いている間だけ波打ち、止まるとまっすぐな下線に落ち着く。
    * 一気にスクロールして項目をいくつもまたいでも、行き先が変わるだけで動きは途切れない。
    * 目次を押したときは、途中の項目に寄り道せず、押した項目へまっすぐ泳ぐ。 */
   var SVGNS = "http://www.w3.org/2000/svg";
   function centerOf(a) { return a.offsetLeft + a.offsetWidth / 2; }
+  function spring(p, target, k, dt) {                      /* 行き過ぎない（臨界減衰の）ばね */
+    var c = 2 * Math.sqrt(k), acc = k * (target - p.x) - c * p.v;
+    p.v += acc * dt; p.x += p.v * dt;
+  }
   function swimTo(nav, to, first) {
     if (reduce || !window.requestAnimationFrame || !to.offsetParent || !nav.classList.contains("gd-toc")) return;
-    var st = nav.__gdWave || (nav.__gdWave = { x: centerOf(to), v: 0, boost: 0, grow: 1, phase: 0 });
+    var st = nav.__gdWave;
+    if (!st) st = nav.__gdWave = { head: { x: 0, v: 0 }, tail: { x: 0, v: 0 }, boost: 0, grow: 1, phase: 0, raf: 0 };
+    if (!st.init || first) {
+      var x0 = centerOf(to); st.init = true;
+      st.head.x = st.tail.x = x0; st.head.v = st.tail.v = 0; st.boost = first ? 2.6 : 0; st.grow = first ? 0 : 1;
+    }
     st.to = to;
-    if (first) { st.x = centerOf(to); st.v = 0; st.boost = 2.6; st.grow = 0; }
     if (st.raf) return;
     var host = to.offsetParent;
     var svg = document.createElementNS(SVGNS, "svg"), path = document.createElementNS(SVGNS, "path");
     svg.setAttribute("class", "gd-toc__wave"); svg.setAttribute("aria-hidden", "true");
     svg.appendChild(path); host.appendChild(svg); nav.classList.add("is-swimming");
-    var last = null, K = 140, C = 2 * Math.sqrt(140) * 0.9, U = 18, H = 12, N = 48, pad = 4;
+    var last = null, U = 18, H = 12, N = 48, pad = 4, MAXGAP = 80;
     function frame(now) {
-      var dt = last === null ? 1 / 60 : Math.min(0.05, (now - last) / 1000); last = now;
+      var dt = last === null ? 1 / 60 : Math.min(0.04, (now - last) / 1000); last = now;
       var a = st.to, target = centerOf(a);
-      var acc = K * (target - st.x) - C * st.v;          /* ばね: 行き先へ引かれ、速さに応じて減速 */
-      st.v += acc * dt; st.x += st.v * dt;
-      st.boost *= Math.exp(-3.2 * dt);                    /* その場で出たときの揺れは静まっていく */
+      spring(st.head, target, 260, dt);                    /* 頭は速く */
+      spring(st.tail, target, 70, dt);                     /* しっぽはゆっくり */
+      var gap = st.head.x - st.tail.x;                     /* 伸びすぎたら、しっぽを引っぱる */
+      if (Math.abs(gap) > MAXGAP) { st.tail.x = st.head.x - Math.sign(gap) * MAXGAP; }
+      st.boost *= Math.exp(-3.2 * dt);
       st.grow += (1 - st.grow) * Math.min(1, dt * 7);
-      var speed = Math.abs(st.v);
-      var amp = Math.min(3, speed / 140 + st.boost);
-      var w = (U + Math.min(64, speed * 0.07)) * st.grow;
+      var speed = Math.abs(st.head.v);
+      var amp = Math.min(3, speed / 160 + st.boost);
+      var lo = Math.min(st.head.x, st.tail.x) - U / 2, hi = Math.max(st.head.x, st.tail.x) + U / 2;
+      var mid = (lo + hi) / 2, w = (hi - lo) * st.grow;
       st.phase += dt * (5 + speed / 40);
       var d = "";
       for (var i = 0; i <= N; i++) {
@@ -84,10 +96,12 @@
         d += (i ? "L" : "M") + (x + pad).toFixed(2) + " " + y.toFixed(2);
       }
       svg.setAttribute("width", String(w + pad * 2)); svg.setAttribute("height", String(H));
-      svg.style.left = (st.x - w / 2 - pad) + "px"; svg.style.top = (a.offsetTop + a.offsetHeight - 5 - H / 2) + "px";
+      svg.style.left = (mid - w / 2 - pad) + "px"; svg.style.top = (a.offsetTop + a.offsetHeight - 5 - H / 2) + "px";
       path.setAttribute("d", d);
-      if (Math.abs(target - st.x) < 0.3 && speed < 4 && st.boost < 0.05 && st.grow > 0.98) {
-        st.x = target; st.v = 0; st.raf = 0; svg.remove(); nav.classList.remove("is-swimming");
+      var settled = Math.abs(target - st.head.x) < 0.3 && Math.abs(target - st.tail.x) < 0.3 &&
+        speed < 4 && Math.abs(st.tail.v) < 4 && st.boost < 0.05 && st.grow > 0.98;
+      if (settled) {
+        st.head.x = st.tail.x = target; st.head.v = st.tail.v = 0; st.raf = 0; svg.remove(); nav.classList.remove("is-swimming");
       } else st.raf = requestAnimationFrame(frame);
     }
     st.raf = requestAnimationFrame(frame);

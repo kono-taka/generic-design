@@ -320,23 +320,23 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 
 /* =========================================================
  * ボタン（押す）
- *   既定 = 丸い灰色の塗り（四角い枠の入力欄と見分ける） / --primary = 大事な操作（緑の塗り）
+ *   既定 = 丸い形に枠線（四角い入力欄と形で見分ける） / --primary = 大事な操作（緑の塗り）
  *   --danger = 削除（赤い文字） / --link = 文字だけ / --sm = 小さめ
  * ========================================================= */
 .gd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 44px; padding: 10px 24px; border-radius: var(--gd-radius-pill);
-  border: 1px solid transparent; background: var(--gd-surface-3); color: var(--gd-ink);
+  border: 1px solid var(--gd-line-strong); background: var(--gd-surface); color: var(--gd-ink);
   box-shadow: var(--gd-shadow-ctl); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2;
   white-space: nowrap; text-decoration: none; transition: border-color .12s ease, background .12s ease, filter .12s ease;
 }
-.gd-btn:hover { background: color-mix(in srgb, var(--gd-surface-3) 82%, var(--gd-ink)); color: var(--gd-ink); }
+.gd-btn:hover { border-color: var(--gd-ink); background: var(--gd-surface-2); color: var(--gd-ink); }
 .gd-btn:disabled, .gd-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.gd-btn--primary { background: var(--gd-accent); color: var(--gd-on-accent); }
-.gd-btn--primary:hover { background: var(--gd-accent-strong); color: var(--gd-on-accent); }
+.gd-btn--primary { background: var(--gd-accent); border-color: var(--gd-accent); color: var(--gd-on-accent); }
+.gd-btn--primary:hover { background: var(--gd-accent-strong); border-color: var(--gd-accent-strong); color: var(--gd-on-accent); }
 .gd-btn--danger { color: var(--gd-danger); }
-.gd-btn--danger:hover { background: var(--gd-danger-weak); color: var(--gd-danger); }
-.gd-btn--ghost { background: transparent; box-shadow: none; }
+.gd-btn--danger:hover { border-color: var(--gd-danger); background: var(--gd-danger-weak); color: var(--gd-danger); }
+.gd-btn--ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .gd-btn--ghost:hover { background: var(--gd-surface-2); }
 .gd-btn--sm { min-height: 36px; padding: 6px 16px; font-size: 15px; }
 .gd-btn--block { width: 100%; }
@@ -349,10 +349,10 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-add {
   display: inline-flex; align-items: center; gap: 6px; margin-top: var(--gd-space-6);
   min-height: 42px; padding: 8px 22px; border-radius: var(--gd-radius-pill);
-  border: 1px solid transparent; background: var(--gd-accent-weak); box-shadow: var(--gd-shadow-ctl);
+  border: 1px solid var(--gd-accent); background: var(--gd-surface); box-shadow: var(--gd-shadow-ctl);
   color: var(--gd-accent); font-size: 16px; font-weight: 700; white-space: nowrap;
 }
-.gd-add:hover { border-color: var(--gd-accent); background: var(--gd-accent-weak); }
+.gd-add:hover { background: var(--gd-accent-weak); }
 .gd-add-row { display: flex; flex-wrap: wrap; gap: var(--gd-space-3); margin-top: var(--gd-space-6); }
 .gd-add-row > .gd-add { margin-top: 0; }
 

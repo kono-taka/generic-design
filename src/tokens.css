@@ -7,53 +7,54 @@
  *   何も指定しない → 端末の設定（ライト/ダーク）に従う
  *   <html data-theme="light"> / <html data-theme="dark"> → 固定
  * ブランド色の上書き（プロダクトごと）:
- *   :root { --gd-accent: #...; --gd-accent-weak: #...; }  ※ダーク側も上書きする
+ *   :root { --gd-accent: #...; --gd-accent-weak: #dde5d0; }  ※ダーク側も上書きする
  */
 
 :root {
-  /* ---- 面と文字（温かみのあるグレーの地に白いカード） ---- */
-  --gd-bg: #f6f5f3;
-  --gd-surface: #ffffff;
-  --gd-surface-2: #f6f5f3;     /* カードの中の面・入力欄 */
-  --gd-surface-3: #eeece8;     /* さらに一段沈んだ面 */
-  --gd-ink: #23221f;           /* 本文 */
-  --gd-ink-muted: #6b6a66;     /* 補足・ラベル */
-  --gd-ink-faint: #9a9892;     /* 目盛り・無効 */
-  --gd-line: #d6d4cf;          /* 区切り線 */
-  --gd-line-strong: #b9b6af;   /* 入力欄の枠 */
-  --gd-grid: #eae8e4;          /* グラフの目盛り線 */
+  /* ---- 面と文字（白い紙の上に、生成りがかった薄いグレーの「トレー」を置く。枠線は使わない） ---- */
+  --gd-bg: #ffffff;
+  --gd-surface: #f5f4f1;
+  --gd-surface-2: #ebe9e4;     /* カードの中の面（数字のタイル・選択肢など）。白は入力欄専用 */
+  --gd-surface-3: #e2dfd9;     /* さらに一段沈んだ面 */
+  --gd-ink: #262523;           /* 本文 */
+  --gd-ink-muted: #6f6c66;     /* 補足・ラベル */
+  --gd-ink-faint: #a5a29b;     /* 目盛り・無効 */
+  --gd-line: #e4e1db;          /* 区切り線 */
+  --gd-line-strong: #cfcbc3;   /* 入力欄の枠 */
+  --gd-grid: #e9e6e0;          /* グラフの目盛り線 */
+  --gd-field: #ffffff;         /* 入力欄。白い箱＝入れられる場所 */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
-  /* ---- ブランド（セージグリーン） ---- */
-  --gd-accent: #4c6b5d;
-  --gd-accent-strong: #3d5a4d;
-  --gd-accent-weak: #e9efeb;
+  /* ---- ブランド（アース系のくすんだ緑。色を使うのはここと状態とグラフだけ） ---- */
+  --gd-accent: #5a6b48;
+  --gd-accent-strong: #475638;
+  --gd-accent-weak: #dde5d0;
 
-  /* ---- 状態 ---- */
-  --gd-good: #3f7d63;
-  --gd-good-weak: #e6f1eb;
-  --gd-warn: #a8701f;
-  --gd-warn-weak: #f8efe0;
-  --gd-danger: #b4534a;
-  --gd-danger-weak: #f8eceb;
-  --gd-info: #4f7397;
-  --gd-info-weak: #e8eef5;
+  /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
+  --gd-good: #5a6b48;
+  --gd-good-weak: #dde5d0;
+  --gd-warn: #9a6414;
+  --gd-warn-weak: #f5ecdc;
+  --gd-danger: #a3482f;
+  --gd-danger-weak: #f5e6df;
+  --gd-info: #6f6c66;
+  --gd-info-weak: #f5f4f1;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
-   * 1〜6 は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
+   * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は彩度を抑えた土の色。色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
    * 7・8 は「その他」用。使うときは直接ラベルか表を必ず添える。
-   * 3（オレンジ）と5（からし色）は白地とのコントラストが3:1未満なので、数値ラベルか表を添える。 */
-  --gd-c-1: #2a8c5c;
-  --gd-c-2: #3f7fc4;
-  --gd-c-3: #e07a3f;
-  --gd-c-4: #7a5fc9;
-  --gd-c-5: #d29a12;
-  --gd-c-6: #c2507a;
-  --gd-c-7: #1f9aa3;
-  --gd-c-8: #8c8577;
+   * 淡い色なので、1・3・5 は白地とのコントラストが3:1未満。線は2px以上にし、数値ラベルか表を添える。 */
+  --gd-c-1: #7ca765;
+  --gd-c-2: #5f97cf;
+  --gd-c-3: #de9371;
+  --gd-c-4: #9b7cbe;
+  --gd-c-5: #cfac61;
+  --gd-c-6: #cc7d96;
+  --gd-c-7: #6aa29f;
+  --gd-c-8: #a3a3a3;
   /* プラス・マイナス（利益と損失など、正負の向き） */
-  --gd-c-pos: #3d8b67;
-  --gd-c-neg: #d0645a;
+  --gd-c-pos: #7ca765;
+  --gd-c-neg: #cd7769;
 
   /* ---- 文字 ---- */
   --gd-font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
@@ -61,17 +62,17 @@
   --gd-font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
   --gd-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --gd-text-xs: 12.5px;
-  --gd-text-sm: 14px;
-  --gd-text-md: 16px;
-  --gd-text-lg: 18px;
-  --gd-text-xl: 21px;
-  --gd-text-2xl: 26px;
-  --gd-text-3xl: 34px;
-  --gd-leading: 1.65;
+  --gd-text-xs: 13.5px;
+  --gd-text-sm: 15px;
+  --gd-text-md: 17px;
+  --gd-text-lg: 19px;
+  --gd-text-xl: 23px;
+  --gd-text-2xl: 29px;
+  --gd-text-3xl: 38px;
+  --gd-leading: 1.75;
   --gd-leading-tight: 1.3;
 
-  /* ---- 余白（4の倍数） ---- */
+  /* ---- 余白（4の倍数。全体に広めに取る） ---- */
   --gd-space-1: 4px;
   --gd-space-2: 8px;
   --gd-space-3: 12px;
@@ -80,106 +81,120 @@
   --gd-space-6: 24px;
   --gd-space-8: 32px;
   --gd-space-10: 40px;
+  --gd-space-12: 48px;
+  --gd-space-16: 64px;
 
-  /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
-  --gd-radius-lg: 24px;
-  --gd-radius-md: 18px;
-  --gd-radius-sm: 12px;
+  /* ---- 余白の使いどころ（広めが基本。詰めたくなったら、要素を減らす） ---- */
+  --gd-pad-card: 28px;         /* カードの内側 */
+  --gd-gap-section: 32px;      /* カードとカードの間 */
+  --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
+
+  /* ---- 角丸: やわらかめ。大きな面ほど丸く、押すものはまるごと丸い（ピル） ---- */
+  --gd-radius-lg: 16px;
+  --gd-radius-md: 12px;
+  --gd-radius-sm: 10px;
   --gd-radius-xs: 8px;
   --gd-radius-pill: 999px;
 
-  /* ---- 影 ---- */
-  --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.12);
+  /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */
+  --gd-shadow: none;
+  --gd-shadow-ctl: none;
+  --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.10);
   --gd-focus: 0 0 0 3px color-mix(in srgb, var(--gd-accent) 28%, transparent);
 
   /* ---- 寸法 ---- */
-  --gd-control-h: 46px;
+  --gd-control-h: 48px;
   --gd-content-max: 1200px;
   --gd-reading-max: 760px;
 
   color-scheme: light;
 }
 
+/* 狭い画面では、カードの内側とカード間だけ少し詰める */
+@media (max-width: 640px) {
+  :root { --gd-pad-card: 20px; --gd-gap-section: 24px; }
+}
+
 /* ダーク（端末設定。data-theme="light" のときは適用しない） */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --gd-bg: #111110;
-    --gd-surface: #1c1c1b;
-    --gd-surface-2: #262624;
-    --gd-surface-3: #30302d;
-    --gd-ink: #f3f2ef;
-    --gd-ink-muted: #a8a7a2;
-    --gd-ink-faint: #75746f;
-    --gd-line: #3a3a37;
-    --gd-line-strong: #55544f;
-    --gd-grid: #2c2c2a;
-    --gd-on-accent: #10201a;
-    --gd-accent: #a6c2b3;
-    --gd-accent-strong: #c0d6ca;
-    --gd-accent-weak: #26302b;
-    --gd-good: #82c3a5;
-    --gd-good-weak: #1f2d26;
-    --gd-warn: #e0b16a;
-    --gd-warn-weak: #332a1c;
-    --gd-danger: #e8968a;
-    --gd-danger-weak: #3a2422;
-    --gd-info: #95b6d8;
-    --gd-info-weak: #1e2833;
-    --gd-c-1: #3f9f70;
-    --gd-c-2: #5b97db;
-    --gd-c-3: #d6763c;
-    --gd-c-4: #9a83e6;
-    --gd-c-5: #be8c17;
-    --gd-c-6: #d66a88;
-    --gd-c-7: #2aa3ab;
-    --gd-c-8: #9a948a;
-    --gd-c-pos: #5fb08a;
-    --gd-c-neg: #e07c72;
-    --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-    --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --gd-bg: #141414;
+    --gd-surface: #1c1c1c;
+    --gd-surface-2: #242424;
+    --gd-surface-3: #2e2e2e;
+    --gd-ink: #f0f0f0;
+    --gd-ink-muted: #a8a8a8;
+    --gd-ink-faint: #767676;
+    --gd-line: #353535;
+    --gd-line-strong: #555555;
+    --gd-grid: #282828;
+    --gd-field: #2e2e2e;
+    --gd-on-accent: #1c2216;
+    --gd-accent: #a8ba8e;
+    --gd-accent-strong: #c2d1ac;
+    --gd-accent-weak: #262b20;
+    --gd-good: #a8ba8e;
+    --gd-good-weak: #262b20;
+    --gd-warn: #d6a65a;
+    --gd-warn-weak: #33291a;
+    --gd-danger: #e39a7c;
+    --gd-danger-weak: #3a2620;
+    --gd-info: #bdbdbd;
+    --gd-info-weak: #242424;
+    --gd-c-1: #76a15e;
+    --gd-c-2: #6190c1;
+    --gd-c-3: #ce8360;
+    --gd-c-4: #9b7bbf;
+    --gd-c-5: #bc994c;
+    --gd-c-6: #b66780;
+    --gd-c-7: #5fa29e;
+    --gd-c-8: #9a9a9a;
+    --gd-c-pos: #76a15e;
+    --gd-c-neg: #d37d6f;
+    --gd-shadow: none;
+    --gd-shadow-ctl: none;
+    --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
 }
 
 /* ダーク（明示指定）。上と同じ値 */
 :root[data-theme="dark"] {
-  --gd-bg: #111110;
-  --gd-surface: #1c1c1b;
-  --gd-surface-2: #262624;
-  --gd-surface-3: #30302d;
-  --gd-ink: #f3f2ef;
-  --gd-ink-muted: #a8a7a2;
-  --gd-ink-faint: #75746f;
-  --gd-line: #3a3a37;
-  --gd-line-strong: #55544f;
-  --gd-grid: #2c2c2a;
-  --gd-on-accent: #10201a;
-  --gd-accent: #a6c2b3;
-  --gd-accent-strong: #c0d6ca;
-  --gd-accent-weak: #26302b;
-  --gd-good: #82c3a5;
-  --gd-good-weak: #1f2d26;
-  --gd-warn: #e0b16a;
-  --gd-warn-weak: #332a1c;
-  --gd-danger: #e8968a;
-  --gd-danger-weak: #3a2422;
-  --gd-info: #95b6d8;
-  --gd-info-weak: #1e2833;
-  --gd-c-1: #3f9f70;
-  --gd-c-2: #5b97db;
-  --gd-c-3: #d6763c;
-  --gd-c-4: #9a83e6;
-  --gd-c-5: #be8c17;
-  --gd-c-6: #d66a88;
-  --gd-c-7: #2aa3ab;
-  --gd-c-8: #9a948a;
-  --gd-c-pos: #5fb08a;
-  --gd-c-neg: #e07c72;
-  --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --gd-bg: #141414;
+  --gd-surface: #1c1c1c;
+  --gd-surface-2: #242424;
+  --gd-surface-3: #2e2e2e;
+  --gd-ink: #f0f0f0;
+  --gd-ink-muted: #a8a8a8;
+  --gd-ink-faint: #767676;
+  --gd-line: #353535;
+  --gd-line-strong: #555555;
+  --gd-grid: #282828;
+  --gd-field: #2e2e2e;
+    --gd-on-accent: #1c2216;
+  --gd-accent: #a8ba8e;
+  --gd-accent-strong: #c2d1ac;
+  --gd-accent-weak: #262b20;
+  --gd-good: #a8ba8e;
+  --gd-good-weak: #262b20;
+  --gd-warn: #d6a65a;
+  --gd-warn-weak: #33291a;
+  --gd-danger: #e39a7c;
+  --gd-danger-weak: #3a2620;
+  --gd-info: #bdbdbd;
+  --gd-info-weak: #242424;
+  --gd-c-1: #76a15e;
+  --gd-c-2: #6190c1;
+  --gd-c-3: #ce8360;
+  --gd-c-4: #9b7bbf;
+  --gd-c-5: #bc994c;
+  --gd-c-6: #b66780;
+  --gd-c-7: #5fa29e;
+  --gd-c-8: #9a9a9a;
+  --gd-c-pos: #76a15e;
+  --gd-c-neg: #d37d6f;
+  --gd-shadow: none;
+  --gd-shadow-ctl: none;
+  --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }

@@ -37,7 +37,7 @@
   .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .two > * { min-width: 0; }
   .hero { padding: 28px 0 8px; }
-  .hero h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.01em; }
+  .hero h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 600; letter-spacing: -0.01em; }
   .hero p { margin-top: 10px; color: var(--gd-ink-muted); max-width: 46em; }
   .ver { font-family: var(--gd-font-mono); font-size: 12.5px; }
 </style>
@@ -50,7 +50,7 @@
       <div class="gd-brand__mark">G</div>
       <div>
         <p class="gd-brand__name">Generic Design</p>
-        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム <span class="ver gd-badge">v1.1.0</span></p>
+        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム <span class="ver gd-badge">v1.2.0</span></p>
       </div>
     </div>
     <div class="gd-actions">
@@ -124,13 +124,13 @@
       <div class="gd-card__body">
         <div class="demo-h">文字の大きさ</div>
         <div>
-          <div class="type-row"><code>--gd-text-3xl 34px</code><span style="font-size:var(--gd-text-3xl);font-weight:800;line-height:1.3">事業の数字を組み立てる</span></div>
-          <div class="type-row"><code>--gd-text-2xl 26px</code><span style="font-size:var(--gd-text-2xl);font-weight:800">2年目の8月に黒字になりそうです</span></div>
-          <div class="type-row"><code>--gd-text-xl 21px</code><span style="font-size:var(--gd-text-xl);font-weight:800">カードの見出し</span></div>
-          <div class="type-row"><code>--gd-text-lg 18px</code><span style="font-size:var(--gd-text-lg);font-weight:700">強調したい一文</span></div>
-          <div class="type-row"><code>--gd-text-md 16px</code><span>本文。入力欄の文字も16pxにして、スマホで拡大されないようにします。</span></div>
-          <div class="type-row"><code>--gd-text-sm 14px</code><span style="font-size:var(--gd-text-sm);color:var(--gd-ink-muted);font-weight:700">欄の名前・まとまりの見出し</span></div>
-          <div class="type-row"><code>--gd-text-xs 12.5px</code><span style="font-size:var(--gd-text-xs);color:var(--gd-ink-muted)">入力欄の下の補足（目安 4,500万円）</span></div>
+          <div class="type-row"><code>--gd-text-3xl 38px</code><span style="font-size:var(--gd-text-3xl);font-weight:600;line-height:1.3">事業の数字を組み立てる</span></div>
+          <div class="type-row"><code>--gd-text-2xl 29px</code><span style="font-size:var(--gd-text-2xl);font-weight:600">2年目の8月に黒字になりそうです</span></div>
+          <div class="type-row"><code>--gd-text-xl 23px</code><span style="font-size:var(--gd-text-xl);font-weight:600">カードの見出し</span></div>
+          <div class="type-row"><code>--gd-text-lg 19px</code><span style="font-size:var(--gd-text-lg);font-weight:500">強調したい一文</span></div>
+          <div class="type-row"><code>--gd-text-md 17px</code><span>本文。入力欄の文字も16px以上にして、スマホで拡大されないようにします。</span></div>
+          <div class="type-row"><code>--gd-text-sm 15px</code><span style="font-size:var(--gd-text-sm);color:var(--gd-ink-muted);font-weight:500">欄の名前・まとまりの見出し</span></div>
+          <div class="type-row"><code>--gd-text-xs 13.5px</code><span style="font-size:var(--gd-text-xs);color:var(--gd-ink-muted)">入力欄の下の補足（目安 4,500万円）</span></div>
           <div class="type-row"><code>--gd-font-serif</code><span class="gd-serif" style="font-size:22px">あなたを動かす「物語」は？</span></div>
         </div>
         <p class="demo-note">本文は端末のゴシック体（ヒラギノ・游ゴシック・Noto Sans JP）。明朝体は物語や読み物のような、情緒を出したい見出しだけに使います。見出しは文節で折り返します。</p>
@@ -152,17 +152,16 @@
           <div>
             <div class="demo-h">角丸（大きな枠ほど丸く）</div>
             <div class="scale">
-              <div><span class="rd" style="border-radius:var(--gd-radius-lg)"></span>lg 24 カード</div>
-              <div><span class="rd" style="border-radius:var(--gd-radius-md)"></span>md 18 中の枠</div>
-              <div><span class="rd" style="border-radius:var(--gd-radius-sm)"></span>sm 12 入力欄</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-lg)"></span>lg 16 カード</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-md)"></span>md 12 中の枠</div>
+              <div><span class="rd" style="border-radius:var(--gd-radius-sm)"></span>sm 10 入力欄</div>
               <div><span class="rd" style="border-radius:var(--gd-radius-xs)"></span>xs 8 小さな印</div>
             </div>
           </div>
         </div>
-        <div class="demo-h">影</div>
+        <div class="demo-h">影（浮かぶものだけ）</div>
         <div class="scale">
-          <div><span class="sh" style="box-shadow:var(--gd-shadow-ctl)"></span>ctl ボタン・入力</div>
-          <div><span class="sh" style="box-shadow:var(--gd-shadow)"></span>通常 カード</div>
+          <div><span class="sh" style="box-shadow:var(--gd-shadow)"></span>カード・ボタン 影なし（線で区切る）</div>
           <div><span class="sh" style="box-shadow:var(--gd-shadow-pop)"></span>pop メニュー</div>
         </div>
       </div>
@@ -214,6 +213,33 @@
         </div>
         <div class="gd-readout">月の売上 <b>315万円</b> = 3,500円 × 900人</div>
         <p class="demo-note">横に並ぶ欄は「名前・入力欄・補足」の3段をそろえます。補足は名前の横ではなく入力欄の下に。</p>
+
+        <div class="demo-h">日付を入れる</div>
+        <div class="gd-grid">
+          <div class="gd-field gd-field--wide">
+            <span class="gd-field__label">事業を始める月</span>
+            <div class="gd-ym">
+              <select class="gd-select" aria-label="年"><option>2026</option><option selected>2027</option><option>2028</option></select><span class="gd-ym__unit">年</span>
+              <select class="gd-select" aria-label="月"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><span class="gd-ym__unit">月</span>
+            </div>
+            <span class="gd-field__note">年と月だけでよいとき</span>
+          </div>
+          <label class="gd-field" for="f-date">
+            <span class="gd-field__label">契約日</span>
+            <input id="f-date" type="date" class="gd-input gd-input--date" value="2027-04-01">
+            <span class="gd-field__note">日まで要るとき</span>
+          </label>
+        </div>
+        <div class="gd-field" style="margin-top:var(--gd-gap-field)">
+          <span class="gd-field__label">キャンペーン期間</span>
+          <div class="gd-period">
+            <input type="date" class="gd-input gd-input--date" value="2027-04-01" aria-label="はじめ">
+            <span class="gd-period__sep">〜</span>
+            <input type="date" class="gd-input gd-input--date" value="2032-03-31" aria-label="おわり">
+          </div>
+          <span class="gd-field__note">始まりと終わりは「〜」でつなぐ。スマホでは縦に並びます</span>
+        </div>
+        <p class="demo-note">年月だけなら年・月のプルダウン、日付まで要るなら端末のカレンダー（type="date"）、期間はその2つを「〜」でつなぎます。type="month" は Safari と Firefox で使えないので使いません。自前のカレンダーも作りません。</p>
 
         <div class="demo-h">選ぶ</div>
         <div class="gd-choice" role="radiogroup" aria-label="売上の形">
@@ -316,7 +342,7 @@
         <div class="demo-h">例: 年ごとの費用の内訳（積み上げ）</div>
         <svg class="chart-demo" viewBox="0 0 640 250" role="img" aria-label="年ごとの費用の内訳の例" id="stack"></svg>
         <div class="gd-legend" id="stack-legend"></div>
-        <p class="demo-note">7・8は「その他」用で、使うときは数値ラベルか表を必ず添えます。3（オレンジ）と5（からし色）は白地とのコントラストが低いので、細い線や小さな点には使わず、ラベルを添えます。</p>
+        <p class="demo-note">7・8は「その他」用で、使うときは数値ラベルか表を必ず添えます。淡い色なので1・3・5は白地とのコントラストが低く、細い線や小さな点には使わず、ラベルを添えます。</p>
       </div>
     </section>
 

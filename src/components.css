@@ -82,10 +82,10 @@
 .gd-btn--block { width: 100%; }
 .gd-btn--link {
   min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0;
-  color: var(--gd-accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 700;
+  color: var(--gd-accent); text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; font-weight: 700;
 }
 
-/* 追加ボタン: リストのいちばん下。緑の文字。点線は使わない */
+/* 追加ボタン: リストのいちばん下。緑の枠と緑の文字 */
 .gd-add {
   display: inline-flex; align-items: center; gap: 6px; margin-top: var(--gd-space-6);
   min-height: 42px; padding: 8px 22px; border-radius: var(--gd-radius-pill);
@@ -99,7 +99,7 @@
 /* =========================================================
  * カード
  * ========================================================= */
-.gd-card { background: var(--gd-surface); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-lg); box-shadow: var(--gd-shadow); }
+.gd-card { background: var(--gd-surface); border: 0; border-radius: var(--gd-radius-lg); box-shadow: var(--gd-shadow); }
 .gd-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-pad-card) var(--gd-pad-card) 0; }
 .gd-card__title {
   font-size: var(--gd-text-xl); font-weight: 600; letter-spacing: 0.04em;
@@ -112,7 +112,7 @@
 .gd-card--sunken { background: var(--gd-surface-2); box-shadow: none; }
 
 /* くり返し入力する1件 */
-.gd-item { border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md); padding: var(--gd-space-5); background: var(--gd-surface-2); }
+.gd-item { border: 0; border-radius: var(--gd-radius-md); padding: var(--gd-space-5); background: var(--gd-surface-2); }
 .gd-item + .gd-item { margin-top: var(--gd-space-4); }
 .gd-item__head { display: flex; align-items: center; gap: var(--gd-space-3); margin-bottom: var(--gd-space-4); }
 .gd-item__title { font-size: 17px; font-weight: 600; flex: 1; min-width: 0; }
@@ -233,7 +233,7 @@
 .gd-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--gd-space-3); }
 .gd-pick__opt {
   display: flex; flex-direction: column; gap: 6px; padding: var(--gd-space-5); text-align: left;
-  border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md); background: var(--gd-surface); color: var(--gd-ink);
+  border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-md); background: var(--gd-surface); color: var(--gd-ink);
 }
 .gd-pick__opt:hover { border-color: var(--gd-accent); }
 .gd-pick__opt.is-on { border-color: var(--gd-accent); background: var(--gd-accent-weak); }
@@ -251,7 +251,7 @@
  * 折りたたみ（入れなくてもよい詳しい設定）
  *   <details class="gd-collapse"><summary>詳しく設定</summary><div class="gd-collapse__body">…
  * ========================================================= */
-.gd-collapse { margin-top: var(--gd-space-6); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md); background: var(--gd-surface); overflow: hidden; }
+.gd-collapse { margin-top: var(--gd-space-6); border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-md); background: var(--gd-surface); overflow: hidden; }
 .gd-collapse > summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
   padding: 14px 18px; font-weight: 500; font-size: 16px; color: var(--gd-ink);
@@ -292,7 +292,7 @@
  * ========================================================= */
 /* ひとことで言うと（結論） */
 /* 飾りは付けない。状態は見出しの色だけで示す */
-.gd-verdict { border-radius: var(--gd-radius-lg); padding: var(--gd-pad-card) calc(var(--gd-pad-card) + 4px); background: var(--gd-surface); border: 1px solid var(--gd-line); }
+.gd-verdict { border-radius: var(--gd-radius-lg); padding: var(--gd-pad-card) calc(var(--gd-pad-card) + 4px); background: var(--gd-surface); border: 0; }
 .gd-verdict--good .gd-verdict__title { color: var(--gd-good); }
 .gd-verdict--warn .gd-verdict__title { color: var(--gd-warn); }
 .gd-verdict--danger .gd-verdict__title { color: var(--gd-danger); }
@@ -303,10 +303,10 @@
 
 .gd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gd-space-3); }
 .gd-stat {
-  background: var(--gd-surface); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md);
+  background: var(--gd-surface-2); border: 0; border-radius: var(--gd-radius-md);
   padding: var(--gd-space-4) var(--gd-space-5); display: flex; flex-direction: column; gap: 6px; min-width: 0;
 }
-.gd-verdict .gd-stat { background: var(--gd-surface-2); border-color: transparent; }
+.gd-verdict .gd-stat { background: var(--gd-surface-2); }
 .gd-stat__label { font-size: 14px; font-weight: 500; color: var(--gd-ink-muted); }
 .gd-stat__value { font-size: 25px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gd-stat__sub { font-size: 13.5px; color: var(--gd-ink-muted); }
@@ -333,8 +333,9 @@
 /* =========================================================
  * お知らせ
  * ========================================================= */
-.gd-callout { border-radius: var(--gd-radius-md); padding: var(--gd-space-4) var(--gd-space-5); background: var(--gd-surface-2); border: 1px solid var(--gd-line); font-size: 16px; }
-.gd-callout--accent, .gd-callout--good, .gd-callout--warn, .gd-callout--danger { background: var(--gd-surface); }
+.gd-callout { border-radius: var(--gd-radius-md); padding: var(--gd-space-4) var(--gd-space-5); background: var(--gd-surface-2); border: 0; font-size: 16px; }
+.gd-callout--accent { background: var(--gd-accent-weak); }
+.gd-callout--good, .gd-callout--warn, .gd-callout--danger { background: var(--gd-surface-2); }
 .gd-callout--accent .gd-callout__title { color: var(--gd-accent); }
 .gd-callout--good .gd-callout__title { color: var(--gd-good); }
 .gd-callout--warn .gd-callout__title { color: var(--gd-warn); }
@@ -354,7 +355,7 @@
 /* =========================================================
  * 表
  * ========================================================= */
-.gd-table-wrap { overflow: auto; border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md); background: var(--gd-surface); }
+.gd-table-wrap { overflow: auto; border: 0; border-radius: var(--gd-radius-md); background: var(--gd-surface); }
 .gd-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15.5px; }
 .gd-table th, .gd-table td { padding: 12px 16px; border-bottom: 1px solid var(--gd-grid); text-align: right; white-space: nowrap; }
 .gd-table th:first-child, .gd-table td:first-child { text-align: left; position: sticky; left: 0; background: inherit; z-index: 1; }
@@ -367,6 +368,10 @@
 .gd-table tr:last-child td { border-bottom: 0; }
 .gd-table td.is-click { cursor: pointer; text-decoration: underline dotted var(--gd-ink-faint); text-underline-offset: 4px; }
 .gd-table td.is-click:hover { color: var(--gd-accent); }
+
+/* 下点線＝押すと開く・その場で直せる（リンク、編集できる文字）。表のセル以外でも使える */
+.gd-editable { cursor: pointer; text-decoration: underline dotted var(--gd-ink-faint); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gd-editable:hover { color: var(--gd-accent); text-decoration-color: currentColor; }
 
 /* =========================================================
  * グラフの枠と凡例
@@ -386,7 +391,7 @@
 .gd-menu-wrap { position: relative; }
 .gd-menu {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: min(320px, calc(100vw - 32px));
-  padding: 6px; background: var(--gd-surface); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-md);
+  padding: 6px; background: var(--gd-surface); border: 0; border-radius: var(--gd-radius-md);
   box-shadow: var(--gd-shadow-pop); display: flex; flex-direction: column; gap: 2px;
 }
 .gd-menu__item { display: flex; flex-direction: column; gap: 2px; text-align: left; border: 0; background: transparent; color: var(--gd-ink); padding: 12px 14px; border-radius: var(--gd-radius-sm); }
@@ -395,7 +400,7 @@
 .gd-menu__item span { font-size: 14px; color: var(--gd-ink-muted); line-height: 1.45; }
 
 .gd-dialog {
-  border: 1px solid var(--gd-line); border-radius: var(--gd-radius-lg); padding: 0; width: min(720px, calc(100vw - 24px));
+  border: 0; border-radius: var(--gd-radius-lg); padding: 0; width: min(720px, calc(100vw - 24px));
   background: var(--gd-surface); color: var(--gd-ink); box-shadow: var(--gd-shadow-pop);
 }
 .gd-dialog::backdrop { background: rgba(0, 0, 0, .35); }
@@ -419,8 +424,8 @@
 .gd-serif { font-family: var(--gd-font-serif); }
 .gd-eyebrow { font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gd-ink-muted); }
 .gd-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.gd-kbd { font-family: var(--gd-font-mono); font-size: .9em; padding: 1px 6px; border: 1px solid var(--gd-line); border-radius: 6px; background: var(--gd-surface-2); }
-.gd-code { font-family: var(--gd-font-mono); font-size: 14px; background: var(--gd-surface-2); border: 1px solid var(--gd-line); border-radius: var(--gd-radius-sm); padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+.gd-kbd { font-family: var(--gd-font-mono); font-size: .9em; padding: 1px 6px; border: 0; border-radius: 6px; background: var(--gd-surface-2); }
+.gd-code { font-family: var(--gd-font-mono); font-size: 14px; background: var(--gd-surface-2); border: 0; border-radius: var(--gd-radius-sm); padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
 
 /* =========================================================
  * ページの目次（上に貼りつくナビ）と、いまどこにいるか

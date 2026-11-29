@@ -1,4 +1,4 @@
-/*! Generic Design v1.0.0 | https://github.com/kono-taka/generic-design */
+/*! Generic Design v1.1.0 | https://github.com/kono-taka/generic-design */
 /* Generic Design — まとめて読み込む入口（ビルドで dist/generic-design.css に1ファイル化） */
 /*
  * Generic Design — トークン
@@ -41,17 +41,21 @@
   --gd-info: #4f7397;
   --gd-info-weak: #e8eef5;
 
-  /* ---- グラフ（見分けやすさ優先。順番に使う） ---- */
-  --gd-c-1: #5f9a7e;
-  --gd-c-2: #7398bf;
-  --gd-c-3: #d99572;
-  --gd-c-4: #9d86bf;
-  --gd-c-5: #d4ad5a;
-  --gd-c-6: #6fb0b5;
-  --gd-c-7: #c4849f;
-  --gd-c-8: #a8a196;
-  --gd-c-pos: #6fa88b;
-  --gd-c-neg: #dc8f84;
+  /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
+   * 1〜6 は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
+   * 7・8 は「その他」用。使うときは直接ラベルか表を必ず添える。
+   * 3（オレンジ）と5（からし色）は白地とのコントラストが3:1未満なので、数値ラベルか表を添える。 */
+  --gd-c-1: #2a8c5c;
+  --gd-c-2: #3f7fc4;
+  --gd-c-3: #e07a3f;
+  --gd-c-4: #7a5fc9;
+  --gd-c-5: #d29a12;
+  --gd-c-6: #c2507a;
+  --gd-c-7: #1f9aa3;
+  --gd-c-8: #8c8577;
+  /* プラス・マイナス（利益と損失など、正負の向き） */
+  --gd-c-pos: #3d8b67;
+  --gd-c-neg: #d0645a;
 
   /* ---- 文字 ---- */
   --gd-font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
@@ -125,16 +129,16 @@
     --gd-danger-weak: #3a2422;
     --gd-info: #95b6d8;
     --gd-info-weak: #1e2833;
-    --gd-c-1: #75b094;
-    --gd-c-2: #8fb0d3;
-    --gd-c-3: #e0a684;
-    --gd-c-4: #b29fd0;
-    --gd-c-5: #dcbc72;
-    --gd-c-6: #82c2c6;
-    --gd-c-7: #d69bb4;
-    --gd-c-8: #b8b1a5;
-    --gd-c-pos: #84bb9f;
-    --gd-c-neg: #e6a197;
+    --gd-c-1: #3f9f70;
+    --gd-c-2: #5b97db;
+    --gd-c-3: #d6763c;
+    --gd-c-4: #9a83e6;
+    --gd-c-5: #be8c17;
+    --gd-c-6: #d66a88;
+    --gd-c-7: #2aa3ab;
+    --gd-c-8: #9a948a;
+    --gd-c-pos: #5fb08a;
+    --gd-c-neg: #e07c72;
     --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
     --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);
@@ -166,16 +170,16 @@
   --gd-danger-weak: #3a2422;
   --gd-info: #95b6d8;
   --gd-info-weak: #1e2833;
-  --gd-c-1: #75b094;
-  --gd-c-2: #8fb0d3;
-  --gd-c-3: #e0a684;
-  --gd-c-4: #b29fd0;
-  --gd-c-5: #dcbc72;
-  --gd-c-6: #82c2c6;
-  --gd-c-7: #d69bb4;
-  --gd-c-8: #b8b1a5;
-  --gd-c-pos: #84bb9f;
-  --gd-c-neg: #e6a197;
+  --gd-c-1: #3f9f70;
+  --gd-c-2: #5b97db;
+  --gd-c-3: #d6763c;
+  --gd-c-4: #9a83e6;
+  --gd-c-5: #be8c17;
+  --gd-c-6: #d66a88;
+  --gd-c-7: #2aa3ab;
+  --gd-c-8: #9a948a;
+  --gd-c-pos: #5fb08a;
+  --gd-c-neg: #e07c72;
   --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
   --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);

@@ -1,7 +1,7 @@
 /*! Generic Design — 目次と現在地・動きの補助（依存なし・任意）
  * [data-gd-toc] の中のリンク（href="#id"）について:
  *  - 今いる節のリンクに aria-current="location"、読み終えた節に .is-read を付ける
- *  - nav に --gd-progress（0〜1、ページをどこまで読んだか）を入れる
+ *  - nav に --gd-progress（0〜1、ページをどこまで読んだか）を入れる。上に貼りついたら .is-stuck（淡い境目の線）
  *  - 横にスクロールする目次は、今いる項目が見えるように寄せる
  * .gd-tabs: 黒い下線（.gd-tabs__ink）を足して、選んだタブへすべらせる
  * .gd-reveal: 画面に入ったら data-gd-in を付けて順に浮かばせる（html に .gd-motion）
@@ -36,6 +36,7 @@
           x.a.classList.toggle("is-read", i < cur);
         });
         var max = document.documentElement.scrollHeight - window.innerHeight;
+        nav.classList.toggle("is-stuck", nav.getBoundingClientRect().top <= 0.5 && window.scrollY > 4);
         nav.style.setProperty("--gd-progress", max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : "0");
         var list = nav.querySelector(".gd-toc__list");
         if (list && cur >= 0 && list.scrollWidth > list.clientWidth) {

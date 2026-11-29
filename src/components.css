@@ -521,10 +521,11 @@
 .gd-toc__wave { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
 .gd-toc__wave path { fill: none; stroke: var(--gd-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .gd-toc.is-swimming .gd-toc__link::after, .is-swimming .gd-toc__link::after { transition: none; opacity: 0; }
-.gd-toc__progress {
-  height: 2px; background: var(--gd-accent); transform-origin: left center;
-  transform: scaleX(var(--gd-progress, 0)); transition: transform .1s linear;
-}
+/* 読んだ量の緑の線は v1.3.0 でやめた（クラスは残すが表示しない）。
+ * 代わりに、中身が目次の下にもぐり始めたら淡い線を1本出して、ナビとの境目を示す */
+.gd-toc__progress { display: none; }
+.gd-toc { box-shadow: 0 1px 0 transparent; transition: box-shadow var(--gd-dur) var(--gd-ease); }
+.gd-toc.is-stuck { box-shadow: 0 1px 0 var(--gd-rule); }
 
 /* 目次から飛んだ先が、貼りついたナビの下に隠れないように */
 [data-gd-section], .gd-section { scroll-margin-top: 88px; }

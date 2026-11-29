@@ -18,4 +18,5 @@ mkdirSync("dist", { recursive: true });
 writeFileSync("dist/generic-design.css", css);
 writeFileSync("dist/generic-design.min.css", min);
 for (const f of ["tokens.css", "base.css", "components.css", "tailwind.css", "tokens.js"]) copyFileSync(`src/${f}`, `dist/${f}`);
+writeFileSync("dist/generic-design.js", readFileSync("src/nav.js", "utf8").replace("/*! Generic Design —", `/*! Generic Design v${pkg.version} —`));
 console.log(`built v${pkg.version}: ${css.length} bytes (min ${min.length})`);

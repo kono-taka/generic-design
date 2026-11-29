@@ -14,6 +14,7 @@ html {
   line-height: var(--gd-leading);
   color: var(--gd-ink);
   background: var(--gd-bg);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -37,7 +38,7 @@ h1, h2, h3, h4 {
 
 p { margin: 0; }
 
-a { color: var(--gd-accent); text-underline-offset: 3px; }
+a { color: var(--gd-accent); text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--gd-accent-strong); }
 
 button, input, select, textarea { font: inherit; color: inherit; }

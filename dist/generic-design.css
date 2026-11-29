@@ -597,7 +597,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-verdict--warn .gd-verdict__title { color: var(--gd-warn); }
 .gd-verdict--danger .gd-verdict__title { color: var(--gd-danger); }
 .gd-verdict__eyebrow { font-size: 14px; font-weight: 500; letter-spacing: 0.08em; color: var(--gd-ink-muted); }
-.gd-verdict__title { font-size: var(--gd-text-2xl); font-weight: 600; letter-spacing: 0.02em; margin-top: var(--gd-space-2); }
+.gd-verdict__title { font-size: var(--gd-text-2xl); font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; margin-top: var(--gd-space-2); }
 .gd-verdict__desc { margin-top: var(--gd-space-2); color: var(--gd-ink-muted); font-size: 16px; }
 .gd-verdict .gd-stats { margin-top: var(--gd-space-6); }
 
@@ -613,6 +613,14 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-stat--good .gd-stat__value { color: var(--gd-good); }
 .gd-stat--danger .gd-stat__value { color: var(--gd-danger); }
 .gd-stat--accent .gd-stat__value { color: var(--gd-accent); }
+/* 狭い画面: 1列にして、名前と補足を左、値を右に並べる（「1億4,347万円」のような長い値でもはみ出さない） */
+@media (max-width: 520px) {
+  .gd-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gd-space-2); }
+  .gd-stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gd-space-3); row-gap: 2px; align-items: center; padding: 14px 16px; }
+  .gd-stat__label { grid-column: 1; }
+  .gd-stat__sub { grid-column: 1; }
+  .gd-stat__value { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 22px; }
+}
 
 /* セクションのまとめ（入力の下の合計） */
 .gd-total { margin-top: var(--gd-space-6); border-top: 1px solid var(--gd-line); padding: var(--gd-space-4) 0 0; }

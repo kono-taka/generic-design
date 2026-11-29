@@ -102,9 +102,9 @@
  * ========================================================= */
 /* ブロック: 白い地に、上の細い横線1本で区切る（面・角丸・影なし）。v1.3.0 から */
 .gd-card { background: transparent; border: 0; border-top: 1px solid var(--gd-line-strong); border-radius: 0; box-shadow: none; }
-.gd-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-space-6) 0 0; }
+.gd-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-space-8) 0 0; }
 .gd-card__title {
-  font-size: var(--gd-text-xl); font-weight: 600; letter-spacing: 0.04em;
+  font-size: var(--gd-text-head); font-weight: 600; letter-spacing: 0.03em; line-height: 1.3;
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .gd-card__title--plain { border-left: 0; padding-left: 0; }
@@ -115,6 +115,7 @@
 .gd-card--panel, .gd-card--sunken { background: var(--gd-surface); border-top: 0; border-radius: var(--gd-radius-lg); }
 .gd-card--sunken { background: var(--gd-surface-2); }
 .gd-card--panel > .gd-card__head, .gd-card--sunken > .gd-card__head { padding: var(--gd-pad-card) var(--gd-pad-card) 0; }
+.gd-card--panel .gd-card__title, .gd-card--sunken .gd-card__title { font-size: var(--gd-text-xl); }
 .gd-card--panel > .gd-card__body, .gd-card--sunken > .gd-card__body { padding: var(--gd-space-6) var(--gd-pad-card) var(--gd-pad-card); }
 
 /* くり返し入力する1件 */

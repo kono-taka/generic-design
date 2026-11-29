@@ -69,6 +69,7 @@
   --gd-text-xl: 23px;
   --gd-text-2xl: 29px;
   --gd-text-3xl: 38px;
+  --gd-text-head: clamp(26px, 1.6vw + 14px, 36px); /* ブロックの見出し。線だけで区切るので大きさで見分ける（v1.3.0） */
   --gd-leading: 1.75;
   --gd-leading-tight: 1.3;
 

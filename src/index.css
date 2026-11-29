@@ -1,0 +1,4 @@
+/* Generic Design — まとめて読み込む入口（ビルドで dist/generic-design.css に1ファイル化） */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";

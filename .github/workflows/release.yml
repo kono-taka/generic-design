@@ -1,0 +1,24 @@
+# v1.2.3 のようなタグを push すると、jsDelivr のキャッシュを消して、
+# @1 を読んでいる全プロダクトにすぐ反映させる。
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dist が src から作り直されているか確認
+        run: |
+          node build.mjs
+          git diff --exit-code dist || (echo "dist が古いです。npm run build してからコミットしてください" && exit 1)
+      - name: jsDelivr のキャッシュを消す
+        run: |
+          MAJOR=$(node -p "require('./package.json').version.split('.')[0]")
+          for f in generic-design.css generic-design.min.css tokens.css base.css components.css tailwind.css tokens.js; do
+            for v in "@${MAJOR}" "@latest" ""; do
+              curl -fsS "https://purge.jsdelivr.net/gh/kono-taka/generic-design${v}/dist/${f}" > /dev/null && echo "purged ${v} ${f}" || echo "skip ${v} ${f}"
+            done
+          done

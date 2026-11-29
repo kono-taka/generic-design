@@ -1,0 +1,55 @@
+/*
+ * Generic Design — 土台
+ * 文字・折り返し・リンク・フォーカスなど、どのプロダクトでも同じにする最低限。
+ * 既存プロダクトに後から入れるときは、このファイルを読み込まずに
+ * tokens.css と components.css だけ使ってもよい。
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--gd-font-sans);
+  font-size: var(--gd-text-md);
+  line-height: var(--gd-leading);
+  color: var(--gd-ink);
+  background: var(--gd-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--gd-bg);
+  color: var(--gd-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+/* 見出しは文節で折り返し、行の長さをそろえる */
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: var(--gd-leading-tight);
+  word-break: auto-phrase;
+  text-wrap: balance;
+  font-feature-settings: "palt";
+}
+
+p { margin: 0; }
+
+a { color: var(--gd-accent); text-underline-offset: 3px; }
+a:hover { color: var(--gd-accent-strong); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--gd-accent); outline-offset: 2px; }
+
+::selection { background: color-mix(in srgb, var(--gd-accent) 30%, transparent); }
+
+/* 数字は桁をそろえる */
+table, .gd-num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,27 @@
+/*
+ * Tailwind CSS v4 を使うプロダクト向け（例: Story Drive / Next.js）。
+ * generic-design.css を読み込んだうえで、globals.css の @import "tailwindcss"; の後にこれを @import すると、
+ * bg-gd-surface / text-gd-ink / rounded-gd-lg などのクラスでトークンが使える。
+ */
+@theme inline {
+  --color-gd-bg: var(--gd-bg);
+  --color-gd-surface: var(--gd-surface);
+  --color-gd-surface-2: var(--gd-surface-2);
+  --color-gd-surface-3: var(--gd-surface-3);
+  --color-gd-ink: var(--gd-ink);
+  --color-gd-ink-muted: var(--gd-ink-muted);
+  --color-gd-ink-faint: var(--gd-ink-faint);
+  --color-gd-line: var(--gd-line);
+  --color-gd-accent: var(--gd-accent);
+  --color-gd-accent-strong: var(--gd-accent-strong);
+  --color-gd-accent-weak: var(--gd-accent-weak);
+  --color-gd-good: var(--gd-good);
+  --color-gd-warn: var(--gd-warn);
+  --color-gd-danger: var(--gd-danger);
+  --radius-gd-lg: var(--gd-radius-lg);
+  --radius-gd-md: var(--gd-radius-md);
+  --radius-gd-sm: var(--gd-radius-sm);
+  --shadow-gd: var(--gd-shadow);
+  --font-gd-sans: var(--gd-font-sans);
+  --font-gd-serif: var(--gd-font-serif);
+}

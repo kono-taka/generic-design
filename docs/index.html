@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generic Design</title>
+<link rel="stylesheet" href="../dist/generic-design.css">
+<style>
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw { border: 1px solid var(--gd-line); border-radius: var(--gd-radius-sm); overflow: hidden; background: var(--gd-surface); font-size: 12.5px; }
+  .sw i { display: block; height: 52px; }
+  .sw div { padding: 6px 10px; }
+  .sw code { color: var(--gd-ink-muted); }
+  .demo-h { font-size: 13px; font-weight: 700; color: var(--gd-ink-muted); margin: 26px 0 10px; letter-spacing: .06em; }
+  section.gd-card { scroll-margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="gd-app">
+  <header class="gd-topbar">
+    <div class="gd-brand">
+      <div class="gd-brand__mark">G</div>
+      <div>
+        <h1 class="gd-brand__name">Generic Design</h1>
+        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム</p>
+      </div>
+    </div>
+    <div class="gd-actions">
+      <button class="gd-btn" id="theme">テーマ切替</button>
+      <a class="gd-btn gd-btn--primary" href="https://github.com/kono-taka/generic-design">GitHub</a>
+    </div>
+  </header>
+
+  <nav class="gd-tabs" role="tablist">
+    <a class="gd-tab is-on" href="#principles">原則</a>
+    <a class="gd-tab" href="#tokens">トークン</a>
+    <a class="gd-tab" href="#controls">操作</a>
+    <a class="gd-tab" href="#figures">数字</a>
+    <a class="gd-tab" href="#other">その他</a>
+  </nav>
+
+  <div class="gd-stack gd-stack--lg">
+    <section class="gd-card" id="principles">
+      <div class="gd-card__head"><h2 class="gd-card__title">原則</h2></div>
+      <div class="gd-card__body gd-stack">
+        <p>IT・会計・金融の知識がない「普通の人」が<b>初見でわかる</b>ことを最優先にする。</p>
+        <ul class="gd-stack--sm" style="margin:0;padding-left:1.2em;line-height:1.9">
+          <li>操作の形は3つだけ。<b>入れる</b>（白い箱）・<b>選ぶ</b>（丸つき）・<b>押す</b>（ボタン）。</li>
+          <li>黒い下線は「今いる場所」（タブ）だけ。選択は緑の枠と塗りつぶしの丸で示す。</li>
+          <li>大事な操作だけ緑の塗り。それ以外は白地に枠。削除は赤い文字。点線は使わない。</li>
+          <li>結果は「ひとことで言うと」の結論から。数字は「1億3,000万円」のように億・万で。</li>
+          <li>見ればわかる説明は書かない。用語の意味は「?」に入れる。絵文字は使わない。</li>
+          <li>未入力でもエラーで止めない・責めない。計算の根拠はいつでも辿れるようにする。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gd-card" id="tokens">
+      <div class="gd-card__head"><h2 class="gd-card__title">トークン</h2></div>
+      <div class="gd-card__body">
+        <div class="demo-h">面と文字</div>
+        <div class="swatches" data-vars="--gd-bg --gd-surface --gd-surface-2 --gd-surface-3 --gd-ink --gd-ink-muted --gd-ink-faint --gd-line --gd-line-strong"></div>
+        <div class="demo-h">ブランド・状態</div>
+        <div class="swatches" data-vars="--gd-accent --gd-accent-strong --gd-accent-weak --gd-good --gd-warn --gd-danger --gd-info"></div>
+        <div class="demo-h">グラフ</div>
+        <div class="swatches" data-vars="--gd-c-1 --gd-c-2 --gd-c-3 --gd-c-4 --gd-c-5 --gd-c-6 --gd-c-7 --gd-c-8 --gd-c-pos --gd-c-neg"></div>
+      </div>
+    </section>
+
+    <section class="gd-card" id="controls">
+      <div class="gd-card__head">
+        <div>
+          <h2 class="gd-card__title">操作</h2>
+          <p class="gd-card__desc">入れる・選ぶ・押す</p>
+        </div>
+      </div>
+      <div class="gd-card__body">
+        <div class="demo-h">押す</div>
+        <div class="gd-row">
+          <button class="gd-btn gd-btn--primary">Excelに出力</button>
+          <button class="gd-btn">URLで保存・共有</button>
+          <button class="gd-btn gd-btn--danger">削除</button>
+          <button class="gd-btn gd-btn--sm">小さいボタン</button>
+          <button class="gd-btn gd-btn--link">目安に戻す</button>
+        </div>
+
+        <div class="demo-h">入れる</div>
+        <div class="gd-grid">
+          <label class="gd-field">
+            <span class="gd-field__label">客単価
+              <span class="gd-help"><button type="button" class="gd-help__btn" aria-label="説明">?</button><span class="gd-help__bubble" role="tooltip">お客さま1人が1回に払う金額の平均です。</span></span>
+            </span>
+            <span class="gd-input-wrap"><input class="gd-input gd-input--num" value="3,500"><span class="gd-input-wrap__unit">円</span></span>
+            <span class="gd-field__note">目安 3,000〜5,000円</span>
+          </label>
+          <label class="gd-field">
+            <span class="gd-field__label">月の客数</span>
+            <span class="gd-input-wrap"><input class="gd-input gd-input--num" value="900"><span class="gd-input-wrap__unit">人</span></span>
+            <span class="gd-field__note"></span>
+          </label>
+          <label class="gd-field">
+            <span class="gd-field__label">開始月</span>
+            <select class="gd-select"><option>2026年4月</option></select>
+            <span class="gd-field__note"></span>
+          </label>
+        </div>
+        <div class="gd-readout">月の売上 <b>315万円</b> = 3,500円 × 900人</div>
+
+        <div class="demo-h">選ぶ</div>
+        <div class="gd-choice" role="radiogroup">
+          <button class="gd-choice__opt is-on" role="radio" aria-checked="true">単価×数量</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false">月額課金</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false">固定額</button>
+        </div>
+        <div style="height:12px"></div>
+        <label class="gd-toggle"><input type="checkbox" checked> 消費税を含めない</label>
+
+        <div class="demo-h">くり返し入力する1件</div>
+        <div class="gd-item">
+          <div class="gd-item__head"><div class="gd-item__title">店長</div><button class="gd-btn gd-btn--sm gd-btn--danger">削除</button></div>
+          <div class="gd-grid">
+            <label class="gd-field"><span class="gd-field__label">人数</span><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="1"><span class="gd-input-wrap__unit">人</span></span><span class="gd-field__note"></span></label>
+            <label class="gd-field"><span class="gd-field__label">月給</span><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="300,000"><span class="gd-input-wrap__unit">円</span></span><span class="gd-field__note"></span></label>
+          </div>
+        </div>
+        <button class="gd-add">＋ 人員を追加</button>
+
+        <details class="gd-collapse">
+          <summary>詳しく設定</summary>
+          <div class="gd-collapse__body"><p class="gd-muted">入れなくてもよい設定はここにしまう。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="gd-card" id="figures">
+      <div class="gd-card__head"><h2 class="gd-card__title">数字</h2></div>
+      <div class="gd-card__body gd-stack">
+        <div class="gd-verdict gd-verdict--good">
+          <div class="gd-verdict__eyebrow">ひとことで言うと</div>
+          <div class="gd-verdict__title">2年目の8月に黒字になりそうです</div>
+          <p class="gd-verdict__desc">資金がいちばん減るのは1年目の11月で、残り320万円です。</p>
+          <div class="gd-stats">
+            <div class="gd-stat gd-stat--good"><span class="gd-stat__label">5年目の営業利益</span><span class="gd-stat__value">1,240万円</span></div>
+            <div class="gd-stat"><span class="gd-stat__label">最低資金残高</span><span class="gd-stat__value">320万円</span></div>
+            <div class="gd-stat gd-stat--danger"><span class="gd-stat__label">1年目の赤字</span><span class="gd-stat__value">−580万円</span></div>
+          </div>
+        </div>
+        <div class="gd-total">
+          <div class="gd-total__title">売上のまとめ（1年目）</div>
+          <div class="gd-total__figs">
+            <div class="gd-total__fig is-main"><span>売上</span><b>3,780万円</b></div>
+            <div class="gd-total__fig"><span>粗利</span><b>2,460万円</b></div>
+            <div class="gd-total__fig"><span>粗利率</span><b>65%</b></div>
+          </div>
+        </div>
+        <div class="gd-table-wrap">
+          <table class="gd-table">
+            <thead><tr><th>項目</th><th>1年目</th><th>2年目</th><th>3年目</th></tr></thead>
+            <tbody>
+              <tr><td>売上</td><td>3,780</td><td>4,520</td><td>5,130</td></tr>
+              <tr class="is-sub"><td>店内飲食</td><td>3,120</td><td>3,700</td><td>4,180</td></tr>
+              <tr><td>営業利益</td><td class="gd-neg">−580</td><td class="gd-pos">310</td><td class="gd-pos">840</td></tr>
+              <tr class="is-sum"><td>期末の資金</td><td>420</td><td>690</td><td>1,410</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="gd-card" id="other">
+      <div class="gd-card__head"><h2 class="gd-card__title">その他</h2></div>
+      <div class="gd-card__body gd-stack">
+        <div class="gd-callout gd-callout--accent"><div class="gd-callout__title">保存について</div>入力はこの端末のブラウザだけに保存され、外には送られません。</div>
+        <div class="gd-callout gd-callout--warn">借入の返済が始まる月に資金が足りなくなります。</div>
+        <div class="gd-row"><span class="gd-badge">標準</span><span class="gd-badge gd-badge--accent">楽観</span><span class="gd-badge gd-badge--good">黒字</span><span class="gd-badge gd-badge--danger">資金不足</span></div>
+        <div class="gd-pick">
+          <button class="gd-pick__opt is-on"><span class="gd-pick__title">飲食店</span><span class="gd-pick__desc">客単価×客数。原価率と家賃が鍵。</span></button>
+          <button class="gd-pick__opt"><span class="gd-pick__title">SaaS・サブスク</span><span class="gd-pick__desc">月額×契約数。解約率が鍵。</span></button>
+        </div>
+        <div><div class="gd-bar"><div class="gd-bar__fill" style="width:62%"></div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="gd-footer">Generic Design — MIT License</footer>
+</div>
+<script>
+  document.querySelectorAll('.swatches').forEach((box) => {
+    box.innerHTML = box.dataset.vars.split(' ').map((v) => `<div class="sw"><i style="background:var(${v})"></i><div><code>${v}</code></div></div>`).join('');
+  });
+  document.querySelectorAll('.gd-choice').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.gd-choice__opt'); if (!b) return;
+    g.querySelectorAll('.gd-choice__opt').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', x === b); });
+  }));
+  document.getElementById('theme').onclick = () => {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  };
+</script>
+</body>
+</html>

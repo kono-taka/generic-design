@@ -1,0 +1,101 @@
+# Generic Design
+
+無料で使える「ジェネリックSaaS」群（事業計画シミュレーター、ライフプランシミュレーター、Story Drive診断 など）で共有するデザインシステム。
+
+- フレームワークに依存しない **CSSだけ**（トークン＝CSS変数 ＋ `gd-` で始まる部品クラス）
+- React / Next.js + Tailwind / 単体HTML のどれからでも使える
+- **CDN（jsDelivr）から読み込む**ので、このリポジトリを更新してタグを打つだけで全プロダクトに反映される
+- 見本: [`docs/index.html`](docs/index.html)（`npm run docs` で表示）
+
+## 使い方
+
+### 1. 読み込む（全プロダクト共通）
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kono-taka/generic-design@1/dist/generic-design.min.css">
+```
+
+`@1` は「v1.x.x の最新」という意味。DSを更新すると、各プロダクトは作り直さずに見た目が変わる。
+
+### 2. 部品を使う
+
+```html
+<section class="gd-card">
+  <div class="gd-card__head"><h2 class="gd-card__title">売上</h2></div>
+  <div class="gd-card__body">
+    <div class="gd-grid">
+      <label class="gd-field">
+        <span class="gd-field__label">客単価</span>
+        <span class="gd-input-wrap"><input class="gd-input gd-input--num"><span class="gd-input-wrap__unit">円</span></span>
+        <span class="gd-field__note">目安 3,000円</span>
+      </label>
+    </div>
+    <button class="gd-btn gd-btn--primary">保存</button>
+  </div>
+</section>
+```
+
+部品の一覧は `src/components.css` の見出しコメントと `docs/index.html` を参照。
+
+### 3. プロダクトの色を変えたいとき
+
+構造はそのまま、ブランド色だけ上書きする（ダーク側も忘れずに）。
+
+```css
+:root { --gd-accent: #5b6b8c; --gd-accent-strong: #48577a; --gd-accent-weak: #eceff5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --gd-accent: #aebbd6; --gd-accent-weak: #262b36; } }
+:root[data-theme="dark"] { --gd-accent: #aebbd6; --gd-accent-weak: #262b36; }
+```
+
+### Tailwind v4（Next.js など）
+
+`<link>` で読み込んだうえで、`globals.css` に Tailwind 用の対応表を足す。
+
+```css
+@import "tailwindcss";
+@import "https://cdn.jsdelivr.net/gh/kono-taka/generic-design@1/dist/tailwind.css";
+```
+
+`bg-gd-surface` `text-gd-ink-muted` `rounded-gd-lg` `border-gd-line` などが使える。
+
+### グラフ（recharts など）
+
+SVG の `fill` / `stroke` には `"var(--gd-c-1)"` をそのまま渡せる。値そのものが必要なときは `dist/tokens.js` の `token()` を使う。
+
+### テーマ
+
+何もしなければ端末の設定（ライト/ダーク）に従う。固定したいときは `<html data-theme="light">` か `"dark"`。
+
+## デザインの原則
+
+1. IT・会計・金融の知識がない「普通の人」が初見でわかることを最優先にする
+2. 操作の形は3つだけ: **入れる**（白い箱）・**選ぶ**（丸つき）・**押す**（ボタン）
+3. 黒い下線は「今いる場所」（タブ）だけ。選択は緑の枠と塗りつぶしの丸
+4. 大事な操作だけ緑の塗り。それ以外は白地に枠。削除は赤い文字。点線は使わない
+5. 結果は「ひとことで言うと」の結論から。金額は「1億3,000万円」のように億・万で
+6. 見ればわかる説明は書かない。用語の意味は「?」に入れる。絵文字は使わない
+7. 未入力でもエラーで止めない・責めない。計算の根拠をいつでも辿れるようにする
+
+## 更新のしかた（版の決まり）
+
+| 変更 | 版 | 各プロダクトへの反映 |
+|---|---|---|
+| 色の微調整・部品の追加・不具合修正 | `v1.0.0 → v1.1.0 / v1.0.1` | 自動（`@1` を読んでいるので） |
+| クラス名の変更・削除、トークン名の変更 | `v2.0.0` | 各プロダクトが `@2` に書き換えたときだけ |
+
+```bash
+# src/ を直す → 見本で確認 → ビルド → 版を上げてタグ
+npm run build
+npm version minor        # package.json の version を上げてタグ v1.x.0 を作る
+npm run build && git commit -am "build" ; git push --follow-tags
+```
+
+タグを push すると GitHub Actions（`.github/workflows/release.yml`）が jsDelivr のキャッシュを消すので、数分で全プロダクトに反映される。
+
+**決まりごと**: `@1` の間は、既存のクラス名・トークン名を消したり意味を変えたりしない（足すのはよい）。
+
+## 使っているプロダクト
+
+- 事業計画シミュレーター — `kono-taka/business-plan-simulator`
+- ライフプランシミュレーター — `kono-taka/FPPJ`（移行予定）
+- Story Drive診断 — `kono-taka/business-story-architect`（移行予定）

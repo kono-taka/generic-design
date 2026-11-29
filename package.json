@@ -1,0 +1,22 @@
+{
+  "name": "@kono-taka/generic-design",
+  "version": "1.0.0",
+  "description": "ジェネリックSaaS群で共有するデザインシステム（CSSトークン＋部品）",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/tokens.js",
+  "style": "dist/generic-design.css",
+  "files": ["dist", "src"],
+  "exports": {
+    ".": "./dist/generic-design.css",
+    "./css": "./dist/generic-design.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.js": "./dist/tokens.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "docs": "npx --yes serve ."
+  }
+}

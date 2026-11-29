@@ -101,7 +101,9 @@
  * カード
  * ========================================================= */
 /* ブロック: 白い地に、上の細い横線1本で区切る（面・角丸・影なし）。v1.3.0 から */
-.gd-card { background: transparent; border: 0; border-top: 1px solid var(--gd-rule-block); border-radius: 0; box-shadow: none; }
+.gd-card { background: transparent; border: 0; border-top: 1px solid var(--gd-rule-block); border-radius: 0; box-shadow: none;
+  /* 下に空きを持たせ、並べたときの間（gap とあわせて --gd-gap-block）が中のどの空きよりも広くなるようにする */
+  padding-bottom: max(0px, calc(var(--gd-gap-block) - var(--gd-gap-section) - var(--gd-space-4))); }
 .gd-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-space-8) 0 0; }
 .gd-card__title {
   font-size: var(--gd-text-head); font-weight: 600; letter-spacing: 0.03em; line-height: 1.3;
@@ -112,7 +114,7 @@
 .gd-card__body { padding: var(--gd-space-6) 0 var(--gd-space-4); }
 .gd-card--flat { box-shadow: none; }
 /* 面で囲うブロック（ダイアログの中や、まわりと分けたい所だけ）。v1.2 までのカード */
-.gd-card--panel, .gd-card--sunken { background: var(--gd-surface); border-top: 0; border-radius: var(--gd-radius-lg); }
+.gd-card--panel, .gd-card--sunken { background: var(--gd-surface); border-top: 0; border-radius: var(--gd-radius-lg); padding-bottom: 0; }
 .gd-card--sunken { background: var(--gd-surface-2); }
 .gd-card--panel > .gd-card__head, .gd-card--sunken > .gd-card__head { padding: var(--gd-pad-card) var(--gd-pad-card) 0; }
 .gd-card--panel .gd-card__title, .gd-card--sunken .gd-card__title { font-size: var(--gd-text-xl); }
@@ -314,6 +316,8 @@
 .gd-verdict { border-radius: 0; padding: var(--gd-space-6) 0 var(--gd-space-4); background: transparent; border: 0; border-top: 1px solid var(--gd-rule-block); }
 /* ブロックの中に置いたときは淡い線（濃い線はブロックの区切りだけ） */
 .gd-card .gd-verdict, .gd-card .gd-card:not(.gd-card--panel):not(.gd-card--sunken) { border-top-color: var(--gd-rule); }
+.gd-card .gd-card { padding-bottom: 0; }
+.gd-verdict:not(.gd-card .gd-verdict) { margin-bottom: max(0px, calc(var(--gd-gap-block) - var(--gd-gap-section) - var(--gd-space-4))); }
 .gd-verdict--good .gd-verdict__title { color: var(--gd-good); }
 .gd-verdict--warn .gd-verdict__title { color: var(--gd-warn); }
 .gd-verdict--danger .gd-verdict__title { color: var(--gd-danger); }

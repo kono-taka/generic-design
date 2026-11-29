@@ -90,6 +90,7 @@
   /* ---- 余白の使いどころ（広めが基本。詰めたくなったら、要素を減らす） ---- */
   --gd-pad-card: 28px;         /* カードの内側 */
   --gd-gap-section: 32px;      /* カードとカードの間 */
+  --gd-gap-block: 80px;        /* ブロックの区切り線の上の空き（中のどの空きよりも広く）。v1.3.0 */
   --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
 
   /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
@@ -126,7 +127,7 @@
 
 /* 狭い画面では、カードの内側とカード間だけ少し詰める */
 @media (max-width: 640px) {
-  :root { --gd-pad-card: 20px; --gd-gap-section: 24px; }
+  :root { --gd-pad-card: 20px; --gd-gap-section: 24px; --gd-gap-block: 56px; }
 }
 
 /* ダーク（端末設定。data-theme="light" のときは適用しない） */

@@ -11,27 +11,27 @@
  */
 
 :root {
-  /* ---- 面と文字（モノトーン。色みのない白とグレー、区切りは細い線だけ） ---- */
-  --gd-bg: #f9f9f9;
+  /* ---- 面と文字（モノトーン。枠線は使わず、面の濃淡と余白で区切る） ---- */
+  --gd-bg: #f3f3f2;
   --gd-surface: #ffffff;
-  --gd-surface-2: #f5f5f5;     /* カードの中の面・入力欄 */
-  --gd-surface-3: #ececec;     /* さらに一段沈んだ面 */
+  --gd-surface-2: #f4f4f3;     /* カードの中の面・入力欄 */
+  --gd-surface-3: #eaeae9;     /* さらに一段沈んだ面 */
   --gd-ink: #222222;           /* 本文 */
   --gd-ink-muted: #707070;     /* 補足・ラベル */
   --gd-ink-faint: #a3a3a3;     /* 目盛り・無効 */
   --gd-line: #e6e6e6;          /* 区切り線 */
-  --gd-line-strong: #cccccc;   /* 入力欄の枠 */
+  --gd-line-strong: #c4c4c4;   /* 入力欄の枠 */
   --gd-grid: #f0f0f0;          /* グラフの目盛り線 */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
   /* ---- ブランド（アース系のくすんだ緑。色を使うのはここと状態とグラフだけ） ---- */
   --gd-accent: #5a6b48;
   --gd-accent-strong: #475638;
-  --gd-accent-weak: #f0f2ea;
+  --gd-accent-weak: #e6ebdc;
 
   /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
   --gd-good: #5a6b48;
-  --gd-good-weak: #f0f2ea;
+  --gd-good-weak: #e6ebdc;
   --gd-warn: #9a6414;
   --gd-warn-weak: #f5ecdc;
   --gd-danger: #a3482f;

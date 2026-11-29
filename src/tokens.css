@@ -11,33 +11,33 @@
  */
 
 :root {
-  /* ---- 面と文字（温かみのあるグレーの地に白いカード） ---- */
-  --gd-bg: #f6f5f3;
+  /* ---- 面と文字（モノトーン。色みのないグレーの地に白いカード） ---- */
+  --gd-bg: #f5f5f4;
   --gd-surface: #ffffff;
-  --gd-surface-2: #f6f5f3;     /* カードの中の面・入力欄 */
-  --gd-surface-3: #eeece8;     /* さらに一段沈んだ面 */
-  --gd-ink: #23221f;           /* 本文 */
-  --gd-ink-muted: #6b6a66;     /* 補足・ラベル */
-  --gd-ink-faint: #9a9892;     /* 目盛り・無効 */
-  --gd-line: #d6d4cf;          /* 区切り線 */
-  --gd-line-strong: #b9b6af;   /* 入力欄の枠 */
-  --gd-grid: #eae8e4;          /* グラフの目盛り線 */
+  --gd-surface-2: #f5f5f4;     /* カードの中の面・入力欄 */
+  --gd-surface-3: #ebebea;     /* さらに一段沈んだ面 */
+  --gd-ink: #222222;           /* 本文 */
+  --gd-ink-muted: #6b6b6b;     /* 補足・ラベル */
+  --gd-ink-faint: #9c9c9c;     /* 目盛り・無効 */
+  --gd-line: #dededc;          /* 区切り線 */
+  --gd-line-strong: #b9b9b7;   /* 入力欄の枠 */
+  --gd-grid: #ededec;          /* グラフの目盛り線 */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
-  /* ---- ブランド（セージグリーン） ---- */
-  --gd-accent: #4c6b5d;
-  --gd-accent-strong: #3d5a4d;
-  --gd-accent-weak: #e9efeb;
+  /* ---- ブランド（緑。色を使うのはここと状態とグラフだけ） ---- */
+  --gd-accent: #26734f;
+  --gd-accent-strong: #1d5c3f;
+  --gd-accent-weak: #eaf2ed;
 
-  /* ---- 状態 ---- */
-  --gd-good: #3f7d63;
-  --gd-good-weak: #e6f1eb;
-  --gd-warn: #a8701f;
-  --gd-warn-weak: #f8efe0;
-  --gd-danger: #b4534a;
-  --gd-danger-weak: #f8eceb;
-  --gd-info: #4f7397;
-  --gd-info-weak: #e8eef5;
+  /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
+  --gd-good: #26734f;
+  --gd-good-weak: #eaf2ed;
+  --gd-warn: #9a6a14;
+  --gd-warn-weak: #f6f1e6;
+  --gd-danger: #b0413a;
+  --gd-danger-weak: #f7ecea;
+  --gd-info: #555555;
+  --gd-info-weak: #f0f0ef;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
    * 1〜6 は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
@@ -52,8 +52,8 @@
   --gd-c-7: #1f9aa3;
   --gd-c-8: #8c8577;
   /* プラス・マイナス（利益と損失など、正負の向き） */
-  --gd-c-pos: #3d8b67;
-  --gd-c-neg: #d0645a;
+  --gd-c-pos: #2a8c5c;
+  --gd-c-neg: #c9584f;
 
   /* ---- 文字 ---- */
   --gd-font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
@@ -105,29 +105,29 @@
 /* ダーク（端末設定。data-theme="light" のときは適用しない） */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --gd-bg: #111110;
-    --gd-surface: #1c1c1b;
-    --gd-surface-2: #262624;
-    --gd-surface-3: #30302d;
-    --gd-ink: #f3f2ef;
-    --gd-ink-muted: #a8a7a2;
-    --gd-ink-faint: #75746f;
-    --gd-line: #3a3a37;
-    --gd-line-strong: #55544f;
-    --gd-grid: #2c2c2a;
-    --gd-on-accent: #10201a;
-    --gd-accent: #a6c2b3;
-    --gd-accent-strong: #c0d6ca;
-    --gd-accent-weak: #26302b;
-    --gd-good: #82c3a5;
-    --gd-good-weak: #1f2d26;
-    --gd-warn: #e0b16a;
-    --gd-warn-weak: #332a1c;
-    --gd-danger: #e8968a;
-    --gd-danger-weak: #3a2422;
-    --gd-info: #95b6d8;
-    --gd-info-weak: #1e2833;
-    --gd-c-1: #3f9f70;
+    --gd-bg: #121212;
+    --gd-surface: #1d1d1d;
+    --gd-surface-2: #262626;
+    --gd-surface-3: #303030;
+    --gd-ink: #f2f2f2;
+    --gd-ink-muted: #a8a8a8;
+    --gd-ink-faint: #747474;
+    --gd-line: #383838;
+    --gd-line-strong: #565656;
+    --gd-grid: #2a2a2a;
+    --gd-on-accent: #0e1f16;
+    --gd-accent: #7cc29d;
+    --gd-accent-strong: #a2d6ba;
+    --gd-accent-weak: #1d2a23;
+    --gd-good: #7cc29d;
+    --gd-good-weak: #1d2a23;
+    --gd-warn: #d8ad62;
+    --gd-warn-weak: #2d2719;
+    --gd-danger: #e58f86;
+    --gd-danger-weak: #352220;
+    --gd-info: #bdbdbd;
+    --gd-info-weak: #262626;
+    --gd-c-1: #43a274;
     --gd-c-2: #5b97db;
     --gd-c-3: #d6763c;
     --gd-c-4: #9a83e6;
@@ -146,29 +146,29 @@
 
 /* ダーク（明示指定）。上と同じ値 */
 :root[data-theme="dark"] {
-  --gd-bg: #111110;
-  --gd-surface: #1c1c1b;
-  --gd-surface-2: #262624;
-  --gd-surface-3: #30302d;
-  --gd-ink: #f3f2ef;
-  --gd-ink-muted: #a8a7a2;
-  --gd-ink-faint: #75746f;
-  --gd-line: #3a3a37;
-  --gd-line-strong: #55544f;
-  --gd-grid: #2c2c2a;
-  --gd-on-accent: #10201a;
-  --gd-accent: #a6c2b3;
-  --gd-accent-strong: #c0d6ca;
-  --gd-accent-weak: #26302b;
-  --gd-good: #82c3a5;
-  --gd-good-weak: #1f2d26;
-  --gd-warn: #e0b16a;
-  --gd-warn-weak: #332a1c;
-  --gd-danger: #e8968a;
-  --gd-danger-weak: #3a2422;
-  --gd-info: #95b6d8;
-  --gd-info-weak: #1e2833;
-  --gd-c-1: #3f9f70;
+  --gd-bg: #121212;
+  --gd-surface: #1d1d1d;
+  --gd-surface-2: #262626;
+  --gd-surface-3: #303030;
+  --gd-ink: #f2f2f2;
+  --gd-ink-muted: #a8a8a8;
+  --gd-ink-faint: #747474;
+  --gd-line: #383838;
+  --gd-line-strong: #565656;
+  --gd-grid: #2a2a2a;
+  --gd-on-accent: #0e1f16;
+  --gd-accent: #7cc29d;
+  --gd-accent-strong: #a2d6ba;
+  --gd-accent-weak: #1d2a23;
+  --gd-good: #7cc29d;
+  --gd-good-weak: #1d2a23;
+  --gd-warn: #d8ad62;
+  --gd-warn-weak: #2d2719;
+  --gd-danger: #e58f86;
+  --gd-danger-weak: #352220;
+  --gd-info: #bdbdbd;
+  --gd-info-weak: #262626;
+  --gd-c-1: #43a274;
   --gd-c-2: #5b97db;
   --gd-c-3: #d6763c;
   --gd-c-4: #9a83e6;

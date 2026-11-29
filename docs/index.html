@@ -214,6 +214,33 @@
         <div class="gd-readout">月の売上 <b>315万円</b> = 3,500円 × 900人</div>
         <p class="demo-note">横に並ぶ欄は「名前・入力欄・補足」の3段をそろえます。補足は名前の横ではなく入力欄の下に。</p>
 
+        <div class="demo-h">日付を入れる</div>
+        <div class="gd-grid">
+          <div class="gd-field gd-field--wide">
+            <span class="gd-field__label">事業を始める月</span>
+            <div class="gd-ym">
+              <select class="gd-select" aria-label="年"><option>2026</option><option selected>2027</option><option>2028</option></select><span class="gd-ym__unit">年</span>
+              <select class="gd-select" aria-label="月"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><span class="gd-ym__unit">月</span>
+            </div>
+            <span class="gd-field__note">年と月だけでよいとき</span>
+          </div>
+          <label class="gd-field" for="f-date">
+            <span class="gd-field__label">契約日</span>
+            <input id="f-date" type="date" class="gd-input gd-input--date" value="2027-04-01">
+            <span class="gd-field__note">日まで要るとき</span>
+          </label>
+        </div>
+        <div class="gd-field" style="margin-top:var(--gd-gap-field)">
+          <span class="gd-field__label">キャンペーン期間</span>
+          <div class="gd-period">
+            <input type="date" class="gd-input gd-input--date" value="2027-04-01" aria-label="はじめ">
+            <span class="gd-period__sep">〜</span>
+            <input type="date" class="gd-input gd-input--date" value="2032-03-31" aria-label="おわり">
+          </div>
+          <span class="gd-field__note">始まりと終わりは「〜」でつなぐ。スマホでは縦に並びます</span>
+        </div>
+        <p class="demo-note">年月だけなら年・月のプルダウン、日付まで要るなら端末のカレンダー（type="date"）、期間はその2つを「〜」でつなぎます。type="month" は Safari と Firefox で使えないので使いません。自前のカレンダーも作りません。</p>
+
         <div class="demo-h">選ぶ</div>
         <div class="gd-choice" role="radiogroup" aria-label="売上の形">
           <button class="gd-choice__opt is-on" role="radio" aria-checked="true" type="button">単価×数量</button>

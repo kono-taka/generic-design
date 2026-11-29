@@ -392,6 +392,8 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 }
 .gd-field { display: flex; flex-direction: column; gap: var(--gd-space-2); min-width: 0; }
 .gd-field + .gd-field { margin-top: var(--gd-gap-field); }
+.gd-grid > .gd-field--wide { grid-column: span 2; }
+@media (max-width: 520px) { .gd-grid > .gd-field--wide { grid-column: auto; } }
 .gd-grid > .gd-field + .gd-field { margin-top: 0; }
 .gd-field__label {
   font-size: var(--gd-text-sm); font-weight: 500; color: var(--gd-ink-muted);
@@ -420,6 +422,40 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
   background-image: linear-gradient(45deg, transparent 50%, var(--gd-ink-muted) 50%), linear-gradient(135deg, var(--gd-ink-muted) 50%, transparent 50%);
   background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
   background-size: 5px 5px; background-repeat: no-repeat;
+}
+
+/* =========================================================
+ * 日付を入れる
+ *   どれを使うか:
+ *   - 年と月だけでよい（開始月・決算月など）→ gd-ym（年・月の2つのプルダウン）。スマホでも選びやすい
+ *   - 日まで要る（契約日・支払日など）     → <input type="date" class="gd-input gd-input--date">
+ *   - 始まりと終わり（期間）              → gd-period で2つを「〜」でつなぐ
+ *   type="month" は Safari・Firefox で年月ピッカーにならないので使わない（年月は gd-ym）
+ *   gd-grid の中で gd-ym を使うときは、欄に gd-field--wide を付けて2列分の幅にする
+ *   <div class="gd-ym">
+ *     <select class="gd-select">…</select><span class="gd-ym__unit">年</span>
+ *     <select class="gd-select">…</select><span class="gd-ym__unit">月</span>
+ *   </div>
+ *   <div class="gd-period">
+ *     <input type="date" class="gd-input gd-input--date"><span class="gd-period__sep">〜</span>
+ *     <input type="date" class="gd-input gd-input--date">
+ *   </div>
+ * ========================================================= */
+.gd-input--date { font-family: inherit; font-variant-numeric: tabular-nums; min-width: 0; cursor: pointer; }
+.gd-input--date::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; padding: 4px; margin-right: -4px; }
+.gd-input--date::-webkit-calendar-picker-indicator:hover { opacity: .9; }
+.gd-input--date::-webkit-datetime-edit { padding: 0; }
+.gd-input--date:invalid, .gd-input--date.is-empty { color: var(--gd-ink-faint); }
+
+.gd-ym { display: grid; grid-template-columns: minmax(104px, 1.4fr) auto minmax(80px, 1fr) auto; align-items: center; gap: var(--gd-space-2); }
+.gd-ym__unit { font-size: var(--gd-text-sm); color: var(--gd-ink-muted); margin-right: var(--gd-space-2); }
+.gd-ym__unit:last-child { margin-right: 0; }
+
+.gd-period { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--gd-space-3); }
+.gd-period__sep { color: var(--gd-ink-muted); }
+@media (max-width: 520px) {
+  .gd-period { grid-template-columns: minmax(0, 1fr); gap: var(--gd-space-2); }
+  .gd-period__sep { display: none; }
 }
 
 /* =========================================================

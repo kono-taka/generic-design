@@ -27,6 +27,8 @@
   .scale { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
   .scale div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--gd-ink-muted); }
   .scale span.sp { display: block; background: var(--gd-accent); border-radius: 3px; height: 16px; }
+  .demo-fixed { position: relative; height: 96px; transform: translateZ(0); overflow: hidden; }
+  .demo-fixed .gd-dock, .demo-fixed .gd-float, .demo-fixed .gd-toast { position: absolute; }
   .scale span.rd { display: block; width: 64px; height: 64px; background: var(--gd-accent-weak); border: 2px solid var(--gd-accent); }
   .scale span.sh { display: block; width: 96px; height: 64px; background: var(--gd-surface); border-radius: var(--gd-radius-sm); }
   .chart-demo { width: 100%; max-width: 720px; height: auto; display: block; }
@@ -295,6 +297,35 @@
           <button class="gd-add" type="button">＋ アルバイトを追加</button>
         </div>
 
+        <div class="demo-h">切り替えスイッチ</div>
+        <div class="gd-stack--sm" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+          <div class="gd-seg demo-seg" role="tablist" aria-label="金額の見え方">
+            <button class="gd-seg__opt is-on" type="button" role="tab" aria-selected="true">将来の金額</button>
+            <button class="gd-seg__opt" type="button" role="tab" aria-selected="false">今のお金の価値</button>
+          </div>
+          <div class="gd-seg gd-seg--block demo-seg" role="tablist" aria-label="結果の見方" style="width:100%">
+            <button class="gd-seg__opt is-on" type="button" role="tab" aria-selected="true">まとめ</button>
+            <button class="gd-seg__opt" type="button" role="tab" aria-selected="false">お金の流れ</button>
+            <button class="gd-seg__opt" type="button" role="tab" aria-selected="false">年ごと</button>
+            <button class="gd-seg__opt" type="button" role="tab" aria-selected="false">もしも</button>
+            <button class="gd-seg__opt" type="button" role="tab" aria-selected="false">前提</button>
+          </div>
+        </div>
+        <p class="demo-note">同じものの見え方を切り替えるときに使います（ページの大きな切り替えはタブ）。押すと白い玉がすべって移ります。</p>
+
+        <div class="demo-h">前へ・次へ</div>
+        <div class="gd-stepper" id="demo-stepper">
+          <button class="gd-btn gd-btn--sm" type="button" data-step="-1">前の年</button>
+          <div class="gd-stepper__now"><span data-gd-live>2026年</span><small>あなた 35歳・配偶者 33歳</small></div>
+          <button class="gd-btn gd-btn--sm" type="button" data-step="1">次の年</button>
+        </div>
+
+        <div class="demo-h">コピーする欄</div>
+        <div class="gd-copy" id="demo-copy">
+          <input class="gd-copy__text" readonly value="https://example.com/#d=N4IgLgpg..." aria-label="共有するURL">
+          <button class="gd-btn gd-btn--sm" type="button">コピー</button>
+        </div>
+
         <div class="demo-h">折りたたみ</div>
         <details class="gd-collapse">
           <summary>詳しく設定</summary>
@@ -344,6 +375,40 @@
           </table>
         </div>
         <p class="demo-note">点線の下線がついた数字は、押すと計算の内訳が開く印。年と金額は折り返しません。</p>
+
+        <div class="demo-h">項目と値の一覧</div>
+        <dl class="gd-kv">
+          <div><dt>試算する期間</dt><dd>2026〜2091年</dd></div>
+          <div><dt>あなたの年齢</dt><dd>35〜100歳</dd></div>
+          <div><dt>住まい</dt><dd>賃貸</dd></div>
+          <div><dt>物価の上がり方</dt><dd>年1%</dd></div>
+        </dl>
+
+        <div class="demo-h">収支の式</div>
+        <div class="gd-flow">
+          <div class="gd-flow__terms"><span>手取り収入<b class="gd-pos">+32万</b></span><span>生活費<b>−24万</b></span><span>住まい<b>−9万</b></span><span>貯蓄<b>−3万</b></span></div>
+          <div class="gd-flow__result"><span>毎月の収支</span><b class="gd-neg">−4万円</b></div>
+          <p class="gd-flow__note">毎月4万円のマイナスで、貯金を取り崩していく形です。</p>
+        </div>
+
+        <div class="demo-h">開ける内訳</div>
+        <div>
+          <details class="gd-breakdown"><summary><span class="gd-breakdown__name">生活費</span><span class="gd-breakdown__pct">62%</span><b>1億2,400万円</b><span class="gd-breakdown__bar" style="--w:62%;--c:var(--gd-c-2)"></span></summary>
+            <div class="gd-breakdown__body"><dl class="gd-kv"><div><dt>食費</dt><dd>4,800万円</dd></div><div><dt>光熱費</dt><dd>1,900万円</dd></div><div><dt>その他</dt><dd>5,700万円</dd></div></dl></div></details>
+          <details class="gd-breakdown"><summary><span class="gd-breakdown__name">住まい</span><span class="gd-breakdown__pct">28%</span><b>5,600万円</b><span class="gd-breakdown__bar" style="--w:28%;--c:var(--gd-c-3)"></span></summary>
+            <div class="gd-breakdown__body"><dl class="gd-kv"><div><dt>家賃</dt><dd>5,000万円</dd></div><div><dt>更新料</dt><dd>600万円</dd></div></dl></div></details>
+          <div class="gd-breakdown"><div class="gd-breakdown__row"><span class="gd-breakdown__name">教育</span><span class="gd-breakdown__pct">10%</span><b>2,000万円</b><span class="gd-breakdown__bar" style="--w:10%;--c:var(--gd-c-4)"></span></div></div>
+          <div class="gd-breakdown-total"><span>かかるお金の合計</span><span>2億円</span></div>
+        </div>
+
+        <div class="demo-h">年表とできごとの札</div>
+        <ol class="gd-timeline">
+          <li class="gd-timeline__row is-quiet"><div class="gd-timeline__when"><b>2025</b>34歳</div><div class="gd-timeline__body"></div><div class="gd-timeline__fig">820万円</div></li>
+          <li class="gd-timeline__row is-now"><div class="gd-timeline__when"><b>2026</b>35歳</div><div class="gd-timeline__body"><div class="gd-timeline__sub">配偶者（33歳）・第1子（0歳）</div><div class="gd-tags"><span class="gd-tag" style="--c:var(--gd-c-1)">第1子が誕生</span><span class="gd-tag" style="--c:var(--gd-c-5)">旅行（毎年）<b>−40万円</b></span></div></div><div class="gd-timeline__fig gd-neg">−65万円</div></li>
+          <li class="gd-timeline__row is-quiet"><div class="gd-timeline__when"><b>2027</b>36歳</div><div class="gd-timeline__body"></div><div class="gd-timeline__fig gd-neg">−120万円</div></li>
+          <li class="gd-timeline__row"><div class="gd-timeline__when"><b>2032</b>41歳</div><div class="gd-timeline__body"><div class="gd-timeline__sub">配偶者（39歳）・第1子（6歳）</div><div class="gd-tags"><span class="gd-tag" style="--c:var(--gd-c-4)">第1子が小学校入学</span></div></div><div class="gd-timeline__fig gd-neg">−410万円</div></li>
+        </ol>
+        <p class="demo-note">札は押せないので枠を付けず、左の色で種類を分けます。今の年は淡い色の帯、できごとのない年は細く薄く。</p>
       </div>
     </section>
 
@@ -360,12 +425,79 @@
         <svg class="chart-demo" viewBox="0 0 640 250" role="img" aria-label="年ごとの費用の内訳の例" id="stack"></svg>
         <div class="gd-legend" id="stack-legend"></div>
         <p class="demo-note">7・8は「その他」用で、使うときは数値ラベルか表を必ず添えます。淡い色なので1・3・5は白地とのコントラストが低く、細い線や小さな点には使わず、ラベルを添えます。</p>
+
+        <div class="demo-h">ドーナツ図</div>
+        <div class="gd-donuts">
+          <div>
+            <div class="gd-donuts__title">入ってくるお金</div>
+            <div class="gd-donut-wrap"><div class="gd-donut" style="--seg: var(--gd-c-1) 0 78%, var(--gd-c-2) 0 94%, var(--gd-c-8) 0 100%"></div><div class="gd-donut__center"><b>2億1,300万円</b><span>合計</span></div></div>
+            <ul class="gd-legend gd-legend--values">
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-1)"></i>給与<b>78%</b></li>
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-2)"></i>年金<b>16%</b></li>
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-8)"></i>その他<b>6%</b></li>
+            </ul>
+          </div>
+          <div>
+            <div class="gd-donuts__title">かかるお金</div>
+            <div class="gd-donut-wrap"><div class="gd-donut" style="--seg: var(--gd-c-2) 0 62%, var(--gd-c-3) 0 90%, var(--gd-c-4) 0 100%"></div><div class="gd-donut__center"><b>2億円</b><span>合計</span></div></div>
+            <ul class="gd-legend gd-legend--values">
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-2)"></i>生活費<b>62%</b></li>
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-3)"></i>住まい<b>28%</b></li>
+              <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-4)"></i>教育<b>10%</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="demo-h">割合の帯</div>
+        <div class="gd-meter gd-meter--lg"><span style="--w:82%;--c:var(--gd-c-1)"></span><span style="--w:18%;--c:var(--gd-c-5)"></span></div>
+        <ul class="gd-legend gd-legend--values">
+          <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-1)"></i>大人<b>月 19.7万円</b></li>
+          <li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-5)"></i>第1子（0歳）<b>月 4.3万円</b></li>
+        </ul>
+
+        <div class="demo-h">効き目の比べ図</div>
+        <div class="gd-tornado">
+          <div class="gd-tornado__row"><div class="gd-tornado__name">物価の上がり方</div><div class="gd-tornado__track"><span class="is-neg" style="--w:44%"></span><span class="is-pos" style="--w:36%"></span></div><div class="gd-tornado__vals"><span>年1%高い −2,600万円</span><span>年1%低い +2,100万円</span></div></div>
+          <div class="gd-tornado__row"><div class="gd-tornado__name">働く期間</div><div class="gd-tornado__track"><span class="is-neg" style="--w:22%"></span><span class="is-pos" style="--w:20%"></span></div><div class="gd-tornado__vals"><span>2年短く −1,300万円</span><span>2年長く +1,200万円</span></div></div>
+          <div class="gd-tornado__row"><div class="gd-tornado__name">生活費</div><div class="gd-tornado__track"><span class="is-neg" style="--w:15%"></span><span class="is-pos" style="--w:15%"></span></div><div class="gd-tornado__vals"><span>1割増 −900万円</span><span>1割減 +900万円</span></div></div>
+        </div>
+        <p class="demo-note">真ん中の線が今の計算。左右の長さが「その条件を変えたら、結果がどれだけ動くか」。大きい順に並べます。</p>
+
+        <div class="demo-h">時期の帯</div>
+        <div class="gd-lanes" style="--from:35;--to:100">
+          <div class="gd-lanes__axis"><span>35歳</span><span>65歳</span><span>100歳</span></div>
+          <div class="gd-lane"><div class="gd-lane__who">あなた</div><div class="gd-lane__track"><span class="gd-lane__span" style="--a:35;--b:65;--c:var(--gd-c-1)">働く</span><span class="gd-lane__span is-light" style="--a:65;--b:100;--c:var(--gd-c-1)">老後</span></div></div>
+          <div class="gd-lane"><div class="gd-lane__who">第1子</div><div class="gd-lane__track"><span class="gd-lane__span" style="--a:35;--b:41;--c:var(--gd-c-4)">保育</span><span class="gd-lane__span" style="--a:41;--b:47;--c:var(--gd-c-4)">小学</span><span class="gd-lane__span" style="--a:47;--b:53;--c:var(--gd-c-4)">中高</span><span class="gd-lane__span" style="--a:53;--b:57;--c:var(--gd-c-4)">大学</span></div></div>
+        </div>
+
+        <div class="demo-h">濃淡の表</div>
+        <div class="gd-heat" id="demo-heat" style="--cols:40"></div>
+        <p class="demo-note">行ごとに色を決め、金額が大きいほど濃くします。押せるセル（button）は、ホバーで黒い枠が付きます。</p>
       </div>
     </section>
 
     <section class="gd-card" id="other">
       <div class="gd-card__head"><h2 class="gd-card__title">その他</h2></div>
       <div class="gd-card__body gd-stack">
+        <div class="demo-h">まとまり見出し</div>
+        <h3 class="gd-group" style="margin:0"><span class="gd-group__title">子育て</span><span class="gd-group__sub">教育の方針とお金</span></h3>
+        <p class="demo-note" style="margin-top:-6px">いくつかのブロックをまとめる名前。ブロックの上に置き、ブロックの見出しより一段小さく、軽く。</p>
+
+        <div class="demo-h">空っぽのとき</div>
+        <div class="gd-empty"><p class="gd-empty__title">まだ結果がありません</p><p>生年月日と収入を入れると、ここに結果が出ます。</p><button class="gd-btn" type="button">入力へ</button></div>
+
+        <div class="demo-h">画面の下に出るもの</div>
+        <div class="demo-fixed">
+          <div class="gd-dock"><div class="gd-dock__inner">
+            <div class="gd-dock__stat"><span>足りなくなる年齢</span><b class="gd-neg">78歳</b></div>
+            <div class="gd-dock__stat"><span>最後に残るお金</span><b>−1,240万円</b></div>
+            <button class="gd-btn gd-btn--primary" type="button">結果を見る</button>
+          </div></div>
+        </div>
+        <div class="demo-fixed" style="height:72px"><button class="gd-float gd-btn" type="button">入力に戻る</button></div>
+        <div class="demo-fixed" style="height:72px"><div class="gd-toast" role="status">「食費」を削除しました<button class="gd-btn gd-btn--link" type="button">元に戻す</button></div></div>
+        <p class="demo-note">上から順に、入力しながら結果を見せるバー（.gd-dock）、いつでも押せる浮かぶボタン（.gd-float）、消したあと数秒だけ出る取り消し（.gd-toast）。本当は画面の下に貼りつきます（ここでは見本のため枠の中に置いています）。</p>
+
         <div class="demo-h">お知らせ</div>
         <div class="gd-callout gd-callout--accent" style="margin-top:-6px"><div class="gd-callout__title">保存について</div>入力はこの端末のブラウザだけに保存され、外には送られません。</div>
         <div class="gd-callout gd-callout--good">2年目から黒字の見込みです。</div>
@@ -553,6 +685,39 @@
     document.querySelectorAll('.gd-help__btn').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); b.parentElement.classList.toggle('is-open'); });
     });
+    // v1.4.0 の見本
+    document.querySelectorAll('.demo-seg').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-seg__opt'); if (!b) return;
+        g.querySelectorAll('.gd-seg__opt').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      });
+    });
+    (function () {
+      var st = document.getElementById('demo-stepper'), y = 2026;
+      st.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-step]'); if (!b) return;
+        y = Math.min(2091, Math.max(2026, y + Number(b.dataset.step)));
+        st.querySelector('[data-gd-live]').textContent = y + '年';
+        st.querySelector('small').textContent = 'あなた ' + (y - 1991) + '歳・配偶者 ' + (y - 1993) + '歳';
+      });
+      var cp = document.getElementById('demo-copy');
+      cp.querySelector('button').addEventListener('click', function () {
+        var b = this; cp.classList.add('is-done'); b.textContent = 'コピーしました';
+        setTimeout(function () { cp.classList.remove('is-done'); b.textContent = 'コピー'; }, 1600);
+      });
+      var rows = [['働いて得る', '--gd-c-1', function (i) { return i < 30 ? .35 + i / 60 : 0; }],
+        ['生活費', '--gd-c-2', function (i) { return .3 + i / 80; }],
+        ['住まい', '--gd-c-3', function (i) { return i < 25 ? .55 : .2; }],
+        ['教育', '--gd-c-4', function (i) { return i > 2 && i < 22 ? .15 + i / 28 : 0; }],
+        ['不定期の出費', '--gd-c-5', function (i) { return i % 7 === 0 ? .9 : (i < 30 ? .25 : .1); }]];
+      var h = '';
+      rows.forEach(function (r) {
+        h += '<div class="gd-heat__row" style="--c:var(' + r[1] + ')"><span class="gd-heat__label">' + r[0] + '</span><div class="gd-heat__cells">';
+        for (var i = 0; i < 40; i++) h += '<button type="button" aria-label="' + r[0] + ' ' + (35 + i) + '歳" style="--v:' + Math.min(1, r[2](i)).toFixed(2) + '"></button>';
+        h += '</div></div>';
+      });
+      document.getElementById('demo-heat').innerHTML = h + '<div class="gd-heat__axis"><span>35歳</span><span>55歳</span><span>74歳</span></div>';
+    })();
     // 動きの見本
     (function () {
       var tabs = document.getElementById('mtabs'), panel = document.getElementById('mtabs-panel');

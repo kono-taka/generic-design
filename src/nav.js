@@ -110,9 +110,11 @@
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* タブの下線をすべらせる */
+  /* タブの下線・切り替えスイッチの玉をすべらせる */
+  var ON = { "gd-tabs": '.gd-tab.is-on, .gd-tab[aria-selected="true"]',
+    "gd-seg": '.gd-seg__opt.is-on, .gd-seg__opt[aria-selected="true"], .gd-seg__opt[aria-pressed="true"]' };
   function placeInk(tabs, instant) {
-    var on = tabs.querySelector('.gd-tab.is-on, .gd-tab[aria-selected="true"]');
+    var on = tabs.querySelector(ON[tabs.__gdKind]);
     var ink = tabs.__gdInk;
     if (!on) { ink.style.opacity = "0"; return; }
     if (instant) tabs.classList.add("is-settling");
@@ -122,14 +124,17 @@
     if (instant) { void ink.offsetWidth; tabs.classList.remove("is-settling"); }
   }
   function initTabs(root) {
-    (root || document).querySelectorAll(".gd-tabs").forEach(function (tabs) {
+    (root || document).querySelectorAll(".gd-tabs, .gd-seg").forEach(function (tabs) {
       if (tabs.__gdInk) return;
+      var seg = tabs.classList.contains("gd-seg");
+      tabs.__gdKind = seg ? "gd-seg" : "gd-tabs";
       var ink = document.createElement("span");
-      ink.className = "gd-tabs__ink"; ink.setAttribute("aria-hidden", "true");
-      tabs.appendChild(ink); tabs.__gdInk = ink; tabs.classList.add("has-ink");
+      ink.className = seg ? "gd-seg__thumb" : "gd-tabs__ink"; ink.setAttribute("aria-hidden", "true");
+      tabs.appendChild(ink);
+      tabs.__gdInk = ink; tabs.classList.add(seg ? "has-thumb" : "has-ink");
       placeInk(tabs, true);
       new MutationObserver(function () { placeInk(tabs, false); })
-        .observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
+        .observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class", "aria-selected", "aria-pressed"] });
       if (window.ResizeObserver) new ResizeObserver(function () { placeInk(tabs, true); }).observe(tabs);
     });
   }

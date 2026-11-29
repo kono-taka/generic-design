@@ -1,4 +1,4 @@
-/*! Generic Design v1.3.0 | https://github.com/kono-taka/generic-design */
+/*! Generic Design v1.4.0 | https://github.com/kono-taka/generic-design */
 /* Generic Design — まとめて読み込む入口（ビルドで dist/generic-design.css に1ファイル化） */
 /*
  * Generic Design — トークン
@@ -828,6 +828,248 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-rail__link[aria-current="location"], .gd-rail__link.is-current { color: var(--gd-ink); font-weight: 600; }
 .gd-rail__link[aria-current="location"]::after, .gd-rail__link.is-current::after { background: var(--gd-accent); transform: scale(1.5); }
 @media (max-width: 1360px) { .gd-rail { display: none; } }
+
+/* =========================================================
+ * v1.4.0 で足した部品（FPPJ で使っていたものを汎用にした）
+ * ========================================================= */
+
+/* まとまり見出し: カードの上に置く、いくつかのカードをまとめる名前と一言
+ *   <h2 class="gd-group"><span class="gd-group__title">子育て</span><span class="gd-group__sub">教育の方針とお金</span></h2> */
+.gd-group { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px var(--gd-space-4); margin: var(--gd-gap-block) 0 var(--gd-space-2); font-weight: 400; }
+.gd-group:first-child { margin-top: 0; }
+.gd-group__title { font-size: var(--gd-text-xl); font-weight: 600; letter-spacing: 0.04em; }
+.gd-group__sub { font-size: var(--gd-text-sm); color: var(--gd-ink-muted); }
+
+/* 切り替えスイッチ（操作できる＝枠あり）。見え方の切り替えや、結果の中の小さなタブに
+ *   <div class="gd-seg" role="tablist"><button class="gd-seg__opt is-on" aria-selected="true">将来の金額</button>…</div>
+ *   選んだ側に白い玉がすべって移る（generic-design.js が .gd-seg__thumb を足す。JSなしでも選んだ側は白くなる）
+ *   --block で横いっぱい（狭い画面で選択肢が多いときは横にスクロール） */
+.gd-seg {
+  position: relative; display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  padding: 3px; gap: 2px; border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-pill); background: var(--gd-surface-2);
+}
+.gd-seg::-webkit-scrollbar { display: none; }
+.gd-seg--block { display: flex; }
+.gd-seg--block .gd-seg__opt { flex: 1; }
+.gd-seg__opt {
+  position: relative; z-index: 1; border: 0; background: transparent; color: var(--gd-ink-muted); white-space: nowrap;
+  min-height: 38px; padding: 6px 18px; border-radius: var(--gd-radius-pill); font-size: 15px; font-weight: 500;
+  transition: color var(--gd-dur) var(--gd-ease);
+}
+.gd-seg__opt:hover { color: var(--gd-ink); }
+.gd-seg__opt.is-on, .gd-seg__opt[aria-selected="true"], .gd-seg__opt[aria-pressed="true"] { color: var(--gd-ink); font-weight: 600; }
+.gd-seg:not(.has-thumb) .gd-seg__opt.is-on, .gd-seg:not(.has-thumb) .gd-seg__opt[aria-selected="true"], .gd-seg:not(.has-thumb) .gd-seg__opt[aria-pressed="true"] {
+  background: var(--gd-surface); box-shadow: var(--gd-shadow-ctl);
+}
+.gd-seg__thumb {
+  position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: var(--gd-ink-w, 0); border-radius: var(--gd-radius-pill);
+  background: var(--gd-surface); box-shadow: var(--gd-shadow-ctl); transform: translateX(var(--gd-ink-x, 0)); pointer-events: none;
+  transition: transform var(--gd-dur-slow) var(--gd-ease-out), width var(--gd-dur-slow) var(--gd-ease-out);
+}
+.gd-seg.is-settling .gd-seg__thumb { transition: none; }
+
+/* 前へ・次へ（年ごとの詳細など、順に送って見るもの）
+ *   <div class="gd-stepper"><button class="gd-btn gd-btn--sm">前の年</button><div class="gd-stepper__now">2026年</div><button …>次の年</button></div> */
+.gd-stepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--gd-space-3); }
+.gd-stepper__now { text-align: center; font-size: var(--gd-text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gd-stepper__now small { display: block; font-size: var(--gd-text-sm); font-weight: 400; color: var(--gd-ink-muted); }
+
+/* コピーする欄（共有URLなど）: 読むだけの文字と、コピーのボタン
+ *   <div class="gd-copy"><input class="gd-copy__text" readonly value="https://…"><button class="gd-btn gd-btn--sm">コピー</button></div> */
+.gd-copy { display: flex; align-items: center; gap: var(--gd-space-2); padding: 4px 4px 4px 14px; border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-pill); background: var(--gd-surface); }
+.gd-copy__text { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--gd-ink-muted); font: inherit; font-size: 14px; text-overflow: ellipsis; padding: 0; }
+.gd-copy__text:focus { outline: none; }
+.gd-copy.is-done .gd-btn { border-color: var(--gd-accent); color: var(--gd-accent); }
+
+/* 項目と値の一覧（計算の前提など。枠なし、細い線で区切る）
+ *   <dl class="gd-kv"><div><dt>試算する期間</dt><dd>2026〜2091年</dd></div>…</dl> */
+.gd-kv { margin: 0; }
+.gd-kv > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gd-space-4); padding: 12px 0; border-bottom: 1px solid var(--gd-rule); }
+.gd-kv > div:last-child { border-bottom: 0; }
+.gd-kv dt { color: var(--gd-ink-muted); font-size: 15px; }
+.gd-kv dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 割合の帯: 1本の帯をいくつかに分ける（大人と子ども、収入の内訳など）
+ *   <div class="gd-meter"><span style="--w:92%;--c:var(--gd-c-1)"></span><span style="--w:8%;--c:var(--gd-c-2)"></span></div>
+ *   下に .gd-legend--values を置くと名前と値が並ぶ */
+.gd-meter { display: flex; gap: 2px; height: 10px; border-radius: var(--gd-radius-pill); background: var(--gd-surface-3); overflow: hidden; }
+.gd-meter > span { flex: 0 0 var(--w, 0); background: var(--c, var(--gd-accent)); transition: flex-basis var(--gd-dur-reveal) var(--gd-ease-out); }
+.gd-meter--lg { height: 18px; }
+
+/* 凡例に値も並べる版（ドーナツ・割合の帯の下）
+ *   <ul class="gd-legend gd-legend--values"><li class="gd-legend__item"><i class="gd-legend__swatch" style="background:var(--gd-c-1)"></i>生活費<b>95%</b></li>… */
+.gd-legend--values { flex-direction: column; flex-wrap: nowrap; gap: 6px; padding: 0; list-style: none; }
+.gd-legend--values .gd-legend__item { display: flex; }
+.gd-legend--values .gd-legend__item b { margin-left: auto; padding-left: var(--gd-space-4); font-weight: 500; color: var(--gd-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ドーナツ図（CSSだけ。--seg に「色 0 累積%」を順に並べて渡す。真ん中に合計などを書ける）
+ *   <div class="gd-donut-wrap"><div class="gd-donut" style="--seg: var(--gd-c-1) 0 62%, var(--gd-c-2) 0 90%, var(--gd-c-3) 0 100%"></div>
+ *     <div class="gd-donut__center"><b>1,099万円</b><span>合計</span></div></div>
+ *   いくつか並べるときは .gd-donuts で包む（狭い画面では縦に並ぶ） */
+.gd-donut {
+  position: relative; width: 100%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+  background: conic-gradient(var(--seg, var(--gd-surface-3) 0 100%));
+  -webkit-mask: radial-gradient(farthest-side, transparent 62%, #000 calc(62% + 1px)); mask: radial-gradient(farthest-side, transparent 62%, #000 calc(62% + 1px));
+}
+.gd-donut-wrap { position: relative; width: min(100%, 200px); margin: 0 auto; }
+.gd-donut__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.gd-donut__center b { font-size: var(--gd-text-md); font-variant-numeric: tabular-nums; }
+.gd-donut__center span { font-size: var(--gd-text-xs); color: var(--gd-ink-muted); }
+.gd-donuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gd-space-8) var(--gd-space-6); }
+.gd-donuts__title { font-size: 15px; font-weight: 600; margin-bottom: var(--gd-space-3); }
+.gd-motion .gd-donut { animation: gd-donut-in var(--gd-dur-reveal) var(--gd-ease-out) both; }
+@keyframes gd-donut-in { from { opacity: 0; transform: rotate(-30deg) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* 開ける内訳: 名前・割合・金額と細い帯。押すと中身（もう一段の内訳）が開く
+ *   <details class="gd-breakdown"><summary><span class="gd-breakdown__name">生活費</span><span class="gd-breakdown__pct">95%</span><b>54億8,095万円</b>
+ *     <span class="gd-breakdown__bar" style="--w:95%;--c:var(--gd-c-2)"></span></summary><div class="gd-breakdown__body">…</div></details>
+ *   開けないもの（中身がない）は <div class="gd-breakdown"><div class="gd-breakdown__row">…</div></div> */
+.gd-breakdown { border-bottom: 1px solid var(--gd-rule); interpolate-size: allow-keywords; }
+.gd-breakdown > summary, .gd-breakdown__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px var(--gd-space-3);
+  padding: 12px 0 10px; list-style: none;
+}
+.gd-breakdown > summary { cursor: pointer; }
+.gd-breakdown > summary::-webkit-details-marker { display: none; }
+.gd-breakdown__name { font-weight: 600; }
+.gd-breakdown > summary .gd-breakdown__name::before {
+  content: ""; display: inline-block; width: 0; height: 0; margin-right: 8px; vertical-align: 2px;
+  border-left: 5px solid var(--gd-ink-muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform var(--gd-dur) var(--gd-ease-out);
+}
+.gd-breakdown[open] > summary .gd-breakdown__name::before { transform: rotate(90deg); }
+.gd-breakdown > summary:hover .gd-breakdown__name { color: var(--gd-accent); }
+.gd-breakdown__pct { font-size: var(--gd-text-sm); color: var(--gd-ink-muted); font-variant-numeric: tabular-nums; }
+.gd-breakdown b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd-breakdown__bar { grid-column: 1 / -1; height: 6px; border-radius: var(--gd-radius-pill); background: linear-gradient(var(--c, var(--gd-accent)), var(--c, var(--gd-accent))) 0 0 / var(--w, 0) 100% no-repeat, var(--gd-surface-3); }
+.gd-breakdown__body { padding: 0 0 var(--gd-space-4) var(--gd-space-5); font-size: 15px; }
+.gd-breakdown::details-content { block-size: 0; overflow: clip; transition: block-size var(--gd-dur-slow) var(--gd-ease-out), content-visibility var(--gd-dur-slow) allow-discrete; }
+.gd-breakdown[open]::details-content { block-size: auto; }
+.gd-breakdown-total { display: flex; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-space-4) 0 0; border-top: 1px solid var(--gd-line-strong); font-weight: 600; }
+
+/* 効き目の比べ図（何を変えるといちばん効くか）。真ん中の線から左右に伸びる
+ *   <div class="gd-tornado"><div class="gd-tornado__row"><div class="gd-tornado__name">物価の上がり方</div>
+ *     <div class="gd-tornado__track"><span class="is-neg" style="--w:45%"></span><span class="is-pos" style="--w:35%"></span></div>
+ *     <div class="gd-tornado__vals"><span>年1%高い −26億</span><span>年1%低い +16億</span></div></div>…</div>
+ *   --w は片側の長さ（最大50%）。大きい順に並べる */
+.gd-tornado { display: flex; flex-direction: column; gap: var(--gd-space-4); }
+.gd-tornado__name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.gd-tornado__track { position: relative; height: 14px; }
+.gd-tornado__track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--gd-ink-faint); }
+.gd-tornado__track > span { position: absolute; top: 0; bottom: 0; width: var(--w, 0); transition: width var(--gd-dur-reveal) var(--gd-ease-out); }
+.gd-tornado__track > .is-neg { right: 50%; background: var(--gd-c-neg); border-radius: var(--gd-radius-xs) 0 0 var(--gd-radius-xs); }
+.gd-tornado__track > .is-pos { left: 50%; background: var(--gd-c-pos); border-radius: 0 var(--gd-radius-xs) var(--gd-radius-xs) 0; }
+.gd-tornado__vals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gd-space-3); margin-top: 4px; font-size: var(--gd-text-xs); color: var(--gd-ink-muted); font-variant-numeric: tabular-nums; }
+.gd-tornado__vals > :first-child { text-align: right; }
+
+/* 時期の帯（人生の時期など、いつからいつまでを横に並べる）
+ *   <div class="gd-lanes" style="--from:35;--to:100"><div class="gd-lanes__axis"><span>35歳</span><span>100歳</span></div>
+ *     <div class="gd-lane"><div class="gd-lane__who">あなた</div><div class="gd-lane__track">
+ *       <span class="gd-lane__span" style="--a:35;--b:65;--c:var(--gd-c-1)">働く</span>…</div></div>…</div> */
+.gd-lanes { --gd-lane-who: 64px; display: flex; flex-direction: column; gap: 8px; }
+.gd-lanes__axis { display: flex; justify-content: space-between; margin-left: calc(var(--gd-lane-who) + var(--gd-space-3)); font-size: var(--gd-text-xs); color: var(--gd-ink-muted); font-variant-numeric: tabular-nums; }
+.gd-lane { display: grid; grid-template-columns: var(--gd-lane-who) minmax(0, 1fr); align-items: center; gap: var(--gd-space-3); }
+.gd-lane__who { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-lane__track { position: relative; height: 24px; border-radius: var(--gd-radius-xs); background: var(--gd-surface-2); }
+.gd-lane__span {
+  position: absolute; top: 0; bottom: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  left: calc((var(--a) - var(--from)) / (var(--to) - var(--from)) * 100%); width: calc((var(--b) - var(--a)) / (var(--to) - var(--from)) * 100%);
+  background: color-mix(in srgb, var(--c, var(--gd-accent)) 75%, var(--gd-surface)); color: var(--gd-surface);
+  font-size: 12px; font-weight: 600; white-space: nowrap; border-radius: var(--gd-radius-xs); box-shadow: 0 0 0 1px var(--gd-surface);
+}
+.gd-lane__span.is-light { background: color-mix(in srgb, var(--c, var(--gd-accent)) 30%, var(--gd-surface)); color: var(--gd-ink); }
+
+/* できごとの札（年表やお知らせの中で「何が起きるか」を示す。押せないので枠なし。左の色で種類を分ける）
+ *   <span class="gd-tag" style="--c:var(--gd-c-1)">第1子が誕生</span> */
+.gd-tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: var(--gd-radius-xs);
+  background: var(--gd-surface-2); box-shadow: inset 3px 0 0 var(--c, var(--gd-accent)); font-size: 14px; font-weight: 500; line-height: 1.5;
+}
+.gd-tag b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.gd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 年表: 年と年齢・できごと・右に数字。今の年は淡く色をつける。できごとのない年は細く
+ *   <ol class="gd-timeline"><li class="gd-timeline__row is-now"><div class="gd-timeline__when"><b>2026</b>35歳</div>
+ *     <div class="gd-timeline__body"><div class="gd-timeline__sub">配偶者（33歳）</div><div class="gd-tags">…</div></div><div class="gd-timeline__fig gd-neg">−565万円</div></li>… */
+.gd-timeline { list-style: none; margin: 0; padding: 0; }
+.gd-timeline__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--gd-space-2) var(--gd-space-4); align-items: start; padding: 10px var(--gd-space-3); border-bottom: 1px solid var(--gd-rule); }
+.gd-timeline__row.is-quiet { padding-top: 4px; padding-bottom: 4px; font-size: 14px; color: var(--gd-ink-muted); }
+.gd-timeline__row.is-now { background: var(--gd-warn-weak); border-radius: var(--gd-radius-sm); border-bottom-color: transparent; }
+.gd-timeline__when { font-size: 14px; color: var(--gd-ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd-timeline__when b { font-size: 16px; color: var(--gd-ink); margin-right: 6px; }
+.gd-timeline__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gd-timeline__sub { font-size: 13.5px; color: var(--gd-ink-muted); }
+.gd-timeline__fig { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+@media (max-width: 520px) {
+  .gd-timeline__row { grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--gd-space-2) var(--gd-space-3); padding-left: var(--gd-space-2); padding-right: var(--gd-space-2); }
+  .gd-timeline__when b { display: block; margin-right: 0; }
+}
+
+/* 濃淡の表（いつ・何に動くかを色の濃さで見る）。行ごとに色、セルごとに濃さ --v（0〜1）
+ *   <div class="gd-heat" style="--cols:66"><div class="gd-heat__row" style="--c:var(--gd-c-2)"><span class="gd-heat__label">生活費</span>
+ *     <div class="gd-heat__cells"><i style="--v:.4"></i>…</div></div>…<div class="gd-heat__axis"><span>35歳</span><span>100歳</span></div></div>
+ *   押せるセルにするときは <button> にする */
+.gd-heat { --gd-heat-label: 84px; display: flex; flex-direction: column; gap: 3px; }
+.gd-heat__row { display: grid; grid-template-columns: var(--gd-heat-label) minmax(0, 1fr); align-items: center; gap: var(--gd-space-3); }
+.gd-heat__label { font-size: 13px; color: var(--gd-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-heat__cells { display: grid; grid-template-columns: repeat(var(--cols, 10), minmax(0, 1fr)); gap: 1px; }
+.gd-heat__cells > * { height: 14px; border: 0; padding: 0; border-radius: 1px; background: color-mix(in srgb, var(--c, var(--gd-accent)) calc(var(--v, 0) * 100%), var(--gd-surface-3)); }
+.gd-heat__cells > button { cursor: pointer; }
+.gd-heat__cells > button:hover, .gd-heat__cells > .is-on { outline: 2px solid var(--gd-ink); outline-offset: 0; position: relative; z-index: 1; }
+.gd-heat__axis { display: flex; justify-content: space-between; margin-left: calc(var(--gd-heat-label) + var(--gd-space-3)); font-size: var(--gd-text-xs); color: var(--gd-ink-muted); }
+
+/* 収支の式: 入るお金と出るお金を並べ、下に答えを大きく出す
+ *   <div class="gd-flow"><div class="gd-flow__terms"><span>手取り収入 <b class="gd-pos">+2.5万</b></span><span>生活費 <b>−500万</b></span>…</div>
+ *     <div class="gd-flow__result"><span>毎月の収支</span><b class="gd-neg">−528.5万円</b></div><p class="gd-flow__note">…</p></div> */
+.gd-flow { border-radius: var(--gd-radius-md); background: var(--gd-surface-2); padding: var(--gd-space-4) var(--gd-space-5); }
+.gd-flow__terms { display: flex; flex-wrap: wrap; gap: 4px var(--gd-space-5); font-size: 14px; color: var(--gd-ink-muted); padding-bottom: var(--gd-space-3); border-bottom: 1px solid var(--gd-rule); }
+.gd-flow__terms b { color: var(--gd-ink); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.gd-flow__result { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gd-space-4); padding-top: var(--gd-space-3); font-weight: 600; }
+.gd-flow__result b { font-size: var(--gd-text-xl); font-variant-numeric: tabular-nums; }
+.gd-flow__note { margin: var(--gd-space-2) 0 0; font-size: 14px; color: var(--gd-ink-muted); }
+
+/* 空っぽのとき（まだ入力がない・結果が出せない）
+ *   <div class="gd-empty"><p class="gd-empty__title">まだ結果がありません</p><p>…</p><button class="gd-btn">入力へ</button></div> */
+.gd-empty { display: flex; flex-direction: column; align-items: center; gap: var(--gd-space-3); padding: var(--gd-space-10) var(--gd-space-4); text-align: center; color: var(--gd-ink-muted); }
+.gd-empty p { margin: 0; }
+.gd-empty__title { font-size: var(--gd-text-lg); font-weight: 600; color: var(--gd-ink); }
+
+/* 浮かぶボタン: 画面の下の真ん中に浮いて、いつでも押せる（「入力に戻る」など）
+ *   <button class="gd-float gd-btn">入力に戻る</button>。.is-hidden で沈んで消える */
+.gd-float {
+  position: fixed; left: 50%; bottom: calc(var(--gd-space-6) + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  transform: translateX(-50%); box-shadow: var(--gd-shadow-pop);
+  transition: transform var(--gd-dur-slow) var(--gd-ease-out), opacity var(--gd-dur) var(--gd-ease);
+}
+.gd-float.is-hidden { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+.gd-float.gd-btn:active:not(:disabled) { transform: translateX(-50%) scale(.97); }
+
+/* 画面の下の結果バー: 入力しながら、いちばん大事な結果と「結果を見る」をいつも見せる
+ *   <div class="gd-dock"><div class="gd-dock__inner"><div class="gd-dock__stat"><span>足りなくなる年齢</span><b class="gd-neg" data-gd-live>35歳</b></div>…
+ *     <button class="gd-btn gd-btn--primary">結果を見る</button></div></div> */
+.gd-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0 var(--gd-space-3) calc(var(--gd-space-3) + env(safe-area-inset-bottom, 0px)); pointer-events: none; animation: gd-rise var(--gd-dur-slow) var(--gd-ease-out) both; }
+.gd-dock__inner {
+  pointer-events: auto; max-width: min(var(--gd-reading-max), 100%); margin: 0 auto; display: flex; align-items: center; gap: var(--gd-space-3) var(--gd-space-5);
+  padding: var(--gd-space-3) var(--gd-space-3) var(--gd-space-3) var(--gd-space-5); border-radius: var(--gd-radius-lg); background: var(--gd-surface); box-shadow: var(--gd-shadow-pop);
+}
+.gd-dock__stat { display: flex; flex-direction: column; min-width: 0; }
+.gd-dock__stat span { font-size: 12.5px; color: var(--gd-ink-muted); white-space: nowrap; }
+.gd-dock__stat b { font-size: var(--gd-text-lg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd-dock__inner > .gd-btn { margin-left: auto; flex: none; }
+.gd-dock-space { height: 96px; }
+
+/* 取り消しのお知らせ: 消したあと数秒だけ下に出る。「元に戻す」は文字のボタン
+ *   <div class="gd-toast" role="status">「食費」を削除しました<button class="gd-btn gd-btn--link">元に戻す</button></div> */
+.gd-toast {
+  position: fixed; left: 50%; bottom: calc(var(--gd-space-6) + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--gd-space-4); max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 20px; border-radius: var(--gd-radius-pill); background: var(--gd-ink); color: var(--gd-bg); font-size: 15px;
+  box-shadow: var(--gd-shadow-pop); animation: gd-toast-in var(--gd-dur-slow) var(--gd-ease-out) both;
+}
+.gd-toast .gd-btn--link { color: inherit; font-weight: 600; text-decoration-color: currentColor; }
+.gd-toast.is-leaving { animation: gd-toast-out var(--gd-dur) var(--gd-ease-in) both; }
+@keyframes gd-toast-in { from { opacity: 0; transform: translate(-50%, 16px) scale(.98); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes gd-toast-out { to { opacity: 0; transform: translate(-50%, 8px); } }
 
 /* =========================================================
  * 動き（v1.3.0）

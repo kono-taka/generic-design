@@ -39,6 +39,8 @@
 
 部品の一覧は `src/components.css` の見出しコメントと `docs/index.html` を参照。
 
+v1.4.0 で足した部品（FPPJ から汎用にしたもの）: 切り替えスイッチ `gd-seg`、前へ・次へ `gd-stepper`、コピーする欄 `gd-copy`、項目と値 `gd-kv`、割合の帯 `gd-meter`、値つき凡例 `gd-legend--values`、ドーナツ `gd-donut`、開ける内訳 `gd-breakdown`、効き目の比べ図 `gd-tornado`、時期の帯 `gd-lanes`、できごとの札 `gd-tag`、年表 `gd-timeline`、濃淡の表 `gd-heat`、収支の式 `gd-flow`、空っぽ `gd-empty`、まとまり見出し `gd-group`、浮かぶボタン `gd-float`、下の結果バー `gd-dock`、取り消し `gd-toast`。
+
 ### 3. プロダクトの色を変えたいとき
 
 構造はそのまま、ブランド色だけ上書きする（ダーク側も忘れずに）。

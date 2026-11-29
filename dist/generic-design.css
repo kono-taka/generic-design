@@ -1,4 +1,4 @@
-/*! Generic Design v1.2.0 | https://github.com/kono-taka/generic-design */
+/*! Generic Design v1.3.0 | https://github.com/kono-taka/generic-design */
 /* Generic Design — まとめて読み込む入口（ビルドで dist/generic-design.css に1ファイル化） */
 /*
  * Generic Design — トークン
@@ -217,6 +217,7 @@ html {
   line-height: var(--gd-leading);
   color: var(--gd-ink);
   background: var(--gd-bg);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -685,4 +686,75 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gd-kbd { font-family: var(--gd-font-mono); font-size: .9em; padding: 1px 6px; border-radius: 4px; background: var(--gd-surface-3); }
 .gd-code { font-family: var(--gd-font-mono); font-size: 14px; background: var(--gd-surface-2); border-radius: var(--gd-radius-sm); padding: 14px 16px; white-space: pre-wrap; word-break: break-all; }
+
+/* =========================================================
+ * ページの目次（上に貼りつくナビ）と、いまどこにいるか
+ *   見た目のルール:
+ *   - ふだん: 薄い文字 / ホバー: トレー色の丸い面がふわっと出る / 今いる項目: 濃い文字＋短い黒い下線
+ *   - 黒い下線は「今いる場所」だけに使う（タブと同じ約束）
+ *   - 下の細い緑の線は、ページをどこまで読んだか
+ *   <nav class="gd-toc" data-gd-toc aria-label="目次">
+ *     <div class="gd-toc__list"><a class="gd-toc__link" href="#a">概要</a>…</div>
+ *     <div class="gd-toc__progress"></div>
+ *   </nav>
+ *   動き（今いる項目・読んだ量・横スクロールの追従）は dist/generic-design.js が付ける。
+ *   React などで自前で付けるときは、今いるリンクに aria-current="location" を付け、
+ *   nav の style に --gd-progress: 0〜1 を入れる。
+ * ========================================================= */
+.gd-toc {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 32px)) var(--gd-space-8); padding: 0 clamp(16px, 4vw, 32px);
+  background: color-mix(in srgb, var(--gd-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.gd-toc__list {
+  display: flex; gap: var(--gd-space-1); overflow-x: auto; scrollbar-width: none;
+  padding: var(--gd-space-3) 0; scroll-padding-inline: var(--gd-space-6);
+}
+.gd-toc__list::-webkit-scrollbar { display: none; }
+.gd-toc__link {
+  position: relative; flex: none; display: inline-flex; align-items: center;
+  min-height: 40px; padding: 0 var(--gd-space-4); border-radius: var(--gd-radius-pill);
+  color: var(--gd-ink-muted); font-size: var(--gd-text-sm); font-weight: 500; letter-spacing: 0.06em;
+  text-decoration: none; white-space: nowrap; transition: background .18s ease, color .18s ease;
+}
+.gd-toc__link:hover { background: var(--gd-surface); color: var(--gd-ink); }
+.gd-toc__link:focus-visible { outline: none; box-shadow: var(--gd-focus); }
+.gd-toc__link::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 0; height: 2px; border-radius: 2px;
+  background: var(--gd-ink); transform: translateX(-50%); transition: width .2s ease;
+}
+.gd-toc__link[aria-current="location"], .gd-toc__link.is-current { color: var(--gd-ink); font-weight: 600; }
+.gd-toc__link[aria-current="location"]::after, .gd-toc__link.is-current::after { width: 18px; }
+.gd-toc__progress {
+  height: 2px; background: var(--gd-accent); transform-origin: left center;
+  transform: scaleX(var(--gd-progress, 0)); transition: transform .1s linear;
+}
+
+/* 目次から飛んだ先が、貼りついたナビの下に隠れないように */
+[data-gd-section], .gd-section { scroll-margin-top: 88px; }
+
+/* 横の現在地ナビ（広い画面だけ。長いページの右端に置く）
+ *   <nav class="gd-rail" data-gd-toc aria-label="このページの中">
+ *     <a class="gd-rail__link" href="#a">概要</a>…
+ *   </nav>
+ *   読み終えた項目は点が塗られ、今いる項目は点が緑で大きくなる。名前はホバーで濃くなる */
+.gd-rail {
+  position: fixed; right: var(--gd-space-6); top: 50%; transform: translateY(-50%); z-index: 25;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.gd-rail__link {
+  position: relative; display: flex; align-items: center; justify-content: flex-end; gap: var(--gd-space-3);
+  min-height: 32px; padding: 0 2px; color: var(--gd-ink-faint); font-size: var(--gd-text-xs);
+  text-decoration: none; white-space: nowrap; transition: color .18s ease;
+}
+.gd-rail__link::after {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gd-surface-3); transition: transform .2s ease, background .2s ease;
+}
+.gd-rail__link:hover { color: var(--gd-ink); }
+.gd-rail__link.is-read::after { background: var(--gd-ink-faint); }
+.gd-rail__link[aria-current="location"], .gd-rail__link.is-current { color: var(--gd-ink); font-weight: 600; }
+.gd-rail__link[aria-current="location"]::after, .gd-rail__link.is-current::after { background: var(--gd-accent); transform: scale(1.5); }
+@media (max-width: 1360px) { .gd-rail { display: none; } }
 

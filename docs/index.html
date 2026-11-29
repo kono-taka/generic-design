@@ -10,9 +10,8 @@
 <style>
   /* カタログページだけの見た目。色・角丸はすべて --gd-* トークンから取る */
   .cat { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; max-width: 1200px; margin: 0 auto; }
-  .cat-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--gd-bg) 92%, transparent); backdrop-filter: blur(8px); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: var(--gd-bg); }
-  .cat section.gd-card { scroll-margin-top: 72px; }
+  .cat section.gd-card { scroll-margin-top: 88px; }
   .demo-h { font-size: 13px; font-weight: 700; color: var(--gd-ink-muted); margin: 28px 0 10px; letter-spacing: .06em; }
   .demo-h:first-child { margin-top: 0; }
   .demo-note { font-size: 13.5px; color: var(--gd-ink-muted); margin-top: 10px; line-height: 1.7; }
@@ -50,7 +49,7 @@
       <div class="gd-brand__mark">G</div>
       <div>
         <p class="gd-brand__name">Generic Design</p>
-        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム <span class="ver gd-badge">v1.2.0</span></p>
+        <p class="gd-brand__sub">ジェネリックSaaSで共有するデザインシステム <span class="ver gd-badge">v1.3.0</span></p>
       </div>
     </div>
     <div class="gd-actions">
@@ -74,15 +73,28 @@
     </div>
   </div>
 
-  <nav class="gd-tabs cat-nav" aria-label="目次">
-    <a class="gd-tab" href="#principles">原則</a>
-    <a class="gd-tab" href="#colors">色</a>
-    <a class="gd-tab" href="#type">文字と寸法</a>
-    <a class="gd-tab" href="#controls">操作</a>
-    <a class="gd-tab" href="#figures">数字</a>
-    <a class="gd-tab" href="#charts">グラフ</a>
-    <a class="gd-tab" href="#other">その他</a>
-    <a class="gd-tab" href="#use">使い方</a>
+  <nav class="gd-toc" data-gd-toc aria-label="目次">
+    <div class="gd-toc__list">
+      <a class="gd-toc__link" href="#principles">原則</a>
+      <a class="gd-toc__link" href="#colors">色</a>
+      <a class="gd-toc__link" href="#type">文字と寸法</a>
+      <a class="gd-toc__link" href="#controls">操作</a>
+      <a class="gd-toc__link" href="#figures">数字</a>
+      <a class="gd-toc__link" href="#charts">グラフ</a>
+      <a class="gd-toc__link" href="#other">その他</a>
+      <a class="gd-toc__link" href="#use">使い方</a>
+    </div>
+    <div class="gd-toc__progress"></div>
+  </nav>
+  <nav class="gd-rail" data-gd-toc aria-label="このページの中">
+    <a class="gd-rail__link" href="#principles">原則</a>
+    <a class="gd-rail__link" href="#colors">色</a>
+    <a class="gd-rail__link" href="#type">文字と寸法</a>
+    <a class="gd-rail__link" href="#controls">操作</a>
+    <a class="gd-rail__link" href="#figures">数字</a>
+    <a class="gd-rail__link" href="#charts">グラフ</a>
+    <a class="gd-rail__link" href="#other">その他</a>
+    <a class="gd-rail__link" href="#use">使い方</a>
   </nav>
 
   <div class="gd-stack gd-stack--lg">
@@ -361,6 +373,8 @@
           <div class="gd-bar"><div class="gd-bar__fill" style="width:62%"></div></div>
           <span class="gd-small gd-muted">損益分岐点の62%</span>
         </div>
+        <div class="demo-h">目次と現在地</div>
+        <p class="demo-note" style="margin-top:-6px">このページの上に貼りついている目次と、広い画面の右端の点がその見本です。目次はホバーで丸い面が出て、今いる項目には短い黒い下線が付きます。下の緑の細い線は、ページをどこまで読んだかを示します。右端の点は、読み終えた節が塗られ、今いる節が緑で大きくなります。</p>
         <div class="demo-h">メニュー</div>
         <div style="position:relative;height:190px">
           <div class="gd-menu" style="left:0;right:auto;top:0">
@@ -401,6 +415,7 @@
 
   <footer class="gd-footer">Generic Design — MIT License — github.com/kono-taka/generic-design</footer>
 </div>
+<script src="../dist/generic-design.js"></script>
 <script>
   (function () {
     var root = document.documentElement;

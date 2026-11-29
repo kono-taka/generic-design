@@ -14,6 +14,7 @@ html {
   line-height: var(--gd-leading);
   color: var(--gd-ink);
   background: var(--gd-bg);
+  scroll-behavior: smooth;
 }
 
 body {

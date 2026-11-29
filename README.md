@@ -13,6 +13,8 @@
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kono-taka/generic-design@1/dist/generic-design.min.css">
+<!-- 目次と現在地の動きが要るときだけ（任意） -->
+<script src="https://cdn.jsdelivr.net/gh/kono-taka/generic-design@1/dist/generic-design.js" defer></script>
 ```
 
 `@1` は「v1.x.x の最新」という意味。DSを更新すると、各プロダクトは作り直さずに見た目が変わる。
@@ -79,6 +81,7 @@ SVG の `fill` / `stroke` には `"var(--gd-c-1)"` をそのまま渡せる。�
 7. 見ればわかる説明は書かない。用語の意味は「?」に入れる。絵文字は使わない
 8. 未入力でもエラーで止めない・責めない。計算の根拠をいつでも辿れるようにする
 9. グラフ色は淡い土の色。線は2px以上にし、数値ラベルか表を添える
+10. 長いページは上に目次（gd-toc）。ホバーで丸い面、今いる項目に短い黒い下線、下の緑の線で読んだ量。広い画面では右端に現在地の点（gd-rail）。動きは `dist/generic-design.js` を読み込むだけで付く
 
 ## 更新のしかた（版の決まり）
 

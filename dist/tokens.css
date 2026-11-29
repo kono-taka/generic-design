@@ -7,37 +7,37 @@
  *   何も指定しない → 端末の設定（ライト/ダーク）に従う
  *   <html data-theme="light"> / <html data-theme="dark"> → 固定
  * ブランド色の上書き（プロダクトごと）:
- *   :root { --gd-accent: #4f6b3a; --gd-accent-weak: #edf0e4; }  ※ダーク側も上書きする
+ *   :root { --gd-accent: #5a6b48; --gd-accent-weak: #f0f2ea; }  ※ダーク側も上書きする
  */
 
 :root {
-  /* ---- 面と文字（アースカラー。生成りの地に、紙のような白いカード） ---- */
-  --gd-bg: #f3efe7;
-  --gd-surface: #fdfbf7;
-  --gd-surface-2: #f3efe7;     /* カードの中の面・入力欄 */
-  --gd-surface-3: #e8e2d6;     /* さらに一段沈んだ面 */
-  --gd-ink: #2b2721;           /* 本文 */
-  --gd-ink-muted: #6e665a;     /* 補足・ラベル */
-  --gd-ink-faint: #a39a8b;     /* 目盛り・無効 */
-  --gd-line: #e2dbce;          /* 区切り線 */
-  --gd-line-strong: #bdb3a2;   /* 入力欄の枠 */
-  --gd-grid: #ebe5da;          /* グラフの目盛り線 */
+  /* ---- 面と文字（ほぼ白の地に白いカード。区切りは細い線だけ） ---- */
+  --gd-bg: #fcfbf9;
+  --gd-surface: #ffffff;
+  --gd-surface-2: #f6f4f0;     /* カードの中の面・入力欄 */
+  --gd-surface-3: #eeebe5;     /* さらに一段沈んだ面 */
+  --gd-ink: #2b2925;           /* 本文 */
+  --gd-ink-muted: #7a756c;     /* 補足・ラベル */
+  --gd-ink-faint: #aaa49a;     /* 目盛り・無効 */
+  --gd-line: #e9e5de;          /* 区切り線 */
+  --gd-line-strong: #cfc9bf;   /* 入力欄の枠 */
+  --gd-grid: #f1eee9;          /* グラフの目盛り線 */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
   /* ---- ブランド（苔色の緑。色を使うのはここと状態とグラフだけ） ---- */
-  --gd-accent: #4f6b3a;
-  --gd-accent-strong: #3e5530;
-  --gd-accent-weak: #edf0e4;
+  --gd-accent: #5a6b48;
+  --gd-accent-strong: #475638;
+  --gd-accent-weak: #f0f2ea;
 
   /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
-  --gd-good: #4f6b3a;
-  --gd-good-weak: #edf0e4;
+  --gd-good: #5a6b48;
+  --gd-good-weak: #f0f2ea;
   --gd-warn: #9a6414;
   --gd-warn-weak: #f5ecdc;
   --gd-danger: #a3482f;
   --gd-danger-weak: #f5e6df;
-  --gd-info: #6e665a;
-  --gd-info-weak: #eee9df;
+  --gd-info: #7a756c;
+  --gd-info-weak: #f6f4f0;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
    * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
@@ -82,10 +82,10 @@
   --gd-space-10: 40px;
 
   /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
-  --gd-radius-lg: 14px;
-  --gd-radius-md: 10px;
-  --gd-radius-sm: 8px;
-  --gd-radius-xs: 6px;
+  --gd-radius-lg: 10px;
+  --gd-radius-md: 8px;
+  --gd-radius-sm: 6px;
+  --gd-radius-xs: 4px;
   --gd-radius-pill: 999px;
 
   /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */

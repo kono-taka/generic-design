@@ -318,6 +318,23 @@
 .gd-card .gd-verdict, .gd-card .gd-card:not(.gd-card--panel):not(.gd-card--sunken) { border-top-color: var(--gd-rule); }
 .gd-card .gd-card { padding-bottom: 0; }
 .gd-verdict:not(.gd-card .gd-verdict) { margin-bottom: max(0px, calc(var(--gd-gap-block) - var(--gd-gap-section) - var(--gd-space-4))); }
+
+/* ブロックの区切りは、ゆっくり流れる細い波線（v1.3.0）。中の区切りは淡い直線のまま。
+ * 波線は線の役目だけで、押せる印ではない（押せる印は「枠」と「下の点線」）。
+ * 「視差効果を減らす」設定では止まる。mask 非対応のブラウザでは濃い直線になる。 */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  .gd-card:not(.gd-card--panel):not(.gd-card--sunken):not(.gd-card .gd-card),
+  .gd-verdict:not(.gd-card .gd-verdict) { position: relative; border-top-color: transparent; }
+  .gd-card:not(.gd-card--panel):not(.gd-card--sunken):not(.gd-card .gd-card)::before,
+  .gd-verdict:not(.gd-card .gd-verdict)::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -4.5px; height: 8px; pointer-events: none;
+    background: var(--gd-rule-block);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 1 8 4 T16 4' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") repeat-x 0 0 / 16px 8px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 1 8 4 T16 4' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") repeat-x 0 0 / 16px 8px;
+    animation: gd-wave 3.2s linear infinite;
+  }
+}
+@keyframes gd-wave { to { -webkit-mask-position: 16px 0; mask-position: 16px 0; } }
 .gd-verdict--good .gd-verdict__title { color: var(--gd-good); }
 .gd-verdict--warn .gd-verdict__title { color: var(--gd-warn); }
 .gd-verdict--danger .gd-verdict__title { color: var(--gd-danger); }

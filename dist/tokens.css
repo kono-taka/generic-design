@@ -40,20 +40,20 @@
   --gd-info-weak: #f5f5f5;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
-   * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
+   * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は彩度を抑えた土の色。色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
    * 7・8 は「その他」用。使うときは直接ラベルか表を必ず添える。
    * 3（オレンジ）と5（からし色）は白地とのコントラストが3:1未満なので、数値ラベルか表を添える。 */
-  --gd-c-1: #5f8a3a;
-  --gd-c-2: #3a76b0;
-  --gd-c-3: #c8663a;
-  --gd-c-4: #7e5c9e;
-  --gd-c-5: #c99a1e;
-  --gd-c-6: #b4506e;
-  --gd-c-7: #3f8f86;
-  --gd-c-8: #8c8577;
+  --gd-c-1: #5e8846;
+  --gd-c-2: #4978a7;
+  --gd-c-3: #c17755;
+  --gd-c-4: #8061a3;
+  --gd-c-5: #bc994c;
+  --gd-c-6: #ac5e78;
+  --gd-c-7: #4e8f8b;
+  --gd-c-8: #8f8f8f;
   /* プラス・マイナス（利益と損失など、正負の向き） */
-  --gd-c-pos: #5f8a3a;
-  --gd-c-neg: #c0573c;
+  --gd-c-pos: #5e8846;
+  --gd-c-neg: #af5c50;
 
   /* ---- 文字 ---- */
   --gd-font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
@@ -127,16 +127,16 @@
     --gd-danger-weak: #3a2620;
     --gd-info: #bdbdbd;
     --gd-info-weak: #242424;
-    --gd-c-1: #7aa555;
-    --gd-c-2: #5a93cf;
-    --gd-c-3: #d4774a;
-    --gd-c-4: #9a7ec0;
-    --gd-c-5: #bf9530;
-    --gd-c-6: #cc6c88;
-    --gd-c-7: #4fa69c;
-    --gd-c-8: #9a948a;
-    --gd-c-pos: #7aa555;
-    --gd-c-neg: #e08566;
+    --gd-c-1: #76a15e;
+    --gd-c-2: #6190c1;
+    --gd-c-3: #ce8360;
+    --gd-c-4: #9b7bbf;
+    --gd-c-5: #bc994c;
+    --gd-c-6: #b66780;
+    --gd-c-7: #5fa29e;
+    --gd-c-8: #9a9a9a;
+    --gd-c-pos: #76a15e;
+    --gd-c-neg: #d37d6f;
     --gd-shadow: none;
     --gd-shadow-ctl: none;
     --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -168,16 +168,16 @@
   --gd-danger-weak: #3a2620;
   --gd-info: #bdbdbd;
   --gd-info-weak: #242424;
-  --gd-c-1: #7aa555;
-  --gd-c-2: #5a93cf;
-  --gd-c-3: #d4774a;
-  --gd-c-4: #9a7ec0;
-  --gd-c-5: #bf9530;
-  --gd-c-6: #cc6c88;
-  --gd-c-7: #4fa69c;
-  --gd-c-8: #9a948a;
-  --gd-c-pos: #7aa555;
-  --gd-c-neg: #e08566;
+  --gd-c-1: #76a15e;
+  --gd-c-2: #6190c1;
+  --gd-c-3: #ce8360;
+  --gd-c-4: #9b7bbf;
+  --gd-c-5: #bc994c;
+  --gd-c-6: #b66780;
+  --gd-c-7: #5fa29e;
+  --gd-c-8: #9a9a9a;
+  --gd-c-pos: #76a15e;
+  --gd-c-neg: #d37d6f;
   --gd-shadow: none;
   --gd-shadow-ctl: none;
   --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);

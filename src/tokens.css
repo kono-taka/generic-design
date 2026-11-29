@@ -7,53 +7,53 @@
  *   何も指定しない → 端末の設定（ライト/ダーク）に従う
  *   <html data-theme="light"> / <html data-theme="dark"> → 固定
  * ブランド色の上書き（プロダクトごと）:
- *   :root { --gd-accent: #...; --gd-accent-weak: #...; }  ※ダーク側も上書きする
+ *   :root { --gd-accent: #4f6b3a; --gd-accent-weak: #edf0e4; }  ※ダーク側も上書きする
  */
 
 :root {
-  /* ---- 面と文字（モノトーン。色みのないグレーの地に白いカード） ---- */
-  --gd-bg: #f5f5f4;
-  --gd-surface: #ffffff;
-  --gd-surface-2: #f5f5f4;     /* カードの中の面・入力欄 */
-  --gd-surface-3: #ebebea;     /* さらに一段沈んだ面 */
-  --gd-ink: #222222;           /* 本文 */
-  --gd-ink-muted: #6b6b6b;     /* 補足・ラベル */
-  --gd-ink-faint: #9c9c9c;     /* 目盛り・無効 */
-  --gd-line: #dededc;          /* 区切り線 */
-  --gd-line-strong: #b9b9b7;   /* 入力欄の枠 */
-  --gd-grid: #ededec;          /* グラフの目盛り線 */
+  /* ---- 面と文字（アースカラー。生成りの地に、紙のような白いカード） ---- */
+  --gd-bg: #f3efe7;
+  --gd-surface: #fdfbf7;
+  --gd-surface-2: #f3efe7;     /* カードの中の面・入力欄 */
+  --gd-surface-3: #e8e2d6;     /* さらに一段沈んだ面 */
+  --gd-ink: #2b2721;           /* 本文 */
+  --gd-ink-muted: #6e665a;     /* 補足・ラベル */
+  --gd-ink-faint: #a39a8b;     /* 目盛り・無効 */
+  --gd-line: #e2dbce;          /* 区切り線 */
+  --gd-line-strong: #bdb3a2;   /* 入力欄の枠 */
+  --gd-grid: #ebe5da;          /* グラフの目盛り線 */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
 
-  /* ---- ブランド（緑。色を使うのはここと状態とグラフだけ） ---- */
-  --gd-accent: #26734f;
-  --gd-accent-strong: #1d5c3f;
-  --gd-accent-weak: #eaf2ed;
+  /* ---- ブランド（苔色の緑。色を使うのはここと状態とグラフだけ） ---- */
+  --gd-accent: #4f6b3a;
+  --gd-accent-strong: #3e5530;
+  --gd-accent-weak: #edf0e4;
 
   /* ---- 状態（よい＝ブランドの緑。注意と危険だけ別の色） ---- */
-  --gd-good: #26734f;
-  --gd-good-weak: #eaf2ed;
-  --gd-warn: #9a6a14;
-  --gd-warn-weak: #f6f1e6;
-  --gd-danger: #b0413a;
-  --gd-danger-weak: #f7ecea;
-  --gd-info: #555555;
-  --gd-info-weak: #f0f0ef;
+  --gd-good: #4f6b3a;
+  --gd-good-weak: #edf0e4;
+  --gd-warn: #9a6414;
+  --gd-warn-weak: #f5ecdc;
+  --gd-danger: #a3482f;
+  --gd-danger-weak: #f5e6df;
+  --gd-info: #6e665a;
+  --gd-info-weak: #eee9df;
 
   /* ---- グラフ（系列の色。1から順番に使い、使い回さない） ----
-   * 1〜6 は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
+   * 1〜6（苔・藍・テラコッタ・藤・黄土・紅梅）は色覚の違いがあっても隣どうしを見分けられることを検証済み（ライト/ダークとも）。
    * 7・8 は「その他」用。使うときは直接ラベルか表を必ず添える。
    * 3（オレンジ）と5（からし色）は白地とのコントラストが3:1未満なので、数値ラベルか表を添える。 */
-  --gd-c-1: #2a8c5c;
-  --gd-c-2: #3f7fc4;
-  --gd-c-3: #e07a3f;
-  --gd-c-4: #7a5fc9;
-  --gd-c-5: #d29a12;
-  --gd-c-6: #c2507a;
-  --gd-c-7: #1f9aa3;
+  --gd-c-1: #5f8a3a;
+  --gd-c-2: #3a76b0;
+  --gd-c-3: #c8663a;
+  --gd-c-4: #7e5c9e;
+  --gd-c-5: #c99a1e;
+  --gd-c-6: #b4506e;
+  --gd-c-7: #3f8f86;
   --gd-c-8: #8c8577;
   /* プラス・マイナス（利益と損失など、正負の向き） */
-  --gd-c-pos: #2a8c5c;
-  --gd-c-neg: #c9584f;
+  --gd-c-pos: #5f8a3a;
+  --gd-c-neg: #c0573c;
 
   /* ---- 文字 ---- */
   --gd-font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
@@ -82,16 +82,16 @@
   --gd-space-10: 40px;
 
   /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
-  --gd-radius-lg: 24px;
-  --gd-radius-md: 18px;
-  --gd-radius-sm: 12px;
-  --gd-radius-xs: 8px;
+  --gd-radius-lg: 14px;
+  --gd-radius-md: 10px;
+  --gd-radius-sm: 8px;
+  --gd-radius-xs: 6px;
   --gd-radius-pill: 999px;
 
-  /* ---- 影 ---- */
-  --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.12);
+  /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */
+  --gd-shadow: none;
+  --gd-shadow-ctl: none;
+  --gd-shadow-pop: 0 8px 24px rgba(43, 39, 33, 0.10);
   --gd-focus: 0 0 0 3px color-mix(in srgb, var(--gd-accent) 28%, transparent);
 
   /* ---- 寸法 ---- */
@@ -105,81 +105,81 @@
 /* ダーク（端末設定。data-theme="light" のときは適用しない） */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --gd-bg: #121212;
-    --gd-surface: #1d1d1d;
-    --gd-surface-2: #262626;
-    --gd-surface-3: #303030;
-    --gd-ink: #f2f2f2;
-    --gd-ink-muted: #a8a8a8;
-    --gd-ink-faint: #747474;
-    --gd-line: #383838;
-    --gd-line-strong: #565656;
-    --gd-grid: #2a2a2a;
-    --gd-on-accent: #0e1f16;
-    --gd-accent: #7cc29d;
-    --gd-accent-strong: #a2d6ba;
-    --gd-accent-weak: #1d2a23;
-    --gd-good: #7cc29d;
-    --gd-good-weak: #1d2a23;
-    --gd-warn: #d8ad62;
-    --gd-warn-weak: #2d2719;
-    --gd-danger: #e58f86;
-    --gd-danger-weak: #352220;
-    --gd-info: #bdbdbd;
-    --gd-info-weak: #262626;
-    --gd-c-1: #43a274;
-    --gd-c-2: #5b97db;
-    --gd-c-3: #d6763c;
-    --gd-c-4: #9a83e6;
-    --gd-c-5: #be8c17;
-    --gd-c-6: #d66a88;
-    --gd-c-7: #2aa3ab;
+    --gd-bg: #1a1815;
+    --gd-surface: #211e1a;
+    --gd-surface-2: #29251f;
+    --gd-surface-3: #332e27;
+    --gd-ink: #efe9df;
+    --gd-ink-muted: #b0a898;
+    --gd-ink-faint: #7d766a;
+    --gd-line: #3a352d;
+    --gd-line-strong: #575046;
+    --gd-grid: #2c2822;
+    --gd-on-accent: #1f2a17;
+    --gd-accent: #9fbf7f;
+    --gd-accent-strong: #bcd4a3;
+    --gd-accent-weak: #2a3121;
+    --gd-good: #9fbf7f;
+    --gd-good-weak: #2a3121;
+    --gd-warn: #d6a65a;
+    --gd-warn-weak: #33291a;
+    --gd-danger: #e39a7c;
+    --gd-danger-weak: #3a2620;
+    --gd-info: #b0a898;
+    --gd-info-weak: #29251f;
+    --gd-c-1: #7aa555;
+    --gd-c-2: #5a93cf;
+    --gd-c-3: #d4774a;
+    --gd-c-4: #9a7ec0;
+    --gd-c-5: #bf9530;
+    --gd-c-6: #cc6c88;
+    --gd-c-7: #4fa69c;
     --gd-c-8: #9a948a;
-    --gd-c-pos: #5fb08a;
-    --gd-c-neg: #e07c72;
-    --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-    --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --gd-c-pos: #7aa555;
+    --gd-c-neg: #e08566;
+    --gd-shadow: none;
+    --gd-shadow-ctl: none;
+    --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
 }
 
 /* ダーク（明示指定）。上と同じ値 */
 :root[data-theme="dark"] {
-  --gd-bg: #121212;
-  --gd-surface: #1d1d1d;
-  --gd-surface-2: #262626;
-  --gd-surface-3: #303030;
-  --gd-ink: #f2f2f2;
-  --gd-ink-muted: #a8a8a8;
-  --gd-ink-faint: #747474;
-  --gd-line: #383838;
-  --gd-line-strong: #565656;
-  --gd-grid: #2a2a2a;
-  --gd-on-accent: #0e1f16;
-  --gd-accent: #7cc29d;
-  --gd-accent-strong: #a2d6ba;
-  --gd-accent-weak: #1d2a23;
-  --gd-good: #7cc29d;
-  --gd-good-weak: #1d2a23;
-  --gd-warn: #d8ad62;
-  --gd-warn-weak: #2d2719;
-  --gd-danger: #e58f86;
-  --gd-danger-weak: #352220;
-  --gd-info: #bdbdbd;
-  --gd-info-weak: #262626;
-  --gd-c-1: #43a274;
-  --gd-c-2: #5b97db;
-  --gd-c-3: #d6763c;
-  --gd-c-4: #9a83e6;
-  --gd-c-5: #be8c17;
-  --gd-c-6: #d66a88;
-  --gd-c-7: #2aa3ab;
+  --gd-bg: #1a1815;
+  --gd-surface: #211e1a;
+  --gd-surface-2: #29251f;
+  --gd-surface-3: #332e27;
+  --gd-ink: #efe9df;
+  --gd-ink-muted: #b0a898;
+  --gd-ink-faint: #7d766a;
+  --gd-line: #3a352d;
+  --gd-line-strong: #575046;
+  --gd-grid: #2c2822;
+  --gd-on-accent: #1f2a17;
+  --gd-accent: #9fbf7f;
+  --gd-accent-strong: #bcd4a3;
+  --gd-accent-weak: #2a3121;
+  --gd-good: #9fbf7f;
+  --gd-good-weak: #2a3121;
+  --gd-warn: #d6a65a;
+  --gd-warn-weak: #33291a;
+  --gd-danger: #e39a7c;
+  --gd-danger-weak: #3a2620;
+  --gd-info: #b0a898;
+  --gd-info-weak: #29251f;
+  --gd-c-1: #7aa555;
+  --gd-c-2: #5a93cf;
+  --gd-c-3: #d4774a;
+  --gd-c-4: #9a7ec0;
+  --gd-c-5: #bf9530;
+  --gd-c-6: #cc6c88;
+  --gd-c-7: #4fa69c;
   --gd-c-8: #9a948a;
-  --gd-c-pos: #5fb08a;
-  --gd-c-neg: #e07c72;
-  --gd-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  --gd-shadow-ctl: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --gd-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --gd-c-pos: #7aa555;
+  --gd-c-neg: #e08566;
+  --gd-shadow: none;
+  --gd-shadow-ctl: none;
+  --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }

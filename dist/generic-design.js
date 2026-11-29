@@ -68,7 +68,7 @@
     if (!st) st = nav.__gdWave = { head: { x: 0, v: 0 }, tail: { x: 0, v: 0 }, boost: 0, grow: 1, phase: 0, raf: 0 };
     if (!st.init || first) {
       var x0 = centerOf(to); st.init = true;
-      st.head.x = st.tail.x = x0; st.head.v = st.tail.v = 0; st.boost = first ? 2.6 : 0; st.grow = first ? 0 : 1;
+      st.head.x = st.tail.x = x0; st.head.v = st.tail.v = 0; st.boost = first ? 1.2 : 0; st.grow = first ? 0 : 1;
     }
     st.to = to;
     if (st.raf) return;
@@ -87,13 +87,13 @@
       st.boost *= Math.exp(-3.2 * dt);
       st.grow += (1 - st.grow) * Math.min(1, dt * 7);
       var speed = Math.abs(st.head.v);
-      var amp = Math.min(3, speed / 160 + st.boost);
+      var amp = Math.min(1.3, speed / 380 + st.boost);   /* セクションの波線と同じくらい穏やかに */
       var lo = Math.min(st.head.x, st.tail.x) - U / 2, hi = Math.max(st.head.x, st.tail.x) + U / 2;
       var mid = (lo + hi) / 2, w = (hi - lo) * st.grow;
-      st.phase += dt * (5 + speed / 40);
+      st.phase += dt * (4 + speed / 60);
       var d = "";
       for (var i = 0; i <= N; i++) {
-        var x = w * i / N, y = H / 2 + amp * Math.sin((x / 9) * Math.PI * 2 - st.phase);
+        var x = w * i / N, y = H / 2 + amp * Math.sin((x / 24) * Math.PI * 2 - st.phase);
         d += (i ? "L" : "M") + (x + pad).toFixed(2) + " " + y.toFixed(2);
       }
       svg.setAttribute("width", String(w + pad * 2)); svg.setAttribute("height", String(H));

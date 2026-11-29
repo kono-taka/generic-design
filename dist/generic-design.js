@@ -1,4 +1,4 @@
-/*! Generic Design v1.4.0 — 目次と現在地・動きの補助（依存なし・任意）
+/*! Generic Design v1.4.1 — 目次と現在地・動きの補助（依存なし・任意）
  * [data-gd-toc] の中のリンク（href="#id"）について:
  *  - 今いる節のリンクに aria-current="location"、読み終えた節に .is-read を付ける
  *  - nav に --gd-progress（0〜1、ページをどこまで読んだか）を入れる。上に貼りついたら .is-stuck（淡い境目の線）

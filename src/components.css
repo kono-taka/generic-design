@@ -145,9 +145,33 @@
 }
 .gd-field { display: flex; flex-direction: column; gap: var(--gd-space-2); min-width: 0; }
 .gd-field + .gd-field { margin-top: var(--gd-gap-field); }
-.gd-grid > .gd-field--wide { grid-column: span 2; }
-@media (max-width: 520px) { .gd-grid > .gd-field--wide { grid-column: auto; } }
-.gd-grid > .gd-field + .gd-field { margin-top: 0; }
+.gd-grid > .gd-field--wide, .gd-grid > .gd-field:has(> .gd-ym) { grid-column: span 2; }
+@media (max-width: 520px) { .gd-grid > .gd-field--wide, .gd-grid > .gd-field:has(> .gd-ym) { grid-column: 1 / -1; } }
+/* 横に並べたとき（gd-grid・gd-row・gd-entry など）は、上に積むための空きを付けない */
+:is(.gd-grid, .gd-row, .gd-entry, .gd-ym, .gd-period) > .gd-field + .gd-field { margin-top: 0; }
+
+/* ---------------------------------------------------------
+ * 入力の行を並べる（内訳・明細など「名前・金額・削除」の繰り返し）
+ *   行の間に線は引かない（入力欄に枠があるので、余白だけで区切る）
+ *   <div class="gd-entries">
+ *     <div class="gd-entries__head"><span>項目</span><span>月額</span><span></span></div>
+ *     <div class="gd-entry">
+ *       <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input"></span></label>
+ *       <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input gd-input--num"><span class="gd-input-wrap__unit">万円</span></span></label>
+ *       <button class="gd-btn gd-btn--sm gd-btn--danger">削除</button>
+ *       <div class="gd-entry__sub">…行の中の補足の入力（任意）…</div>
+ *     </div>
+ *   </div>
+ *   列幅は --gd-entry-cols で変えられる（既定: 名前は残り全部・金額7em・操作は中身の幅）
+ * --------------------------------------------------------- */
+.gd-entries { display: flex; flex-direction: column; gap: var(--gd-space-3); }
+.gd-entries__head, .gd-entry { display: grid; grid-template-columns: var(--gd-entry-cols, minmax(0, 1fr) 7em auto); column-gap: var(--gd-space-2); align-items: center; }
+.gd-entries__head { font-size: var(--gd-text-xs); font-weight: 700; color: var(--gd-ink-muted); }
+.gd-entries__head > span:nth-child(2) { text-align: right; }
+.gd-entry { row-gap: var(--gd-space-2); }
+.gd-entry > .gd-field { gap: 0; }
+.gd-entry__sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--gd-space-2); }
+@media (max-width: 400px) { .gd-entries__head, .gd-entry { grid-template-columns: var(--gd-entry-cols, minmax(0, 1fr) 6em auto); } }
 .gd-field__label {
   font-size: var(--gd-text-sm); font-weight: 500; color: var(--gd-ink-muted);
   display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -169,6 +193,19 @@
 .gd-input-wrap__unit {
   position: absolute; right: 12px; font-size: 14.5px; color: var(--gd-ink-muted); pointer-events: none;
 }
+/* 単位があるときは、枠を外側（wrap）が持ち、単位は数字の右に並べる。
+   「万円/月」のような長い単位でも数字と重ならない */
+.gd-input-wrap:has(> .gd-input-wrap__unit) {
+  height: var(--gd-control-h); padding-right: 12px; gap: 6px;
+  border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-sm); background: var(--gd-surface);
+  transition: border-color var(--gd-dur-fast) var(--gd-ease), box-shadow var(--gd-dur) var(--gd-ease-out);
+}
+.gd-input-wrap:has(> .gd-input-wrap__unit) > .gd-input {
+  flex: 1 1 auto; height: 100%; padding-right: 0 !important; border: 0; border-radius: inherit; background: transparent; box-shadow: none;
+}
+.gd-input-wrap:has(> .gd-input-wrap__unit):focus-within { border-color: var(--gd-accent); box-shadow: var(--gd-focus); }
+.gd-input-wrap:has(> .gd-input[aria-invalid="true"]) { border-color: var(--gd-danger); }
+.gd-input-wrap:has(> .gd-input-wrap__unit) > .gd-input-wrap__unit { position: static; flex: none; white-space: nowrap; }
 .gd-input[aria-invalid="true"] { border-color: var(--gd-danger); }
 /* v1.2.0 で追加したクラス。今の見た目では入力欄に枠があるので、何もしない */
 .gd-input--on-page { }

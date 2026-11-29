@@ -233,6 +233,26 @@
         <div class="gd-readout">月の売上 <b>315万円</b> = 3,500円 × 900人</div>
         <p class="demo-note">横に並ぶ欄は「名前・入力欄・補足」の3段をそろえます。補足は名前の横ではなく入力欄の下に。</p>
 
+        <div class="demo-h">入力の行を並べる（内訳・明細）</div>
+        <div class="gd-entries" style="max-width:560px">
+          <div class="gd-entries__head" aria-hidden="true"><span>項目</span><span>月額</span><span></span></div>
+          <div class="gd-entry">
+            <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input" value="食費" aria-label="項目"></span></label>
+            <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="10" aria-label="食費の月額"><span class="gd-input-wrap__unit">万円</span></span></label>
+            <button type="button" class="gd-btn gd-btn--sm gd-btn--danger">削除</button>
+          </div>
+          <div class="gd-entry">
+            <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input" value="光熱費" aria-label="項目"></span></label>
+            <label class="gd-field"><span class="gd-input-wrap"><input class="gd-input gd-input--num" value="3.5" aria-label="光熱費の月額"><span class="gd-input-wrap__unit">万円</span></span></label>
+            <button type="button" class="gd-btn gd-btn--sm gd-btn--danger">削除</button>
+          </div>
+        </div>
+        <label class="gd-field" style="margin-top:var(--gd-gap-field);max-width:220px">
+          <span class="gd-field__label">毎月の貯蓄</span>
+          <span class="gd-input-wrap"><input class="gd-input gd-input--num" value="5" aria-label="毎月の貯蓄"><span class="gd-input-wrap__unit">万円/月</span></span>
+        </label>
+        <p class="demo-note">行の間に線は引きません。入力欄に枠があるので、余白だけで区切ります。単位が長くても数字と重なりません。</p>
+
         <div class="demo-h">日付を入れる</div>
         <div class="gd-grid">
           <div class="gd-field gd-field--wide">

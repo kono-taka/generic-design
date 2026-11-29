@@ -1,6 +1,6 @@
 {
   "name": "@kono-taka/generic-design",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "ジェネリックSaaS群で共有するデザインシステム（CSSトークン＋部品）",
   "license": "MIT",
   "type": "module",

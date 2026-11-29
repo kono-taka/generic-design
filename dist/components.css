@@ -60,13 +60,13 @@
 
 /* =========================================================
  * ボタン（押す）
- *   既定 = 白い四角に細い線（下線だけの入力欄と見分ける。無印良品のボタンに近い形） / --primary = 大事な操作（緑の塗り）
+ *   既定 = 透明に細い線（白は入力欄専用なので使わない） / --primary = 大事な操作（緑の塗り）
  *   --danger = 削除（赤い文字） / --link = 文字だけ / --sm = 小さめ
  * ========================================================= */
 .gd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 48px; padding: 10px 32px; border-radius: var(--gd-radius-xs);
-  border: 1px solid var(--gd-line-strong); background: var(--gd-surface-2); color: var(--gd-ink);
+  border: 1px solid var(--gd-line-strong); background: transparent; color: var(--gd-ink);
   box-shadow: var(--gd-shadow-ctl); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2;
   white-space: nowrap; text-decoration: none; transition: border-color .12s ease, background .12s ease, filter .12s ease;
 }
@@ -78,7 +78,7 @@
 .gd-btn--danger:hover { border-color: var(--gd-danger); color: var(--gd-danger); }
 .gd-btn--ghost { background: transparent; box-shadow: none; }
 .gd-btn--ghost { border-color: transparent; }
-.gd-btn--ghost:hover { background: var(--gd-surface-2); border-color: transparent; }
+.gd-btn--ghost:hover { background: var(--gd-surface-3); border-color: transparent; }
 .gd-btn--sm { min-height: 38px; padding: 6px 20px; font-size: 15px; }
 .gd-btn--block { width: 100%; }
 .gd-btn--link {
@@ -90,7 +90,7 @@
 .gd-add {
   display: inline-flex; align-items: center; gap: 6px; margin-top: var(--gd-space-6);
   min-height: 44px; padding: 8px 24px; border-radius: var(--gd-radius-xs);
-  border: 1px solid var(--gd-line-strong); background: var(--gd-surface-2); box-shadow: var(--gd-shadow-ctl);
+  border: 1px solid var(--gd-line-strong); background: transparent; box-shadow: var(--gd-shadow-ctl);
   color: var(--gd-accent); font-size: 16px; font-weight: 700; white-space: nowrap;
 }
 .gd-add:hover { border-color: var(--gd-accent); }
@@ -148,24 +148,27 @@
 .gd-field__note--warn { color: var(--gd-danger); font-weight: 700; }
 
 .gd-input-wrap { position: relative; display: flex; align-items: center; }
+/* 入力欄は白い箱。白は入れられる場所だけに使う。カードの外に置くときは gd-input--on-page */
 .gd-input, .gd-select, .gd-textarea {
-  width: 100%; min-width: 0; height: var(--gd-control-h); padding: 0 2px;
-  border: 0; border-bottom: 1px solid var(--gd-line-strong); border-radius: 0;
-  background: transparent; color: var(--gd-ink); font-size: 17px; outline: none;
+  width: 100%; min-width: 0; height: var(--gd-control-h); padding: 0 14px;
+  border: 0; border-radius: var(--gd-radius-xs);
+  background: var(--gd-field); color: var(--gd-ink); font-size: 17px; outline: none;
   transition: border-color .12s ease, box-shadow .12s ease;
 }
-.gd-textarea { height: auto; min-height: 120px; padding: 12px 14px; background: var(--gd-surface-2); border-radius: var(--gd-radius-sm) var(--gd-radius-sm) 0 0; line-height: 1.55; resize: vertical; }
-.gd-input:focus, .gd-select:focus, .gd-textarea:focus { border-bottom-color: var(--gd-accent); box-shadow: inset 0 -1px 0 var(--gd-accent); }
+.gd-textarea { height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+.gd-input:focus, .gd-select:focus, .gd-textarea:focus { box-shadow: inset 0 0 0 2px var(--gd-accent); }
 .gd-input--num { text-align: right; font-variant-numeric: tabular-nums; }
-.gd-input-wrap .gd-input { padding-right: 36px; }
+.gd-input-wrap .gd-input { padding-right: 46px; }
 .gd-input-wrap__unit {
-  position: absolute; right: 2px; font-size: 14.5px; color: var(--gd-ink-muted); pointer-events: none;
+  position: absolute; right: 14px; font-size: 14.5px; color: var(--gd-ink-muted); pointer-events: none;
 }
-.gd-input[aria-invalid="true"] { border-color: var(--gd-danger); }
+.gd-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--gd-danger); }
+/* 白い地にじかに置くとき（カードの外）は、薄いグレーの箱にして見えるようにする */
+.gd-input--on-page, .gd-select.gd-input--on-page { background: var(--gd-surface); }
 .gd-select {
-  appearance: none; padding-right: 28px;
+  appearance: none; padding-right: 36px;
   background-image: linear-gradient(45deg, transparent 50%, var(--gd-ink-muted) 50%), linear-gradient(135deg, var(--gd-ink-muted) 50%, transparent 50%);
-  background-position: calc(100% - 12px) 52%, calc(100% - 7px) 52%;
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%;
   background-size: 5px 5px; background-repeat: no-repeat;
 }
 

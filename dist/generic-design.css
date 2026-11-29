@@ -15,7 +15,7 @@
 :root {
   /* ---- 面と文字（モノトーン。地は白、カードは薄いグレー、カードの中の部品は白。枠線は使わない） ---- */
   --gd-bg: #ffffff;
-  --gd-surface: #f5f5f4;
+  --gd-surface: #f2f2f2;
   --gd-surface-2: #ffffff;     /* カードの中の面（数字のタイル・選択肢など） */
   --gd-surface-3: #e7e7e6;     /* さらに一段沈んだ面 */
   --gd-ink: #222222;           /* 本文 */
@@ -90,11 +90,11 @@
   --gd-gap-section: 32px;      /* カードとカードの間 */
   --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
 
-  /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
-  --gd-radius-lg: 10px;
-  --gd-radius-md: 8px;
-  --gd-radius-sm: 6px;
-  --gd-radius-xs: 4px;
+  /* ---- 角丸: ほぼ四角（2px）。丸めるのはバッジと丸い印だけ ---- */
+  --gd-radius-lg: 2px;
+  --gd-radius-md: 2px;
+  --gd-radius-sm: 2px;
+  --gd-radius-xs: 2px;
   --gd-radius-pill: 999px;
 
   /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */
@@ -316,25 +316,26 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 
 /* =========================================================
  * ボタン（押す）
- *   既定 = 丸い灰色の塗り（下線だけの入力欄と見分ける） / --primary = 大事な操作（緑の塗り）
+ *   既定 = 白い四角に細い線（下線だけの入力欄と見分ける。無印良品のボタンに近い形） / --primary = 大事な操作（緑の塗り）
  *   --danger = 削除（赤い文字） / --link = 文字だけ / --sm = 小さめ
  * ========================================================= */
 .gd-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 10px 24px; border-radius: var(--gd-radius-pill);
-  border: 1px solid transparent; background: var(--gd-surface-3); color: var(--gd-ink);
+  min-height: 48px; padding: 10px 32px; border-radius: var(--gd-radius-xs);
+  border: 1px solid var(--gd-line-strong); background: var(--gd-surface-2); color: var(--gd-ink);
   box-shadow: var(--gd-shadow-ctl); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2;
   white-space: nowrap; text-decoration: none; transition: border-color .12s ease, background .12s ease, filter .12s ease;
 }
-.gd-btn:hover { background: color-mix(in srgb, var(--gd-surface-3) 82%, var(--gd-ink)); color: var(--gd-ink); }
+.gd-btn:hover { border-color: var(--gd-ink); color: var(--gd-ink); }
 .gd-btn:disabled, .gd-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.gd-btn--primary { background: var(--gd-accent); color: var(--gd-on-accent); }
-.gd-btn--primary:hover { background: var(--gd-accent-strong); color: var(--gd-on-accent); }
+.gd-btn--primary { background: var(--gd-accent); border-color: var(--gd-accent); color: var(--gd-on-accent); }
+.gd-btn--primary:hover { background: var(--gd-accent-strong); border-color: var(--gd-accent-strong); color: var(--gd-on-accent); }
 .gd-btn--danger { color: var(--gd-danger); }
-.gd-btn--danger:hover { background: var(--gd-danger-weak); color: var(--gd-danger); }
+.gd-btn--danger:hover { border-color: var(--gd-danger); color: var(--gd-danger); }
 .gd-btn--ghost { background: transparent; box-shadow: none; }
-.gd-btn--ghost:hover { background: var(--gd-surface-2); }
-.gd-btn--sm { min-height: 36px; padding: 6px 16px; font-size: 15px; }
+.gd-btn--ghost { border-color: transparent; }
+.gd-btn--ghost:hover { background: var(--gd-surface-2); border-color: transparent; }
+.gd-btn--sm { min-height: 38px; padding: 6px 20px; font-size: 15px; }
 .gd-btn--block { width: 100%; }
 .gd-btn--link {
   min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0;
@@ -344,11 +345,11 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 /* 追加ボタン: リストのいちばん下。緑の文字。点線は使わない */
 .gd-add {
   display: inline-flex; align-items: center; gap: 6px; margin-top: var(--gd-space-6);
-  min-height: 42px; padding: 8px 22px; border-radius: var(--gd-radius-pill);
-  border: 1px solid transparent; background: var(--gd-accent-weak); box-shadow: var(--gd-shadow-ctl);
+  min-height: 44px; padding: 8px 24px; border-radius: var(--gd-radius-xs);
+  border: 1px solid var(--gd-line-strong); background: var(--gd-surface-2); box-shadow: var(--gd-shadow-ctl);
   color: var(--gd-accent); font-size: 16px; font-weight: 700; white-space: nowrap;
 }
-.gd-add:hover { background: color-mix(in srgb, var(--gd-accent-weak) 70%, var(--gd-accent)); }
+.gd-add:hover { border-color: var(--gd-accent); }
 .gd-add-row { display: flex; flex-wrap: wrap; gap: var(--gd-space-3); margin-top: var(--gd-space-6); }
 .gd-add-row > .gd-add { margin-top: 0; }
 

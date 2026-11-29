@@ -13,7 +13,7 @@
 :root {
   /* ---- 面と文字（モノトーン。地は白、カードは薄いグレー、カードの中の部品は白。枠線は使わない） ---- */
   --gd-bg: #ffffff;
-  --gd-surface: #f5f5f4;
+  --gd-surface: #f2f2f2;
   --gd-surface-2: #ffffff;     /* カードの中の面（数字のタイル・選択肢など） */
   --gd-surface-3: #e7e7e6;     /* さらに一段沈んだ面 */
   --gd-ink: #222222;           /* 本文 */
@@ -88,11 +88,11 @@
   --gd-gap-section: 32px;      /* カードとカードの間 */
   --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
 
-  /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
-  --gd-radius-lg: 10px;
-  --gd-radius-md: 8px;
-  --gd-radius-sm: 6px;
-  --gd-radius-xs: 4px;
+  /* ---- 角丸: ほぼ四角（2px）。丸めるのはバッジと丸い印だけ ---- */
+  --gd-radius-lg: 2px;
+  --gd-radius-md: 2px;
+  --gd-radius-sm: 2px;
+  --gd-radius-xs: 2px;
   --gd-radius-pill: 999px;
 
   /* ---- 影（基本は使わない。浮かぶメニューとダイアログだけ） ---- */

@@ -68,10 +68,10 @@
   --gd-text-xl: 21px;
   --gd-text-2xl: 26px;
   --gd-text-3xl: 34px;
-  --gd-leading: 1.65;
+  --gd-leading: 1.75;
   --gd-leading-tight: 1.3;
 
-  /* ---- 余白（4の倍数） ---- */
+  /* ---- 余白（4の倍数。全体に広めに取る） ---- */
   --gd-space-1: 4px;
   --gd-space-2: 8px;
   --gd-space-3: 12px;
@@ -80,6 +80,13 @@
   --gd-space-6: 24px;
   --gd-space-8: 32px;
   --gd-space-10: 40px;
+  --gd-space-12: 48px;
+  --gd-space-16: 64px;
+
+  /* ---- 余白の使いどころ（広めが基本。詰めたくなったら、要素を減らす） ---- */
+  --gd-pad-card: 28px;         /* カードの内側 */
+  --gd-gap-section: 32px;      /* カードとカードの間 */
+  --gd-gap-field: 24px;        /* 入力欄どうしの縦の間 */
 
   /* ---- 角丸: 大きな枠 > 中の枠 > 入力欄・ボタン > 小さな印 ---- */
   --gd-radius-lg: 10px;
@@ -100,6 +107,11 @@
   --gd-reading-max: 760px;
 
   color-scheme: light;
+}
+
+/* 狭い画面では、カードの内側とカード間だけ少し詰める */
+@media (max-width: 640px) {
+  :root { --gd-pad-card: 20px; --gd-gap-section: 24px; }
 }
 
 /* ダーク（端末設定。data-theme="light" のときは適用しない） */

@@ -12,7 +12,7 @@
 
 :root {
   /* ---- 面と文字（モノトーン。色みのない白とグレー、区切りは細い線だけ） ---- */
-  --gd-bg: #f7f7f7;
+  --gd-bg: #f9f9f9;
   --gd-surface: #ffffff;
   --gd-surface-2: #f5f5f5;     /* カードの中の面・入力欄 */
   --gd-surface-3: #ececec;     /* さらに一段沈んだ面 */

@@ -41,6 +41,8 @@
 
 v1.4.0 で足した部品（FPPJ から汎用にしたもの）: 切り替えスイッチ `gd-seg`、前へ・次へ `gd-stepper`、コピーする欄 `gd-copy`、項目と値 `gd-kv`、割合の帯 `gd-meter`、値つき凡例 `gd-legend--values`、ドーナツ `gd-donut`、開ける内訳 `gd-breakdown`、効き目の比べ図 `gd-tornado`、時期の帯 `gd-lanes`、できごとの札 `gd-tag`、年表 `gd-timeline`、濃淡の表 `gd-heat`、収支の式 `gd-flow`、空っぽ `gd-empty`、まとまり見出し `gd-group`、浮かぶボタン `gd-float`、下の結果バー `gd-dock`、取り消し `gd-toast`。
 
+v1.4.1: 単位つきの入力欄は枠を外側が持ち、「万円/月」のような長い単位でも数字と重ならない。横に並べた欄（`gd-grid`・`gd-row`・`gd-entry`）は上下がずれない。年・月の欄（`gd-ym`）は `gd-grid` の中で自動で2列分になる。入力の行を並べる `gd-entries` / `gd-entry`（行の間に線は引かない）を追加。
+
 ### 3. プロダクトの色を変えたいとき
 
 構造はそのまま、ブランド色だけ上書きする（ダーク側も忘れずに）。

@@ -23,6 +23,8 @@
   --gd-ink-faint: #a3a3a3;     /* 目盛り・無効 */
   --gd-line: #e6e6e6;          /* 区切り線 */
   --gd-line-strong: #cccccc;   /* 入力欄の枠 */
+  --gd-rule-block: var(--gd-ink);   /* ブロックを区切る線（濃い）。v1.3.0 */
+  --gd-rule: var(--gd-line);         /* ブロックの中を区切る線（淡い）。v1.3.0 */
   --gd-grid: #f0f0f0;          /* グラフの目盛り線 */
   --gd-field: #ffffff;         /* 入力欄の地（v1.2.0 で追加。今は白い面と同じ） */
   --gd-on-accent: #ffffff;     /* 塗りボタンの文字 */
@@ -373,7 +375,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
  * カード
  * ========================================================= */
 /* ブロック: 白い地に、上の細い横線1本で区切る（面・角丸・影なし）。v1.3.0 から */
-.gd-card { background: transparent; border: 0; border-top: 1px solid var(--gd-line-strong); border-radius: 0; box-shadow: none; }
+.gd-card { background: transparent; border: 0; border-top: 1px solid var(--gd-rule-block); border-radius: 0; box-shadow: none; }
 .gd-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gd-space-4); padding: var(--gd-space-8) 0 0; }
 .gd-card__title {
   font-size: var(--gd-text-head); font-weight: 600; letter-spacing: 0.03em; line-height: 1.3;
@@ -399,7 +401,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 /* 見出しの段: カード見出し > まとまり見出し > 欄の名前 */
 .gd-sublabel { font-size: var(--gd-text-sm); font-weight: 500; color: var(--gd-ink-muted); margin: var(--gd-space-8) 0 var(--gd-space-3); }
 .gd-sublabel:first-child { margin-top: 0; }
-.gd-divider { border: 0; border-top: 1px solid var(--gd-line); margin: var(--gd-space-8) 0; }
+.gd-divider { border: 0; border-top: 1px solid var(--gd-rule); margin: var(--gd-space-8) 0; }
 
 /* =========================================================
  * 入力欄（入れる）
@@ -583,7 +585,9 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
  * ========================================================= */
 /* ひとことで言うと（結論） */
 /* 飾りは付けない。状態は見出しの色だけで示す */
-.gd-verdict { border-radius: 0; padding: var(--gd-space-6) 0 var(--gd-space-4); background: transparent; border: 0; border-top: 1px solid var(--gd-line-strong); }
+.gd-verdict { border-radius: 0; padding: var(--gd-space-6) 0 var(--gd-space-4); background: transparent; border: 0; border-top: 1px solid var(--gd-rule-block); }
+/* ブロックの中に置いたときは淡い線（濃い線はブロックの区切りだけ） */
+.gd-card .gd-verdict, .gd-card .gd-card:not(.gd-card--panel):not(.gd-card--sunken) { border-top-color: var(--gd-rule); }
 .gd-verdict--good .gd-verdict__title { color: var(--gd-good); }
 .gd-verdict--warn .gd-verdict__title { color: var(--gd-warn); }
 .gd-verdict--danger .gd-verdict__title { color: var(--gd-danger); }

@@ -82,6 +82,7 @@
       <a class="gd-toc__link" href="#figures">数字</a>
       <a class="gd-toc__link" href="#charts">グラフ</a>
       <a class="gd-toc__link" href="#other">その他</a>
+      <a class="gd-toc__link" href="#motion">動き</a>
       <a class="gd-toc__link" href="#use">使い方</a>
     </div>
     <div class="gd-toc__progress"></div>
@@ -94,6 +95,7 @@
     <a class="gd-rail__link" href="#figures">数字</a>
     <a class="gd-rail__link" href="#charts">グラフ</a>
     <a class="gd-rail__link" href="#other">その他</a>
+    <a class="gd-rail__link" href="#motion">動き</a>
     <a class="gd-rail__link" href="#use">使い方</a>
   </nav>
 
@@ -386,6 +388,85 @@
       </div>
     </section>
 
+    <section class="gd-card" id="motion">
+      <div class="gd-card__head"><h2 class="gd-card__title">動き</h2></div>
+      <div class="gd-card__body gd-stack">
+        <p>見た目はシンプルに、動きは丁寧に。<b>速く出て、ゆっくり止まる</b>のが基本です。触ってみてください。</p>
+        <ol style="margin:0;padding-left:1.4em;line-height:2">
+          <li>動かすのは「状態が変わった」「新しく出た」「どこから来たか」を伝えるときだけ</li>
+          <li>動かすのは位置・大きさ・透明度だけ。点滅・回転・大きなバウンスはしない</li>
+          <li>出るときはゆっくり止まり、消えるときは速く。ラジオの点と押したボタンの戻りだけ少しはずむ</li>
+          <li>長さは4段階（140 / 240 / 420 / 680ms）。並んだものは70msずつずらして出す</li>
+          <li>端末で「視差効果を減らす」にしている人には動かさない</li>
+        </ol>
+
+        <div class="demo-h">押す・選ぶ</div>
+        <div class="gd-row" style="margin-top:-6px">
+          <button class="gd-btn gd-btn--primary" type="button">押すと少し沈む</button>
+          <button class="gd-btn" type="button">離すと戻る</button>
+        </div>
+        <div class="gd-choice" role="radiogroup" aria-label="売上の立て方">
+          <button class="gd-choice__opt is-on" role="radio" aria-checked="true" type="button">単価×数量</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false" type="button">月額×契約数</button>
+          <button class="gd-choice__opt" role="radio" aria-checked="false" type="button">毎月決まった額</button>
+        </div>
+        <p class="demo-note" style="margin-top:0">選ぶと丸の中の点が少しはずんで広がります。</p>
+
+        <div class="demo-h">タブ</div>
+        <div id="mtabs-wrap">
+          <div class="gd-tabs" role="tablist" id="mtabs" style="margin-bottom:var(--gd-space-5)">
+            <button class="gd-tab is-on" role="tab" aria-selected="true" type="button">入力</button>
+            <button class="gd-tab" role="tab" aria-selected="false" type="button">結果</button>
+            <button class="gd-tab" role="tab" aria-selected="false" type="button">表</button>
+            <button class="gd-tab" role="tab" aria-selected="false" type="button">くらべる</button>
+          </div>
+          <div id="mtabs-panel" class="gd-enter gd-muted">入力の画面です。</div>
+        </div>
+        <p class="demo-note" style="margin-top:0">黒い下線が次のタブへすべって移り、中身は少し浮かんで現れます（中身に <code>gd-enter</code>）。</p>
+
+        <div class="demo-h">数字が変わる</div>
+        <div class="gd-stats">
+          <div class="gd-stat gd-reveal"><span class="gd-stat__label">黒字になる月</span><span class="gd-stat__value" data-gd-live id="m-be">6か月目</span></div>
+          <div class="gd-stat gd-reveal"><span class="gd-stat__label">いちばん少ない資金</span><span class="gd-stat__value" data-gd-live id="m-min">45.8万円</span></div>
+          <div class="gd-stat gd-reveal"><span class="gd-stat__label">5年目の営業利益</span><span class="gd-stat__value gd-good" data-gd-live id="m-op">307万円</span></div>
+        </div>
+        <div class="gd-stack--sm" style="display:flex;flex-direction:column">
+          <div class="gd-bar"><div class="gd-bar__fill" id="m-bar" style="width:62%"></div></div>
+          <span class="gd-small gd-muted" id="m-bar-label">損益分岐点の62%</span>
+        </div>
+        <div class="gd-row"><button class="gd-btn gd-btn--sm" type="button" id="m-up">客単価を上げる</button><button class="gd-btn gd-btn--sm" type="button" id="m-down">客単価を下げる</button></div>
+        <p class="demo-note" style="margin-top:0">新しい値が下から静かに浮かびます（<code>data-gd-live</code>）。3つの箱は画面に入ったときに順に浮かびます（<code>gd-reveal</code>）。棒は伸び縮みします。</p>
+
+        <div class="demo-h">開く・出る</div>
+        <details class="gd-collapse" style="margin-top:-6px"><summary>税金と入金のタイミング</summary><div class="gd-collapse__body">高さがなめらかに伸び、中身が少し遅れて浮かびます（対応ブラウザのみ。非対応ならすぐ開きます）。</div></details>
+        <div class="gd-row">
+          <div class="gd-menu-wrap"><button class="gd-btn" type="button" id="m-menu-btn" aria-expanded="false">保存・共有</button>
+            <div class="gd-menu" id="m-menu" hidden style="left:0;right:auto;transform-origin:top left">
+              <button class="gd-menu__item" type="button"><b>リンクをコピー</b><span>このプランを開けるURL。</span></button>
+              <button class="gd-menu__item" type="button"><b>表を書き出す（CSV）</b><span>Excel・スプレッドシートで開けます。</span></button>
+            </div>
+          </div>
+          <button class="gd-btn" type="button" id="m-dlg-btn">ダイアログを開く</button>
+        </div>
+        <dialog class="gd-dialog" id="m-dlg">
+          <div class="gd-dialog__head"><div class="gd-dialog__title">プランを保存</div><button class="gd-btn gd-btn--ghost gd-btn--sm" type="button" data-close>閉じる</button></div>
+          <div class="gd-dialog__body">下から浮かび、背景がゆっくり暗くなります。閉じるときは速く消えます。</div>
+          <div class="gd-dialog__foot"><button class="gd-btn" type="button" data-close>やめる</button><button class="gd-btn gd-btn--primary" type="button" data-close>保存する</button></div>
+        </dialog>
+
+        <div class="demo-h">速さとカーブ</div>
+        <div class="gd-table-wrap"><table class="gd-table"><thead><tr><th style="text-align:left">トークン</th><th style="text-align:left">値</th><th style="text-align:left">使うところ</th></tr></thead><tbody>
+          <tr><td style="text-align:left"><code>--gd-dur-fast</code></td><td style="text-align:left">140ms</td><td style="text-align:left">ホバー・押した瞬間</td></tr>
+          <tr><td style="text-align:left"><code>--gd-dur</code></td><td style="text-align:left">240ms</td><td style="text-align:left">選ぶ・吹き出し・メニュー</td></tr>
+          <tr><td style="text-align:left"><code>--gd-dur-slow</code></td><td style="text-align:left">420ms</td><td style="text-align:left">開閉・タブの下線・ダイアログ</td></tr>
+          <tr><td style="text-align:left"><code>--gd-dur-reveal</code></td><td style="text-align:left">680ms</td><td style="text-align:left">画面に入ってくる・棒が伸びる</td></tr>
+          <tr><td style="text-align:left"><code>--gd-ease-out</code></td><td style="text-align:left">速く出てゆっくり止まる</td><td style="text-align:left">出てくる・広がる</td></tr>
+          <tr><td style="text-align:left"><code>--gd-ease-in</code></td><td style="text-align:left">ゆっくり始まり速く消える</td><td style="text-align:left">消える・閉じる</td></tr>
+          <tr><td style="text-align:left"><code>--gd-ease-spring</code></td><td style="text-align:left">少しだけ行き過ぎて戻る</td><td style="text-align:left">ラジオの点・押したボタンの戻り</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
     <section class="gd-card" id="use">
       <div class="gd-card__head"><h2 class="gd-card__title">使い方</h2></div>
       <div class="gd-card__body">
@@ -470,6 +551,33 @@
     document.querySelectorAll('.gd-help__btn').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); b.parentElement.classList.toggle('is-open'); });
     });
+    // 動きの見本
+    (function () {
+      var tabs = document.getElementById('mtabs'), panel = document.getElementById('mtabs-panel');
+      var texts = { '入力': '入力の画面です。', '結果': 'ひとことで言うと、6か月目に黒字になりそうです。', '表': '年ごとの損益と資金繰りの表です。', 'くらべる': 'シナリオを並べてくらべます。' };
+      tabs.addEventListener('click', function (e) {
+        var t = e.target.closest('.gd-tab'); if (!t) return;
+        tabs.querySelectorAll('.gd-tab').forEach(function (x) { x.classList.toggle('is-on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+        var n = panel.cloneNode(false); n.textContent = texts[t.textContent]; panel.replaceWith(n); panel = n;
+      });
+      var price = 0;
+      function render() {
+        var be = Math.max(2, 6 - price), min = (45.8 + price * 18.4).toFixed(1), op = 307 + price * 96, pct = Math.min(100, 62 + price * 12);
+        document.getElementById('m-be').textContent = be + 'か月目';
+        document.getElementById('m-min').textContent = min + '万円';
+        document.getElementById('m-op').textContent = op.toLocaleString('ja-JP') + '万円';
+        document.getElementById('m-bar').style.width = pct + '%';
+        document.getElementById('m-bar-label').textContent = '損益分岐点の' + pct + '%';
+      }
+      document.getElementById('m-up').addEventListener('click', function () { if (price < 3) { price++; render(); } });
+      document.getElementById('m-down').addEventListener('click', function () { if (price > -2) { price--; render(); } });
+      var mb = document.getElementById('m-menu-btn'), menu = document.getElementById('m-menu');
+      mb.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; mb.setAttribute('aria-expanded', String(!menu.hidden)); });
+      document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) { menu.hidden = true; mb.setAttribute('aria-expanded', 'false'); } });
+      var dlg = document.getElementById('m-dlg');
+      document.getElementById('m-dlg-btn').addEventListener('click', function () { dlg.showModal(); });
+      dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    })();
     var btn = document.getElementById('theme');
     function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
     function label() { btn.textContent = isDark() ? 'ライトで見る' : 'ダークで見る'; }

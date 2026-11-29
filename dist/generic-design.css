@@ -104,6 +104,17 @@
   --gd-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.10);
   --gd-focus: 0 0 0 3px color-mix(in srgb, var(--gd-accent) 28%, transparent);
 
+  /* ---- 動き（v1.3.0）。速く出て、ゆっくり止まる。小さな印だけ少しはずむ ---- */
+  --gd-ease: cubic-bezier(.2, .7, .2, 1);          /* ふつうの変化（色・枠） */
+  --gd-ease-out: cubic-bezier(.16, 1, .3, 1);      /* 出てくる・広がる（減速して止まる） */
+  --gd-ease-in: cubic-bezier(.5, 0, .75, 0);       /* 消える・閉じる */
+  --gd-ease-spring: cubic-bezier(.34, 1.45, .64, 1); /* 小さな印（ラジオの点・押したボタンの戻り） */
+  --gd-dur-fast: 140ms;    /* ホバー・押した瞬間 */
+  --gd-dur: 240ms;         /* 状態が変わる（選ぶ・吹き出し・メニュー） */
+  --gd-dur-slow: 420ms;    /* 開閉・タブの下線・ダイアログ */
+  --gd-dur-reveal: 680ms;  /* 画面に入ってくる・棒が伸びる */
+  --gd-stagger: 70ms;      /* 並んだものを順に出す間隔 */
+
   /* ---- 寸法 ---- */
   --gd-control-h: 48px;
   --gd-content-max: 1200px;
@@ -328,7 +339,8 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
   min-height: 44px; padding: 10px 24px; border-radius: var(--gd-radius-pill);
   border: 1px solid var(--gd-line-strong); background: var(--gd-surface); color: var(--gd-ink);
   box-shadow: var(--gd-shadow-ctl); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2;
-  white-space: nowrap; text-decoration: none; transition: border-color .12s ease, background .12s ease, filter .12s ease;
+  white-space: nowrap; text-decoration: none;
+  transition: border-color var(--gd-dur-fast) var(--gd-ease), background var(--gd-dur-fast) var(--gd-ease), color var(--gd-dur-fast) var(--gd-ease), transform var(--gd-dur-slow) var(--gd-ease-spring);
 }
 .gd-btn:hover { border-color: var(--gd-ink); background: var(--gd-surface-2); color: var(--gd-ink); }
 .gd-btn:disabled, .gd-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
@@ -411,7 +423,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
   width: 100%; min-width: 0; height: var(--gd-control-h); padding: 0 14px;
   border: 1px solid var(--gd-line-strong); border-radius: var(--gd-radius-sm);
   background: var(--gd-surface); color: var(--gd-ink); font-size: 17px; outline: none;
-  transition: border-color .12s ease, box-shadow .12s ease;
+  transition: border-color var(--gd-dur-fast) var(--gd-ease), box-shadow var(--gd-dur) var(--gd-ease-out);
 }
 .gd-textarea { height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
 .gd-input:focus, .gd-select:focus, .gd-textarea:focus { border-color: var(--gd-accent); box-shadow: var(--gd-focus); }
@@ -479,13 +491,15 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-choice__opt::before {
   content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
   border: 1px solid var(--gd-ink-faint); background: var(--gd-surface);
+  box-shadow: inset 0 0 0 9px var(--gd-surface);
+  transition: border-color var(--gd-dur) var(--gd-ease), background var(--gd-dur) var(--gd-ease), box-shadow var(--gd-dur) var(--gd-ease-spring);
 }
 .gd-choice__opt:hover { border-color: var(--gd-accent); }
 .gd-choice__opt.is-on, .gd-choice__opt[aria-checked="true"] {
   border-color: var(--gd-accent); background: var(--gd-accent-weak);
 }
 .gd-choice__opt.is-on::before, .gd-choice__opt[aria-checked="true"]::before {
-  border-color: var(--gd-accent); background: radial-gradient(circle, var(--gd-accent) 0 4px, var(--gd-surface) 4.5px);
+  border-color: var(--gd-accent); background: var(--gd-accent); box-shadow: inset 0 0 0 4px var(--gd-surface);
 }
 .gd-choice__desc { display: block; font-size: var(--gd-text-xs); font-weight: 500; color: var(--gd-ink-muted); white-space: normal; }
 
@@ -519,7 +533,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-collapse > summary::-webkit-details-marker { display: none; }
 .gd-collapse > summary::before {
   content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg); transition: transform .15s ease; margin: 0 4px 0 2px;
+  transform: rotate(-45deg); transition: transform var(--gd-dur-slow) var(--gd-ease-out); margin: 0 4px 0 2px;
 }
 .gd-collapse[open] > summary { color: var(--gd-accent); background: var(--gd-accent-weak); border-bottom: 1px solid var(--gd-line); }
 .gd-collapse[open] > summary::before { transform: rotate(45deg); }
@@ -542,10 +556,20 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
   position: absolute; z-index: 60; left: 50%; top: calc(100% + 8px); transform: translateX(-50%);
   width: max-content; max-width: min(300px, 80vw); padding: 12px 14px; border-radius: var(--gd-radius-sm);
   background: var(--gd-ink); color: var(--gd-bg); font-size: 14.5px; font-weight: 500; line-height: 1.6;
-  white-space: normal; text-align: left; box-shadow: var(--gd-shadow-pop); display: none;
+  white-space: normal; text-align: left; box-shadow: var(--gd-shadow-pop);
+  visibility: hidden; opacity: 0; transform: translate(-50%, 6px) scale(.97); transform-origin: 50% 0;
+  transition: opacity var(--gd-dur-fast) var(--gd-ease-in), transform var(--gd-dur-fast) var(--gd-ease-in), visibility 0s linear var(--gd-dur-fast);
 }
-.gd-help.is-open .gd-help__bubble, .gd-help:focus-within .gd-help__bubble { display: block; }
-@media (hover: hover) { .gd-help:hover .gd-help__bubble { display: block; } }
+.gd-help.is-open .gd-help__bubble, .gd-help:focus-within .gd-help__bubble {
+  visibility: visible; opacity: 1; transform: translate(-50%, 0) scale(1);
+  transition: opacity var(--gd-dur) var(--gd-ease-out), transform var(--gd-dur) var(--gd-ease-out), visibility 0s;
+}
+@media (hover: hover) {
+  .gd-help:hover .gd-help__bubble {
+    visibility: visible; opacity: 1; transform: translate(-50%, 0) scale(1);
+    transition: opacity var(--gd-dur) var(--gd-ease-out) 80ms, transform var(--gd-dur) var(--gd-ease-out) 80ms, visibility 0s 80ms;
+  }
+}
 
 /* =========================================================
  * 数字の見せ方
@@ -643,7 +667,7 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 
 /* 棒グラフ（横）。CSSだけで描ける簡易版 */
 .gd-bar { height: 10px; border-radius: var(--gd-radius-pill); background: var(--gd-surface-3); overflow: hidden; }
-.gd-bar__fill { height: 100%; background: var(--gd-accent); border-radius: inherit; }
+.gd-bar__fill { height: 100%; background: var(--gd-accent); border-radius: inherit; transition: width var(--gd-dur-reveal) var(--gd-ease-out); }
 
 /* =========================================================
  * メニュー・ダイアログ
@@ -716,13 +740,13 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
   position: relative; flex: none; display: inline-flex; align-items: center;
   min-height: 40px; padding: 0 var(--gd-space-4); border-radius: var(--gd-radius-pill);
   color: var(--gd-ink-muted); font-size: var(--gd-text-sm); font-weight: 500; letter-spacing: 0.06em;
-  text-decoration: none; white-space: nowrap; transition: background .18s ease, color .18s ease;
+  text-decoration: none; white-space: nowrap; transition: background var(--gd-dur) var(--gd-ease), color var(--gd-dur) var(--gd-ease);
 }
 .gd-toc__link:hover { background: var(--gd-surface-3); color: var(--gd-ink); }
 .gd-toc__link:focus-visible { outline: none; box-shadow: var(--gd-focus); }
 .gd-toc__link::after {
   content: ""; position: absolute; left: 50%; bottom: 4px; width: 0; height: 2px; border-radius: 2px;
-  background: var(--gd-ink); transform: translateX(-50%); transition: width .2s ease;
+  background: var(--gd-ink); transform: translateX(-50%); transition: width var(--gd-dur-slow) var(--gd-ease-out);
 }
 .gd-toc__link[aria-current="location"], .gd-toc__link.is-current { color: var(--gd-ink); font-weight: 600; }
 .gd-toc__link[aria-current="location"]::after, .gd-toc__link.is-current::after { width: 18px; }
@@ -746,15 +770,89 @@ table, .gd-num { font-variant-numeric: tabular-nums; }
 .gd-rail__link {
   position: relative; display: flex; align-items: center; justify-content: flex-end; gap: var(--gd-space-3);
   min-height: 32px; padding: 0 2px; color: var(--gd-ink-faint); font-size: var(--gd-text-xs);
-  text-decoration: none; white-space: nowrap; transition: color .18s ease;
+  text-decoration: none; white-space: nowrap; transition: color var(--gd-dur) var(--gd-ease);
 }
 .gd-rail__link::after {
   content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--gd-surface-3); transition: transform .2s ease, background .2s ease;
+  background: var(--gd-surface-3); transition: transform var(--gd-dur-slow) var(--gd-ease-spring), background var(--gd-dur) var(--gd-ease);
 }
 .gd-rail__link:hover { color: var(--gd-ink); }
 .gd-rail__link.is-read::after { background: var(--gd-ink-faint); }
 .gd-rail__link[aria-current="location"], .gd-rail__link.is-current { color: var(--gd-ink); font-weight: 600; }
 .gd-rail__link[aria-current="location"]::after, .gd-rail__link.is-current::after { background: var(--gd-accent); transform: scale(1.5); }
 @media (max-width: 1360px) { .gd-rail { display: none; } }
+
+/* =========================================================
+ * 動き（v1.3.0）
+ *  決まり: 動かすのは「状態が変わった」「新しく出た」「どこから来たか」を伝えるときだけ。
+ *  動かすのは位置・大きさ・透明度だけ（点滅・回転・大きなバウンスはしない）。
+ *  速く出て、ゆっくり止まる（--gd-ease-out）。ラジオの点や押したボタンの戻りだけ少しはずむ。
+ *  端末で「視差効果を減らす」にしている人には動かさない（base.css）。
+ * ========================================================= */
+
+/* 押した手ごたえ: 押すと少し沈み、離すと少しはずんで戻る */
+.gd-btn:active:not(:disabled), .gd-add:active, .gd-choice__opt:active, .gd-pick__opt:active {
+  transform: scale(.97); transition-duration: 60ms; transition-timing-function: var(--gd-ease);
+}
+.gd-add, .gd-pick__opt, .gd-choice__opt {
+  transition: border-color var(--gd-dur) var(--gd-ease), background var(--gd-dur) var(--gd-ease), color var(--gd-dur) var(--gd-ease), transform var(--gd-dur-slow) var(--gd-ease-spring);
+}
+.gd-help__btn { transition: border-color var(--gd-dur-fast) var(--gd-ease), color var(--gd-dur-fast) var(--gd-ease); }
+.gd-menu__item, .gd-table td, .gd-editable, a { transition: background var(--gd-dur-fast) var(--gd-ease), color var(--gd-dur-fast) var(--gd-ease), text-decoration-color var(--gd-dur-fast) var(--gd-ease); }
+
+/* 折りたたみ: 高さがなめらかに伸び、中身が少し遅れて浮かぶ（対応ブラウザのみ。非対応ならすぐ開く） */
+.gd-collapse { interpolate-size: allow-keywords; }
+.gd-collapse > summary { transition: background var(--gd-dur) var(--gd-ease), color var(--gd-dur) var(--gd-ease); }
+.gd-collapse::details-content {
+  block-size: 0; overflow: clip;
+  transition: block-size var(--gd-dur-slow) var(--gd-ease-out), content-visibility var(--gd-dur-slow) allow-discrete;
+}
+.gd-collapse[open]::details-content { block-size: auto; }
+.gd-collapse[open] > .gd-collapse__body { animation: gd-rise var(--gd-dur-slow) var(--gd-ease-out) 60ms both; }
+
+/* メニュー: 開いたボタンの角から、少し縮んだ状態でふわっと出る */
+.gd-menu { transform-origin: top right; animation: gd-pop var(--gd-dur) var(--gd-ease-out); }
+.gd-menu[hidden] { display: none; }
+
+/* ダイアログ: 下から浮かび、背景がゆっくり暗くなる。閉じるときは速く消える */
+.gd-dialog {
+  opacity: 0; transform: translateY(12px) scale(.98);
+  transition: opacity var(--gd-dur) var(--gd-ease-in), transform var(--gd-dur) var(--gd-ease-in),
+    overlay var(--gd-dur) allow-discrete, display var(--gd-dur) allow-discrete;
+}
+.gd-dialog[open] {
+  opacity: 1; transform: none;
+  transition: opacity var(--gd-dur-slow) var(--gd-ease-out), transform var(--gd-dur-slow) var(--gd-ease-out),
+    overlay var(--gd-dur-slow) allow-discrete, display var(--gd-dur-slow) allow-discrete;
+}
+@starting-style { .gd-dialog[open] { opacity: 0; transform: translateY(12px) scale(.98); } }
+.gd-dialog::backdrop { transition: background var(--gd-dur-slow) var(--gd-ease), overlay var(--gd-dur-slow) allow-discrete, display var(--gd-dur-slow) allow-discrete; }
+@starting-style { .gd-dialog[open]::backdrop { background: rgba(0, 0, 0, 0); } }
+
+/* タブ: 黒い下線が次のタブへすべって移る（generic-design.js が .gd-tabs__ink を足す。JSなしでも下線は出る） */
+.gd-tabs { position: relative; }
+.gd-tabs__ink {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: var(--gd-ink-w, 0); background: var(--gd-ink);
+  transform: translateX(var(--gd-ink-x, 0)); pointer-events: none;
+  transition: transform var(--gd-dur-slow) var(--gd-ease-out), width var(--gd-dur-slow) var(--gd-ease-out);
+}
+.gd-tabs.has-ink .gd-tab { border-bottom-color: transparent; }
+.gd-tabs.is-settling .gd-tabs__ink { transition: none; }
+
+/* 切り替わった中身（タブの中身・結果など）: 付けた要素が出るたびに少し浮かんで現れる */
+.gd-enter { animation: gd-rise var(--gd-dur-slow) var(--gd-ease-out) both; }
+
+/* 画面に入ってきたら順に浮かぶ（任意。class="gd-reveal"。JSなし・動きを減らす設定では最初から見える） */
+.gd-motion .gd-reveal {
+  transition: opacity var(--gd-dur-reveal) var(--gd-ease-out), transform var(--gd-dur-reveal) var(--gd-ease-out);
+  transition-delay: calc(var(--gd-i, 0) * var(--gd-stagger));
+}
+.gd-motion .gd-reveal:not([data-gd-in]) { opacity: 0; transform: translateY(18px); }
+
+/* 数字が変わったとき: 新しい値が下から静かに浮かぶ（data-gd-live を付けた要素。JSが中身の変化を見る） */
+[data-gd-tick] { animation: gd-tick var(--gd-dur-slow) var(--gd-ease-out); }
+
+@keyframes gd-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes gd-pop { from { opacity: 0; transform: translateY(-4px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes gd-tick { from { opacity: .25; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
 
